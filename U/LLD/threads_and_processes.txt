@@ -1,0 +1,37 @@
+1. Threads vs Processes
+Threads:
+
+Share the same memory space within a process
+Lighter weight, faster context switching
+Your code uses threads (hence threading.Lock)
+Good for I/O-bound tasks
+
+Processes:
+
+Each has its own memory space
+Heavier weight, slower to create/switch
+Better isolation, no shared memory issues
+Good for CPU-bound tasks
+
+2. Concurrency vs Parallelism
+Concurrency: Multiple tasks making progress (not necessarily simultaneously)
+
+Your booking system is concurrent - multiple booking requests can be handled
+Even on single-core systems through time-slicing
+
+Parallelism: Multiple tasks executing simultaneously
+
+Requires multiple cores/processors
+True simultaneous execution
+
+3. Python's Global Interpreter Lock (GIL)
+What it is:
+
+A mutex that prevents multiple Python threads from executing simultaneously
+Only one thread can execute Python bytecode at a time
+
+Impact on your code:
+
+Your threads won't achieve true parallelism for CPU-intensive operations
+However, I/O operations (database calls, network requests) release the GIL
+For a booking system (likely I/O-bound), threading can still improve performance

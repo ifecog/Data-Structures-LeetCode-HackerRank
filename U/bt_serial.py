@@ -44,9 +44,7 @@ class Codec:
             
             if values[i] != 'null':
                 node.left = TreeNode(int(values[i]))
-                queue.append(node.left)
-                
-            i += 1
+                queue.append(node.left)                
             
             if i < len(values) and values[i] != 'null':
                 node.right = TreeNode(int(values[i]))

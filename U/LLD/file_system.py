@@ -90,7 +90,21 @@ class FileSystem:
         if parent is None or target not in parent.children:
             raise FileNotFoundError(f"Path '{path}' does not exist")
         
-        del parent.children[target]
+        del parent.children[target]        
+    
+    def cd(self, path):
+        if not path.startswith('/'):
+            # Convert it to an absolute path
+            path = self.cwd.rstrip('/') + '/' + path
+            
+        node = self._traverse(path)
+        if node is None or node.is_file:
+            raise FileNotFoundError(f"No such directory: {path}")
+        
+        self.cwd = '/' + '/'.join(path.strip('/').split('/')) if path != '' else '/'        
+        
+    def pwd(self):
+        return self.cwd
 
     
 fs = FileSystem()

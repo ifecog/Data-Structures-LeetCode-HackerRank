@@ -1,9 +1,13 @@
+"""There is a new alien language which uses the latin alphabet. However, the order among letters are unknown to you. You receive a list of non-empty words from the dictionary, where words are sorted lexicographically by the rules of this new language. Derive the order of letters in this language."""
+
 from collections import defaultdict, deque
 
 def alienOrder(words):
     n = len(words)
     
     graph = defaultdict(set)
+    
+    # Store how many characters must come before char in the alien dictionary order.
     in_degree = {char: 0 for word in words for char in word}
     
     # Build the graph by comparing adjacent words
@@ -43,4 +47,3 @@ def alienOrder(words):
 # Example usage 
 words = ["wrt", "wrf", "er", "ett", "rftt"]
 print(alienOrder(words))           
-    

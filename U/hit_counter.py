@@ -31,5 +31,5 @@ counter = HitCounter()
 
 counter.hit(1)    
 counter.hit(2)    
-counter.hit(3)    
-print(counter.getHits(300))
+counter.hit(300)    
+print(counter.getHits(303))

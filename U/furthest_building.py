@@ -10,18 +10,19 @@ Return the furthest building index (0-indexed) you can reach if you use the give
 
 import heapq
 
-# 2. Furthest Building
 def furthestBuilding(heights, bricks, ladders):
     n = len(heights)
-    
+    # Use a priority queue to store the largest height difference
     height_difference = []
     
     for i in range(n - 1):
         diff = heights[i + 1] - heights[i]
         
+        # Only consider jumps where we need bricks/ladders
         if diff > 0:
             heapq.heappush(height_difference, diff)
-            
+        
+        # If we've exceeded the ladder count, use bricks    
         if len(height_difference) > ladders:
             bricks -= heapq.heappop(height_difference)
             

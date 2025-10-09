@@ -4,7 +4,7 @@ There is an infinite number line and Q queries. One query type is BUILD X which 
 
 import bisect
 
-def process_queries(queries):
+def processQueries(queries):
     obstacles = [] # Sorted list to store obstacle positions
     result = [] # List to store result of CHECK queries
     
@@ -37,6 +37,6 @@ queries = [
     "CHECK 10 3"
 ]
 
-result = process_queries(queries)
+result = processQueries(queries)
 print(result)
 

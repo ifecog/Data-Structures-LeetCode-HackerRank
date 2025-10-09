@@ -22,42 +22,47 @@ Answer: [[1, 1]]
 from collections import deque
 
 def find_robots_with_matching_query(grid, query):
-    m, n = len(grid), len(grid[0])
-    directions = [(0, -1), (-1, 0), (1, 0), (0, 1)]
-       
-    # BFS function to get the distance to the blockers 
+    m, n = len(grid), len(grid[0])  # Grid dimensions
+    directions = [(0, -1), (-1, 0), (1, 0), (0, 1)]  # left, up, down, right
+    
+    # Helper function: Perform BFS in a single direction from (i, j)
     def bfs(i, j, direction):
-        visited = set()
-        queue = deque([(i, j, 0)])
-        
+        visited = set()  # Track visited cells to avoid cycles
+        queue = deque([(i, j, 0)])  # Each element is (x, y, distance)
+
         while queue:
             x, y, distance = queue.popleft()
-            
-            # Move in the specific direction
-            nx, ny = x + direction[0], y + direction[1]
-            
-            if not (0 <= nx < m and 0 <= ny < n) or grid[nx][ny] == 'X':
-                return distance + 1
 
+            # Move in the given direction
+            nx, ny = x + direction[0], y + direction[1]
+
+            # Stop if out of bounds or if next cell is a blocker 'X'
+            if not (0 <= nx < m and 0 <= ny < n) or grid[nx][ny] == 'X':
+                return distance + 1  # Return the number of steps to reach blocker/boundary
+
+            # Continue exploring if not visited
             if (nx, ny) not in visited:
                 visited.add((nx, ny))
                 queue.append((nx, ny, distance + 1))
-                
-        return -1
 
-    # Find all robots
+        return -1  # Just in case, but this should never be hit
+
+    # Step 1: Find all robots (marked as 'O') on the grid
     robots = [(i, j) for i in range(m) for j in range(n) if grid[i][j] == 'O']
-    result = []
-    
+    result = []  # To store matching robot coordinates
+
+    # Step 2: For each robot, compute distances in the 4 directions
     for r, c in robots:
-        distances = [bfs(r, c, dir) for dir in directions]
+        distances = [bfs(r, c, dir) for dir in directions]  # distances: [left, up, down, right]
         
         print(f'Checking robot at ({r}, {c}) -> distances = {distances}')
         
+        # Step 3: Compare with the query
         if distances == query:
             result.append([r, c])
-    
-    return result
+
+    return result  # Return all robot positions that match the query
+
     
     
 

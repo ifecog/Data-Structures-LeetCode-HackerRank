@@ -1,19 +1,43 @@
-def max_profit(prices, k):
-    if not prices or k == 0:
-        return 0
+def fibonacci(num):
+    if num <= 1:
+        return num
     
-    n = len(prices)
+    return fibonacci(num - 1) + fibonacci(num - 2)
+
+
+def fib(num, memo={}):
+    if num in memo:
+        return memo[num]
+
+    if num <= 1:
+        return num
     
-    if k >= (n // 2):
-        return sum(max(prices[i + 1] - prices[i], 0) for i in range(n - 1))
+    memo[num] = fib(num - 1, memo) + fib(num - 2, memo)
     
-    dp = [[0] * n for _ in range(k + 1)]
+    return memo[num]
+
+
+def fibo(n):
+    if n <= 1:
+        return n
     
-    for i in range(1, k + 1):
-        max_diff = -prices[0]
-        
-        for j in range(1, n):
-            dp[i][j] = max(dp[i][j - 1], prices[j] + max_diff)
-            max_diff = max(max_diff, dp[i - 1][j] - prices[j])
-            
-    return dp[k][n - 1]
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    
+    for i in range(2, n + 1):
+        dp[i] = dp[i - 1] + dp[i - 2]
+    return dp[n]
+
+
+def fibon(n):
+    if n <= 1:
+        return n
+    
+    a, b = 0, 1
+    for _ in range(2, n + 1):
+        a, b = b, a + b
+    return b
+
+    
+print(fibon(10))
+

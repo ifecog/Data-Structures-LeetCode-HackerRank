@@ -43,7 +43,7 @@ print(countNicePairs(nums))
 
 Return the total number of bad pairs in nums."""
 
-# nums[i] - i == nums[j] - j
+# nums[i] - i != nums[j] - j
 
 def countBadPairs(nums):
     n = len(nums)

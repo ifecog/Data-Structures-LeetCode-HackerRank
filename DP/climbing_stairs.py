@@ -21,7 +21,7 @@ def climb_stairs(n):
 # print(climb_stairs(5))
 
     if n <= 1:
-        return n
+        return 1
     
     a, b = 1, 1
     for _ in range(2, n + 1):

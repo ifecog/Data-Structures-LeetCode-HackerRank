@@ -1,28 +1,43 @@
-def longest_valid_parenthesis(s):
-    """Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parenthesis substring.
+def is_valid(s):
+    """Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+
+    An input string is valid if:
+
+    Open brackets must be closed by the same type of brackets.
+    Open brackets must be closed in the correct order.
+    Every close bracket has a corresponding open bracket of the same type.
 
     Args:
-        s (string): a string of characters '(' and ')'
+        words (string): a sting of characters
+        k (_type_): _description_
     """
     
-    # Initialize a stack with -1 to handle the case where the string starts with a closing parenthesis ')'
-    stack = [-1]
-    max_length = 0
+    # Initialize an empty stack to keep track of opening brackets
+    stack = []
     
-    for i, char in enumerate(s):
-        if char == '(':
-            stack.append(i)
-        else:
-            stack.pop()
+    # Define a mapping dictionary
+    mapping = {
+        ')': '(',
+        ']': '[',
+        '}': '{'
+    }
+    
+    for char in s:
+        if char in mapping:
+            top_element = stack.pop() if stack else '#'
             
-            if stack:
-                max_length = max(max_length, i - stack[-1])   
-            else:
-                stack.append(i) 
+            if mapping[char] != top_element:
+                return False
+        
+        else:
+            stack.append(char)
     
-    return max_length   
-    
-    
+    # If the stack is empty, it means that all characters have been matched, so, return True
+    return not stack
+
 # Example usage:
-s = "(()())"
-print(longest_valid_parenthesis(s)) 
+s = "()[]{}"
+print(is_valid(s)) 
+
+# a = "(]"
+# print(is_valid(a))

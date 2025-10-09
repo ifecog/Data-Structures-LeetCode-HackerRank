@@ -21,7 +21,7 @@ Note: Mario can switch lanes immediately upon entering or just before exiting th
 # dp[i][k][l] = dp[i - 1][k - 1][l - 1] + lane[l][i] 
 
 
-def max_coins(lane1, lane2):
+def maxCoins(lane1, lane2):
     n = len(lane1)
     
     dp = [[[-float('inf')] * 2 for _ in range(3)] for _ in range(n)]
@@ -56,5 +56,5 @@ def max_coins(lane1, lane2):
 # Example usage
 lane1 = [1,-2,-10,3]
 lane2 = [-5,10,0,1]
-print(max_coins(lane1, lane2))
+print(maxCoins(lane1, lane2))
    

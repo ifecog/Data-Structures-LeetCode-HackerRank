@@ -1,3 +1,8 @@
+"""A phrase is a palindrome if, after converting all uppercase letters into lowercase letters and removing all non-alphanumeric characters, it reads the same forward and backward. Alphanumeric characters include letters and numbers.
+
+Given a string s, return true if it is a palindrome, or false otherwise.
+"""
+
 def isPalindrome(s):
     left, right = 0, len(s) - 1
     
@@ -19,8 +24,11 @@ def isPalindrome(s):
 print(isPalindrome("A man, a plan, a canal: Panama"))  # True
 print(isPalindrome("race a car"))  
 
+"""Given a string s, return true if the s can be palindrome after deleting at most one character from it."""
 
 def validPalindrome(s):
+    n = len(s)
+    
     def is_palindrome_range(i, j):
         while i < j:
             if s[i] != s[j]:
@@ -31,7 +39,7 @@ def validPalindrome(s):
             
         return True
     
-    left, right = 0, len(s) - 1
+    left, right = 0, n - 1
     while left < right:
         if s[left] != s[right]:
             return is_palindrome_range(left + 1, right) or is_palindrome_range(left, right - 1)
@@ -42,4 +50,4 @@ def validPalindrome(s):
     return True
 
 print(validPalindrome("abca"))       # True (remove 'b' or 'c')
-print(validPalindrome("racecar")) 
+print(validPalindrome("race a car")) 

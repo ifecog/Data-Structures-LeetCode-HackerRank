@@ -38,6 +38,7 @@ def spiral_order(matrix):
         
 def sum_divisible_by_3(matrix):
     flattened = spiral_order(matrix)
+    print(flattened)
     total = 0
     
     for i in range(len(flattened)):

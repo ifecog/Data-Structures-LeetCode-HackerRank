@@ -18,53 +18,49 @@ from collections import deque
 
 def shortest_bridge(grid):
     n = len(grid)
-    directions = [
-        (0, 1), (0, -1), (1, 0), (-1, 0)
-    ]
+    directions = [(0, -1), (1, 0), (0, 1), (-1, 0)]
     
-    # DFS function to mark all the cells of an island with a unique identifier
+    # Use DFS to uniqquely mark the cells of an island
     def dfs(i, j, island):
-        # if i < 0 or j < 0 or i >= n or j >= n or grid[i][j] != 1:
-        #     return
-        
         if not (0 <= i < n and 0 <= j < n) or grid[i][j] != 1:
             return
-        
         grid[i][j] = island
         
         for di, dj in directions:
             dfs(i + di, j + dj, island)
     
-    # Identify the 2 islands using DFS. Start with 2 since 1 is already in use
+    # Use DFS to identify the 2 islands. Use 2 since 1 is already in use
     island = 2
     for i in range(n):
         for j in range(n):
             if grid[i][j] == 1:
                 dfs(i, j, island)
                 island += 1
-    
-    # Use BFS to find the shortest bridge between the 2 islands
+                
+    # Queue up the identified islands
     queue = deque()
     for i in range(n):
         for j in range(n):
             if grid[i][j] == 2:
                 queue.append((i, j, 0))
-    
-    # Perform BFS
+                
     while queue:
         x, y, steps = queue.popleft()
+        
         for dx, dy in directions:
             nx, ny = x + dx, y + dy
             
             if 0 <= nx < n and 0 <= ny < n:
                 if grid[nx][ny] == 3:
                     return steps
-                
                 if grid[nx][ny] == 0:
                     grid[nx][ny] = 2
                     queue.append((nx, ny, steps + 1))
-    
+                    
     return -1
+    
+    
+    
     
 grid = [
     [1, 1, 0, 0, 0],

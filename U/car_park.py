@@ -9,34 +9,33 @@ def shortestDistance(grid):
         return []
     
     m, n = len(grid), len(grid[0])
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
     distance = [[-1] * n for _ in range(m)]
     
-    queue = deque()
-    
+    queue = deque()   
     # Enqueue all parked positions (1s) and mark them as distance 0
     for i in range(m):
         for j in range(n):
             if grid[i][j] == 1:
-                queue.append((i, j, 0))
                 distance[i][j] = 0
-                
+                queue.append((i, j))
+    
+    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
     while queue:
-        i, j, d = queue.popleft()
+        i, j = queue.popleft()
         
         for di, dj in directions:
             ni, nj = i + di, j + dj
             
-            if 0 <= ni < m and 0 <= nj < n and grid[ni][nj] == 0 and distance[ni][nj] == -1:
-                distance[ni][nj] = d + 1
-                queue.append((ni, nj, d + 1))
+            if 0 <= ni < m and 0 <= nj < n and distance[ni][nj] == -1:
+                distance[ni][nj] = distance[i][j] + 1
+                queue.append((ni, nj))
                 
     return distance
 
 
 grid = [
-    [1, 0, 0],
     [0, 0, 1],
+    [0, 0, 0],
     [1, 0, 0]
 ]
 

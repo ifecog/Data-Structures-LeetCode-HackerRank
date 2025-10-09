@@ -1,12 +1,4 @@
-class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
-        
-        
-def binary_tree_paths(root):
-    """
+"""
     Given the root of a binary tree, return all root-to-leaf paths in any order.
 
     A leaf is a node with no children.
@@ -16,8 +8,15 @@ def binary_tree_paths(root):
 
     Returns:
         list: A list of the possible tree paths
-    """
-    
+"""
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+        
+        
+def binary_tree_paths(root):   
     if not root:
         return []
     

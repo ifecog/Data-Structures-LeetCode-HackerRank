@@ -1,0 +1,7 @@
+{
+    "javascript.format.insertSpaceAfterOpeningAndBeforeClosingNonemptyBrackets": false,
+    "editor.fontSize": 11,
+    "editor.autoClosingBrackets": "always",
+    "editor.autoSurround": "brackets",
+
+}

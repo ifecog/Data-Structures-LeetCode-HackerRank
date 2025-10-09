@@ -1,176 +1,132 @@
 from enum import Enum
-from datetime import datetime
+from threading import Lock
 
 
-class OrderStatus(Enum):
-    PLACED = 1
-    PAID = 2
-    OUT_FOR_DELIVERY = 3
-    DELIVERED = 4
-    
-class PaymentStatus(Enum):
-    PENDING = 1
-    COMPLETED = 2
-    FAILED = 3
-    
-class PaymentMethod(Enum):
-    CARD = 1
-    CASH = 2
-    WALLET = 3
-    
-class DeliveryStatus(Enum):
-    PENDING = 1
-    DISPATCHED = 2
-    COMPLETED = 3
+class CarType(Enum):
+    SEDAN = 1
+    SUV = 2
+    TRUCK = 3
+    LUXURY = 4
     
 
-class User:
-    def __init__(self, user_id: int, name: str, email: str, phone: str, address: str):
-        self.user_id = user_id
-        self.name = name
-        self.email = email
-        self.phone = phone
-        self.address = address
+class BookingStrategy(Enum):
+    FIRST_FIT = 1
+    MINIMIZE_WASTAGE = 2
+    
+    
+class Car:
+    def __init__(self, car_id: int, make: str, model: str, car_type: CarType):
+        self.car_id = car_id
+        self.make = make
+        self.model = model
+        self.car_type = car_type
+        self.bookings = []
+        self.lock = Lock()
         
-    def place_order(self, restaurant: 'Restaurant', items: list['OrderItem']) -> 'Order':
-        return Order(user=self, restaurant=restaurant, items=items)
+    def is_available(self, start_date: int, end_date: int):
+        for s, e in self.bookings:
+            if not (end_date < s or start_date > e):
+                return False
+        return True
     
-    
-class FoodItem:
-    def __init__(self, item_id: int, name: str, price: int, description: str):
-        self.item_id = item_id
-        self.name = name 
-        self.price = price
-        self.description = description
+    def add_booking(self, start_date: str, end_date: str):
+        if start_date > end_date:
+            raise ValueError('Invalid date range')
         
-
-class Menu:
+        with self.lock:
+            if not self.is_available(start_date, end_date):
+                return False
+            self.bookings.append([start_date, end_date])
+            self.bookings.sort()
+            return True
+        
+        
+class BookingSystem:
     def __init__(self):
-        self.items = []
-    
-    def add_item(self, food_item):
-        self.items.append(food_item)
-    
-    def get_items(self):
-        return self.items
+        self.cars = {}
+        self.lock = Lock()
         
+    def add_car(self, car: Car):
+        with self.lock:
+            self.cars[car.car_id] = car
+            
+    def get_available_cars(self, start_date: int, end_date: int):
+        available_cars = []
+        with self.lock:
+            for car in self.cars.values():
+                if car.is_available(start_date, end_date):
+                    available_cars.append(car)
+        return available_cars
+    
+    def reserve_car(self, car_id: int, start_date: str, end_date: str):
+        with self.lock:
+            car = self.cars.get(car_id)
+            if not car:
+                return None
+            return car.add_booking(start_date, end_date)
+        
+    def find_best_available_car(self, start_date, end_date, strategy: BookingStrategy):
+        available_cars = self.get_available_cars(start_date, end_date)
+        if not available_cars:
+            return None
+        
+        if strategy == BookingStrategy.FIRST_FIT:
+            return available_cars[0]
+        elif strategy == BookingStrategy.MINIMIZE_WASTAGE:
+            min_waste = float('inf')
+            best_car = None
+            
+            for car in available_cars:
+                future_bookings = [b for b in car.bookings if b[0] > end_date]
+                if future_bookings:
+                    waste = future_bookings[0][0] - end_date
+                    if waste < min_waste:
+                        min_waste = waste
+                        best_car = car
+                else:
+                    if best_car is None:
+                        best_car = car
+            return best_car
+        
+        return None
+            
 
-class Restaurant:
-    def __init__(self, restaurant_id: str, name: str, address: str):
-        self.restaurant_id = restaurant_id
-        self.name = name
-        self.address = address
-        self.menu = Menu()
-        
-    def add_to_menu(self, food_item: FoodItem):
-        self.menu.add_item(food_item)
-    
-    
-class OrderItem:
-    def __init__(self, food_item: FoodItem, quantity: int):
-        self.food_item = food_item
-        self.quantity = quantity
-        
-    def get_total_price(self):
-        return self.food_item.price * self.quantity
-    
 
-class Payment:
-    def __init__(self, amount: float, method: str):
-        self.payment_id = f"PAY-{int(datetime.now().timestamp())}"
-        self.amount = amount
-        self.method = method
-        self.status = PaymentStatus.PENDING
-        self.timestamp = datetime.now()
-        
-    def process_payment(self):
-        self.status = PaymentStatus.COMPLETED
-        return self.status == PaymentStatus.COMPLETED
-    
+if __name__ == "__main__":
+    # Initialize the system
+    system = BookingSystem()
 
-class Delivery:
-    def __init__(self, order: 'Order', delivery_address: str):
-        self.delivery_id = f"DEL-{int(datetime.now().timestamp())}"
-        self.order = order
-        self.delivery_address = delivery_address
-        self.status = DeliveryStatus.PENDING
-        self.dispatch_time = None
-        self.delivery_time = None
-        
-    def dispatch(self):
-        self.status = DeliveryStatus.DISPATCHED
-        self.dispatch_time = datetime.now()
-    
-    def complete_delivery(self):
-        self.status = DeliveryStatus.COMPLETED
-        self.delivery_time = datetime.now()
-        
+    # Add cars
+    car1 = Car(1, "Toyota", "Corolla", CarType.SEDAN)
+    car2 = Car(2, "BMW", "X5", CarType.LUXURY)
+    car3 = Car(3, "Ford", "Escape", CarType.SUV)
 
-class Order:
-    def __init__(self, user: User, restaurant: Restaurant, items: list[OrderItem]):
-        self.order_id = f"ORD-{int(datetime.now().timestamp())}"
-        self.user = user
-        self.restaurant = restaurant
-        self.items = items
-        self.status = OrderStatus.PLACED
-        self.created_at = datetime.now()
-        self.payment = None
-        self.delivery = None
-        
-    def calculate_total(self):
-        return sum(item.get_total_price() for item in self.items)
-    
-    def add_payment(self, payment_method: PaymentMethod):
-        self.payment = Payment(self.calculate_total(), payment_method)
-        success = self.payment.process_payment()
-        if success:
-            self.status = OrderStatus.PAID
-        return success
-    
-    def start_delivery(self):
-        if self.status == OrderStatus.PAID:
-            self.delivery = Delivery(self, self.user.address)
-            self.delivery.dispatch()
-            self.status = OrderStatus.OUT_FOR_DELIVERY
-            return True
-        return False
-    
-    def complete_delivery(self):
-        if self.delivery and self.status == OrderStatus.OUT_FOR_DELIVERY:
-            self.delivery.complete_delivery()
-            self.status = OrderStatus.DELIVERED
-            return True
-        return False
-        
-        
-# Example Usage
-# Create users
-user1 = User(1, "John Doe", "john@example.com", "1234567890", "123 Main St")
+    system.add_car(car1)
+    system.add_car(car2)
+    system.add_car(car3)
 
-# Create restaurant and menu
-restaurant = Restaurant(1, "Tasty Bites", "456 Food Ave")
-pizza = FoodItem(1, "Pizza", 12.99, "Delicious cheese pizza")
-burger = FoodItem(2, "Burger", 8.99, "Juicy beef burger")
-restaurant.add_to_menu(pizza)
-restaurant.add_to_menu(burger)
+    # Bookings
+    print("Reserve car 1 [10, 12]:", system.reserve_car(1, 10, 12))  # True
+    print("Reserve car 2 [13, 15]:", system.reserve_car(2, 13, 15))  # True
 
-# Place order
-order_items = [
-    OrderItem(pizza, 2),
-    OrderItem(burger, 1)
-]
-order = user1.place_order(restaurant, order_items)
+    # Availability checks
+    print("Available cars [11, 13]:", [car.car_id for car in system.get_available_cars(11, 13)])
+    # car1 overlaps [10, 12], car2 is free until 13, car3 is free → Output: [2, 3]
 
-# Process payment
-payment_success = order.add_payment(PaymentMethod.CARD)
-if payment_success:
-    print(f"Order {order.order_id} payment successful. Total: ${order.calculate_total():.2f}")
-    
-    # Start delivery
-    if order.start_delivery():
-        print(f"Order {order.order_id} is out for delivery")
-        
-        # Complete delivery
-        order.complete_delivery()
-        print(f"Order {order.order_id} has been delivered")
-    
+    # Try to double-book car1
+    print("Reserve car 1 [11, 13]:", system.reserve_car(1, 11, 13))  # False
+
+    # Use FIRST_FIT strategy to find and book a car
+    best_fit = system.find_best_available_car(14, 16, BookingStrategy.FIRST_FIT)
+    print("Best car for [14, 16] using FIRST_FIT:", best_fit.car_id if best_fit else None)
+    if best_fit:
+        system.reserve_car(best_fit.car_id, 14, 16)
+
+    # Use MINIMIZE_WASTAGE strategy to find and book a car
+    best_waste = system.find_best_available_car(16, 18, BookingStrategy.MINIMIZE_WASTAGE)
+    print("Best car for [16, 18] using MINIMIZE_WASTAGE:", best_waste.car_id if best_waste else None)
+    if best_waste:
+        system.reserve_car(best_waste.car_id, 16, 18)
+
+    # Final availability
+    print("Final available cars [10, 20]:", [car.car_id for car in system.get_available_cars(10, 20)])

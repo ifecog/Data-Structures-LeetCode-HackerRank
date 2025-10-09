@@ -9,10 +9,8 @@ def canSeePersonsCount(heights):
         return []
     
     n = len(heights)
-    
-    stack = []
-    
-    result = [0] * (n)
+    stack = []    
+    result = [0] * n
     
     for i in range(n - 1, -1, -1):
         count = 0

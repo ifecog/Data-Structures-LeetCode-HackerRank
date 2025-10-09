@@ -9,47 +9,49 @@ Return a boolean array results, where results[i] is true if you can place the bl
 
 import bisect
 
-def can_place_blocks(queries):
+def canPlaceBlocks(queries):
     obstacles = []
     result = []
     
     for q in queries:
         if q[0] == 1:
-            bisect.insort(obstacles, q[1])
-        
+            x = q[1]
+            bisect.insort(obstacles, x)
+
         elif q[0] == 2:
+            # Type 2 query: can we place a block of size sz in [0, x]?
             x, sz = q[1], q[2]
             can_place = False
-            
-            # Get all obstacles <= x
+
+            # Find the index of the first obstacle greater than x
             idx = bisect.bisect_right(obstacles, x)
-            
-            # Check the first gap from 0 to first obstacle
+
+            # Case 1: No obstacles before or at x
             if idx == 0:
                 if x >= sz:
-                    can_place = True
-                    
+                    can_place = True  # Whole range [0, x] is free
+
             else:
-                # Before first obstacle
+                # Case 2: Check if there's space before the first obstacle
                 if obstacles[0] >= sz:
                     can_place = True
-                    
-                # Between obstacles
+
+                # Case 3: Check gaps between obstacles in range [0, x]
                 for i in range(1, idx):
                     if obstacles[i] - obstacles[i - 1] >= sz:
                         can_place = True
                         break
-                    
-                # After last obstacle up to x
+
+                # Case 4: Check space after the last obstacle before x
                 if not can_place and x - obstacles[idx - 1] >= sz:
                     can_place = True
-                    
+
             result.append(can_place)
             
     return result
 
 queries = [[1,7],[2,7,6],[1,2],[2,7,5],[2,7,6]]
-print(can_place_blocks(queries))
+print(canPlaceBlocks(queries))
 
 # def can_place_blocks(queries):
 #     # Initialize with 0 as a virtual obstaclee at the start
@@ -89,32 +91,45 @@ print(can_place_blocks(queries))
 
 # from sortedcontainers import SortedList
 
+# from sortedcontainers import SortedList
+
 # def can_place_blocks(queries):
-#     obstacles = SortedList([0])
+#     obstacles = SortedList()  # Keeps obstacle positions in sorted order
 #     result = []
-    
+
 #     for q in queries:
 #         if q[0] == 1:
+#             # Type 1 query: place an obstacle at position q[1]
 #             obstacles.add(q[1])
-#         else:
+
+#         elif q[0] == 2:
+#             # Type 2 query: can we place a block of size sz in [0, x]?
 #             x, sz = q[1], q[2]
-#             idx = obstacles.bisect_right(x)
 #             can_place = False
 
-#             # Check between obstacle[i-1] and obstacle[i]
-#             for i in range(1, idx):
-#                 if obstacles[i] - obstacles[i - 1] >= sz:
+#             # Find the index of the first obstacle greater than x
+#             idx = obstacles.bisect_right(x)
+
+#             # Case 1: No obstacles before or at x
+#             if idx == 0:
+#                 if x >= sz:
+#                     can_place = True  # Whole range [0, x] is free
+
+#             else:
+#                 # Case 2: Check if there's space before the first obstacle
+#                 if obstacles[0] >= sz:
 #                     can_place = True
-#                     break
-            
-#             # Check after the last obstacle till x
-#             if not can_place and x - obstacles[idx - 1] >= sz:
-#                 can_place = True
+
+#                 # Case 3: Check gaps between obstacles in range [0, x]
+#                 for i in range(1, idx):
+#                     if obstacles[i] - obstacles[i - 1] >= sz:
+#                         can_place = True
+#                         break
+
+#                 # Case 4: Check space after the last obstacle before x
+#                 if not can_place and x - obstacles[idx - 1] >= sz:
+#                     can_place = True
 
 #             result.append(can_place)
 
 #     return result
-
-# queries = [[1,7],[2,7,6],[1,2],[2,7,5],[2,7,6]]
-# print(can_place_blocks(queries))
-

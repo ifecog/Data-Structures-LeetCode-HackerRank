@@ -39,16 +39,43 @@ print(sumOfThree(33))
 
 Return the number of distinct ways you can buy some number of pens and pencils."""
 
-def waysToBuyPencils(total, cost1, cost2):
+def waysToBuyPenPencils(total, cost1, cost2):
     ways = 0
-    max_pens = total // cost1
+    max_pens = total // cost1 if cost1 != 0 else 0
     
     for pens in range(max_pens + 1):
         remaining = total - (pens * cost1)
-        max_pencils = remaining // cost2
-        
+        max_pencils = remaining // cost2 if cost2 != 0 else 0
         ways += (max_pencils + 1)
-    
     return ways
+    
+print(waysToBuyPenPencils(20, 10, 5))
 
-print(waysToBuyPencils(20, 10, 5))
+
+def checkPowersOfThree(n):
+    # Check if the base 3 representation of n contains only 0s and 1s
+    while n > 0:
+        if n % 3 == 2:
+            return False
+        
+        n //= 3
+    
+    return True 
+
+
+print(checkPowersOfThree(19))  # True, because 12 = 9 + 3
+print(checkPowersOfThree(19))  # True, because 91 = 81 + 9 + 1
+
+
+# def is_power_of_four(n):
+#     if n <= 0:
+#         return False
+    
+#     while n % 4 == 0:
+#         n //= 4
+    
+#     return n == 1
+
+# # Example usage:
+# print(is_power_of_four(16)) 
+# print(is_power_of_four(15)) 

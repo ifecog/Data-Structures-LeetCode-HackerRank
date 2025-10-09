@@ -13,8 +13,7 @@ def remove_digits(s):
     
     for char in s:
         if char.isdigit():
-            if stack:
-                stack.pop()
+            stack.pop() if stack else '#'
                 
         else:
             stack.append(char)

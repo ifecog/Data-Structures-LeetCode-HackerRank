@@ -1,64 +1,27 @@
-import bisect
-
-def can_place_blocks(queries):
-    obstacles = [0]
-    result = []
+# 4. 
+def max_profit(prices, k):
+    if not prices or k == 0:
+        return 0
     
-    for q in queries:
-        if q[0] == 1:
-            x = q[1]
-            bisect.insort(obstacles, x)
-            
-        elif q[0] == 2:
-            x, sz = q[1], q[2]
-            can_place = False
-            
-            idx = bisect.bisect_right(obstacles, x)
-            
-            for i in range(1, idx):
-                if obstacles[i] - obstacles[i - 1] >= sz:
-                    can_place = True
-                    break
-                
-            if not can_place:
-                last_obstacle = obstacles[idx - 1] if idx > 0 else 0
-                
-                if x - last_obstacle >= sz:
-                    can_place = True
-                
-            result.append(can_place)
-            
-    return result
-
-queries = [[1,7],[2,7,6],[1,2],[2,7,5],[2,7,6]]
-print(can_place_blocks(queries))
-
-
-
-# # 4. 
-# def max_profit(prices, k):
-#     if not prices or k == 0:
-#         return 0
+    n = len(prices)
     
-#     n = len(prices)
+    if k >= n // 2:
+        return sum(max(prices[i] - prices[i - 1], 0) for i in range(1, n))
     
-#     if k >= n // 2:
-#         return sum(max(prices[i] - prices[i - 1], 0) for i in range(1, n))
+    dp = [[0] * n for _ in range(k + 1)]
     
-#     dp = [[0] * n for _ in range(k + 1)]
-    
-#     for i in range(1, k + 1):
-#         max_diff = -prices[0]
+    for i in range(1, k + 1):
+        max_diff = -prices[0]
         
-#         for j in range(1, n):
-#             dp[i][j] = max(dp[i][j - 1], prices[j] + max_diff)
-#             max_diff = max(max_diff, dp[i - 1][j] - prices[j])
+        for j in range(1, n):
+            dp[i][j] = max(dp[i][j - 1], prices[j] + max_diff)
+            max_diff = max(max_diff, dp[i - 1][j] - prices[j])
             
-#     return dp[k][n - 1]
+    return dp[k][n - 1]
 
-# prices = [3,2,6,5,0,3]
-# k = 2
-# print(max_profit(prices, k))
+prices = [3,2,6,5,0,3]
+k = 2
+print(max_profit(prices, k))
 
 # # 3.
 # def max_profit(prices):

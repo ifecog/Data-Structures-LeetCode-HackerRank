@@ -11,31 +11,34 @@ Implement the MedianFinder class:
 """
 
 import heapq
-
 class MedianFinder:
     def __init__(self):
-        self.left = [] # Max heap (store negaative value)
-        self.right = [] # Min heap 
-        
-    def addNum(self, num):
-        if not self.left or num <= -self.left[0]:
-            heapq.heappush(self.left, -num)
-        
-        else:
-            heapq.heappush(self.right, num)
-            
-        # Balance the heaps
-        if len(self.left) > len(self.right) + 1:
-            heapq.heappush(self.right, -heapq.heappop(self.left))
-        elif len(self.right) > len(self.left):
-            heapq.heappush(self.left, -heapq.heappop(self.right))
-            
-    def findMedian(self):
-        if len(self.left) > len(self.right):
-            return -self.left[0]
-        
-        return (-self.left[0] + self.right[0]) / 2
+        self.max_heap = []
+        self.min_heap = []
     
+    def balance(self):
+        while len(self.max_heap) > len(self.min_heap) + 1:
+            heapq.heappush(
+                self.min_heap, -heapq.heappop(self.max_heap)
+            )
+        while len(self.max_heap) < len(self.min_heap):
+            heapq.heappush(
+                self.max_heap, -heapq.heappop(self.min_heap)
+            )
+    
+    def addNum(self, num: int):
+        if self.max_heap and num <= -self.max_heap[0]:
+            heapq.heappush(self.max_heap, -num)
+        else:
+            heapq.heappush(self.min_heap, num)
+        self.balance()
+    
+    def findMedian(self):
+        if len(self.max_heap) > len(self.min_heap):
+            return -self.max_heap[0]
+        else:
+            return (-self.max_heap[0] + self.min_heap[0]) / 2
+        
 mf = MedianFinder()
 mf.addNum(2)
 mf.addNum(3)

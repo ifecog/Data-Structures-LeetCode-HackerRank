@@ -1,31 +1,33 @@
 # def closest_palindrome(n):
-#     # Convert n to int for the purpose of incrementing
-#     n = int(n)
+#     if n == '1':
+#         return '0'
     
-#     def is_palindrome(s):
-#         return s == s[::-1]
+#     length = len(n)
+#     candidates = set()
     
+#     low = '9' * (length - 1) if length > 1 else '0'
+#     high = '1' + '0' * (length - 1) + '1'
     
-#     def get_smaller_palindrome(x):
-#         x -= 1
-#         while x > 0 and not is_palindrome(str(x)):
-#             x -= 1
+#     candidates.add(low)
+#     candidates.add(high)
+    
+#     prefix = int(n[:(length + 1) // 2])
+#     print(str(prefix))
+    
+#     for diff in [-1, 0, 1]:
+#         new_prefix = str(prefix + diff)
         
-#         return x
+#         if length % 2 == 1:
+#             candidate = new_prefix + new_prefix[-2::-1]
+#         else:
+#             candidate = new_prefix + new_prefix[::-1]
+#         candidates.add(candidate)
+        
+#     candidates.discard(n)
+#     print(candidates)
     
+#     return min(candidates, key=lambda i: (abs(int(i) - int(n)), int(i)))
     
-#     def get_higher_palindrome(x):
-#         x += 1
-#         while True:
-#             if is_palindrome(str(x)):
-#                 return x
-#             x += 1
-    
-#     smaller_palindrome = get_smaller_palindrome(n)
-#     higher_palindrome = get_higher_palindrome(n)
-    
-#     return str(smaller_palindrome) if abs(n - smaller_palindrome) <= abs(higher_palindrome - n) else str(higher_palindrome)
-
 
 # # Example usage:
 # n = "12345"
@@ -42,7 +44,7 @@
 # print(is_palindrome(a))
 
 
-def palindrone(n):
+def palindrome(n):
     while True:
         n = str(n)
         if n == n[::-1]:
@@ -54,4 +56,4 @@ def palindrone(n):
 
 # Example usage
 number = 565372
-print(palindrone(number))
+print(palindrome(number))

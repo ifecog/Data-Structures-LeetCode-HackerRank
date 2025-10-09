@@ -7,8 +7,8 @@ The cost of painting each house with a certain color is represented by a n x 3 c
 Note:
 All costs are positive integers."""
 
-# dp[i][0] = costs[i][0] + min(costs[i][1], min[costs][i][2])
-# base case: dp[0][j] = costs[0][j]
+# dp[i][0] = costs[i][0] + min(costs[i - 1][1], min[costs][i - 1][2])
+# min cost = min(dp[n - 1][0], dp[n - 1][1], dp[n - 1][2])
 
 def minCost(costs):
     if not costs:

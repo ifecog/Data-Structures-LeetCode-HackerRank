@@ -1,45 +1,31 @@
-from collections import deque, Counter, defaultdict
+"""Given n non-negative integers representing an elevation map where the width of each bar is 1, compute how much water it can trap after raining."""
 
-
-def waysToBuyPencils(total, cost1, cost2):
-    ways = 0
-    max_pens = total // cost1
+def trap(height):
+    if not height:
+        return 0
     
-    for pens in range(max_pens + 1):
-        remaining = total - (pens * cost1)
-        max_pencils = remaining // cost2
-        
-        ways +=(max_pencils + 1)
+    left, right = 0, len(height) - 1
+    left_max, right_max = height[left], height[right]
     
-    return ways
-
-
-# def trap(height):
-#     if not height:
-#         return 0
+    water_trapped = 0
     
-#     left, right = 0, len(height) - 1
-#     left_max, right_max = height[left], height[right]
-    
-#     water_trapped = 0
-    
-#     while left < right:
-#         if left_max < right_max:
-#             left += 1
+    while left < right:
+        if left_max < right_max:
+            left += 1
             
-#             left_max = max(left_max, height[left])
-#             water_trapped += left_max - height[left]
+            left_max = max(left_max, height[left])
+            water_trapped += left_max - height[left]
             
-#         else:
-#             right -= 1
+        else:
+            right -= 1
             
-#             right_max = max(right_max, height[right])
-#             water_trapped += right_max - height[right]
+            right_max = max(right_max, height[right])
+            water_trapped += right_max - height[right]
     
-#     return water_trapped
+    return water_trapped
 
-# # Example usage
-# length = [0,1,0,2,1,0,1,3,2,1,2,1]
-# print(trap(length))
+# Example usage
+length = [0,1,0,2,1,0,1,3,2,1,2,1]
+print(trap(length))
 
 

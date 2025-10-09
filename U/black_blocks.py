@@ -19,7 +19,8 @@ def countBlackBlocks(m, n, coordinates):
                 
                 if 0 <= ni < m - 1 and 0 <= nj < n - 1:
                     block_counts[(ni, nj)] += 1
-                    
+    
+    print(block_counts)                
     result = [0] * 5
     for count in block_counts.values():
         result[count] += 1

@@ -1,4 +1,4 @@
-def max_sum(arr):
+def maxSum(arr):
     """Given an array arr[] of n integers, find the maximum that maximizes the sum of the value of i*arr[i] where i varies from 0 to n-1.
 
     Args:
@@ -8,6 +8,10 @@ def max_sum(arr):
         int: The maximum sum
     """
     
+    # S0 = 0 * arr[0] + 1 * arr[1] + ... + n * arr[n - 1]
+    # After one rotation,
+    # Snew = S0 + sum of array - (n * arr[n - 1])
+       
     n = len(arr)
     
     # 1. Calculate the initial sum and the total sum of the array
@@ -31,5 +35,5 @@ def max_sum(arr):
 
 # Example usage:
 arr = [8, 3, 1, 2]
-print(max_sum(arr))
+print(maxSum(arr))
     

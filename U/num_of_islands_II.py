@@ -20,8 +20,7 @@ class NumIslands2:
     def find(self, x):
         """Find root with path compression"""
         if self.parent[x] != x:
-            self.parent[x] = self.find(self.parent[x])
-            
+            self.parent[x] = self.find(self.parent[x])            
         return self.parent[x]
     
     def union(self, x, y):
@@ -47,10 +46,9 @@ class NumIslands2:
     def setLand(self, i, j):
         if self.grid[i][j] == 1:
             return
-        
         self.grid[i][j] = 1
-        idx = self._get_id(i, j)
         
+        idx = self._get_id(i, j)
         self.parent[idx] = idx
         self.rank[idx] = 0
         self.num_islands += 1
@@ -107,3 +105,5 @@ def closedIsland(grid):
                     count += 1
                     
     return count
+
+

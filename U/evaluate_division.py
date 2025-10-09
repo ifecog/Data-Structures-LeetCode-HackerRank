@@ -17,6 +17,7 @@ def calcEquation(equations, values, queries):
         graph[a][b] = value
         graph[b][a] = 1/value
         
+    # Use dfs to walk through the graph from one variable to the other, multiplying as you go
     def dfs(start, end, visited):
         if start not in graph or end not in graph:
             return -1.0
@@ -37,7 +38,7 @@ def calcEquation(equations, values, queries):
     
         return -1.0
     
-    result = [dfs(c, d, set()) if c in graph and d in graph else -1 for c, d in queries]
+    result = [dfs(c, d, set()) if c in graph and d in graph else -1.0 for c, d in queries]
     
     return result
             

@@ -4,6 +4,8 @@ Given two strings text1 and text2, return the length of their longest common sub
 A subsequence of a string is a new string generated from the original string with some characters (can be none) deleted without changing the relative order of the remaining characters.
 """
 
+# dp[i][j] = length of LCS between text1[0..i-1] and text2[0..j-1]
+
 def longestCommonSubsequence(text1, text2):
     m, n = len(text1), len(text2)
     

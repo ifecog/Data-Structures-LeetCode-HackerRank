@@ -5,7 +5,7 @@ Note: You are not allowed to use any built-in function which evaluates strings a
 def calculate(s):
     stack = [] # To handle parenthesis
     current_num = 0
-    sign = 1 # 1 for positice, -1 for negative
+    sign = 1 # 1 for +ve, -1 for -ve
     result = 0
     
     for char in s:
@@ -39,5 +39,5 @@ def calculate(s):
     
     return result
 
-s = " 2-1 + 2 "
+s = " 2-1 + 10 "
 print(calculate(s))

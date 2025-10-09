@@ -33,3 +33,32 @@ def minMeetingRooms(intervals):
 # Example usage
 intervals = [[0, 30], [5, 10], [15, 20]]
 print(minMeetingRooms(intervals))
+
+
+import heapq
+
+def minMachines(intervals):
+    if not intervals:
+        return 0
+
+    # Step 1: Sort intervals by start time
+    intervals.sort(key=lambda x: x[0])
+
+    # Min-heap to track earliest finishing process
+    heap = []
+
+    for start, end in intervals:
+        # Step 2: If the earliest process finished before current starts, reuse machine
+        if heap and heap[0] <= start:
+            heapq.heappop(heap)  # free up the machine
+
+        # Step 3: Assign current process (push end time into heap)
+        heapq.heappush(heap, end)
+
+    # Step 4: Heap size = number of machines needed
+    return len(heap)
+
+
+# Example usage
+intervals = [[0, 30], [5, 10], [15, 20]]
+print(minMachines(intervals))

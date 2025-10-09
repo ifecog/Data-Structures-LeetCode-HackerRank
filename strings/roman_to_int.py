@@ -1,5 +1,4 @@
-def roman_to_int(s):
-    """Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.
+"""Roman numerals are represented by seven different symbols: I, V, X, L, C, D and M.
 
 Symbol       Value
 I             1
@@ -20,8 +19,9 @@ Given a roman numeral, convert it to an integer.
 
     Args:
         s (string): a string representing a roman numeral
-    """
-    
+"""
+
+def romanToInt(s):    
     n = len(s)
     # Initialize a dict to map roman numerals to their respective integer values
     roman_map = {
@@ -46,5 +46,5 @@ Given a roman numeral, convert it to an integer.
 
 # Example usage:
 roman_numeral = "MCDII"
-result = roman_to_int(roman_numeral)
+result = romanToInt(roman_numeral)
 print(result)

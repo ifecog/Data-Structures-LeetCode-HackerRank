@@ -4,7 +4,14 @@ The cost of connecting two points [xi, yi] and [xj, yj] is the manhattan distanc
 
 Return the minimum cost to make all points connected. All points are connected if there is exactly one simple path between any two points."""
 
+# This is called the Minimum Spanning Tree Problem (MST) and can be solved using Prim's algorithm or Krukal's (DSU) algorithm
+
 import heapq
+
+
+# Maintain a priority queue to connect the nearest unvisited node
+# Add the connection cost to the total cost
+# Continue until all nodes are connected
 
 def minCostConnectPoints(points):
     n = len(points)
@@ -32,7 +39,7 @@ points = [[0,0],[2,2],[3,10],[5,2],[7,0]]
 print(minCostConnectPoints(points))
 
 
-# # Kruskal'ss algorithm
+# # Kruskal's algorithm
 # class DSU:
 #     def __init__(self, n):
 #         self.parent = list(range(n))

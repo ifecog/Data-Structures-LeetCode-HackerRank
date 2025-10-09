@@ -8,10 +8,11 @@ If it cannot be done, return -1."""
 
 
 def min_domino_rotations(tops, bottoms):
+    n = len(tops)
+    
     def check(target):
-        top_rotations = bottom_rotations = 0
-        
-        for i in range(len(tops)):
+        top_rotations = bottom_rotations = 0        
+        for i in range(n):
             if tops[i] != target and bottoms[i] != target:
                 return float('inf')
             

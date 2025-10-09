@@ -17,17 +17,15 @@ def largestIsland(grid):
     
     def dfs(i, j, current_label):
         if i < 0 or j < 0 or i >= n or j >= n or grid[i][j] != 1:
-            return 0
-        
+            return 0        
         grid[i][j] = current_label
-        area = 1
         
+        area = 1
         for di, dj in directions:
             area += dfs(i + di, j + dj, current_label)
-            
         return area
 
-    # Step1: Label all islands and return their areas
+    # Step1: Label all islands and record their areas
     for i in range(n):
         for j in range(n):
             if grid[i][j] == 1:
@@ -42,8 +40,8 @@ def largestIsland(grid):
     for i in range(n):
         for j in range(n):
             if grid[i][j] == 0:
-                neighbor = set()
-                area = 1
+                adjacent_islands = set()
+                current_potential_area = 1
                 
                 for di, dj in directions:
                     ni, nj = i + di, j + dj
@@ -51,11 +49,11 @@ def largestIsland(grid):
                     if 0 <= ni < n and 0 <= nj < n:
                         island_idx = grid[ni][nj]
                         
-                        if island_idx > 1 and island_idx not in neighbor:
-                            neighbor.add(island_idx)
-                            area += island_area[island_idx]
+                        if island_idx > 1 and island_idx not in adjacent_islands:
+                            adjacent_islands.add(island_idx)
+                            current_potential_area += island_area[island_idx]
                             
-                max_area = max(max_area, area)
+                max_area = max(max_area, current_potential_area)
                 
     return max_area if max_area > 0 else n * n
   
