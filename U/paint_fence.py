@@ -14,19 +14,30 @@ n and k are non-negative integers."""
 # Else: diff[i] = (same[i - 1] + diff[i - 1]) * (k - 1) 
 
 def numWays(n, k):
+    # Edge cases
     if n == 0:
         return 0
     if n == 1:
-        return k
+        return k  # Can paint single post any of k colors
     
-    same = 0
-    diff = k
+    # Initial state for post 1
+    same = 0  # No previous post to match
+    diff = k  # Can choose any of k colors
     
-    for _ in range(2, n + 1):
+    # Build up solutions for posts 2 through n
+    for i in range(2, n + 1):
+        # Ways to paint post i SAME as post i-1
+        # Only possible if posts i-2 and i-1 are different
         new_same = diff
+        
+        # Ways to paint post i DIFFERENT from post i-1
+        # Can extend any sequence, with (k-1) color choices
         new_diff = (same + diff) * (k - 1)
+        
+        # Update for next iteration
         same, diff = new_same, new_diff
     
+    # Total ways = sequences ending with same + sequences ending with different
     return same + diff
 
 print(numWays(3, 2))

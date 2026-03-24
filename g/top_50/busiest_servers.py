@@ -7,71 +7,38 @@ Otherwise, assign the request to the next available server (wrapping around the 
 You are given a strictly increasing array arrival of positive integers, where arrival[i] represents the arrival time of the ith request, and another array load, where load[i] represents the load of the ith request (the time it takes to complete). Your goal is to find the busiest server(s). A server is considered busiest if it handled the most number of requests successfully among all the servers.
 
 Return a list containing the IDs (0-indexed) of the busiest server(s). You may return the IDs in any order."""
-
-from sortedcontainers import SortedList
 import heapq
+import bisect
 
 def busiestServers(k, arrival, load):
     request_count = [0] * k
-    # Sorted list to keep track of available servers
-    available_servers = SortedList(range(k))
-    print(available_servers)
-    # Priority queue for busy servers (end_time, server_id)
-    busy_servers = []
+    busy_servers = []  # (end_time, server_id)
+    available_servers = list(range(k))  # keep sorted
     
     for i, start_time in enumerate(arrival):
-        # Free up servers that have finished off processing
+        # Free servers that have finished
         while busy_servers and busy_servers[0][0] <= start_time:
-            end_time, server_id = heapq.heappop(busy_servers)
-            available_servers.add(server_id)
-            
+            _, server_id = heapq.heappop(busy_servers)
+            bisect.insort(available_servers, server_id)
+        
         if not available_servers:
-            continue
+            continue  # Request dropped
         
-        # Find the next available server
-        idx = available_servers.bisect_left(i % k)
+        # Find next available server starting from i % k
+        target = i % k
+        idx = bisect.bisect_left(available_servers, target)
         if idx == len(available_servers):
-            idx = 0
-            
-        server_id = available_servers[idx]
-        available_servers.remove(server_id)
-        
-        # Assign the request
+            idx = 0  # wrap around
+        server_id = available_servers.pop(idx)
+
+        # Schedule request
+        end_time = start_time + load[i]
+        heapq.heappush(busy_servers, (end_time, server_id))
         request_count[server_id] += 1
-        heapq.heappush(busy_servers, (start_time + load[i], server_id))
-        
-    max_request = max(request_count)
-    return [i for i, count in enumerate(request_count) if count == max_request]
-
-
-# def busiestServers(k, arrival, load):
-#     # Keep track of the next available time for each server
-#     next_available = [0] * k    
-#     # Count how many requests each server has handled 
-#     request_count = [0] * k
     
-#     for i in range(len(arrival)):
-#         arrival_time = arrival[i]
-#         server = i % k
-        
-#         for _ in range(k):
-#             if next_available[server] <= arrival_time:
-#                 next_available[server] = arrival_time + load[i]
-#                 request_count[server] += 1
-#                 break
-            
-#             # Move non to the next server
-#             server = (server + 1) % k
-    
-#     # Get the max request        
-#     max_request = max(request_count)
-    
-#     busiest = [i for i, count in enumerate(request_count) if count == max_request]
-    
-#     return busiest
-
-
-        
+    max_requests = max(request_count)
+    return [i for i, count in enumerate(request_count) if count == max_requests]
+  
 k = 3
 arrival = [1, 2, 3, 4, 5]
 load = [5, 2, 3, 3, 3]

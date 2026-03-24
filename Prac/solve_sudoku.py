@@ -1,103 +1,50 @@
-# def solve_sudoku(board):
-    # def is_valid_sudoku(board):
-    #     rows = [set() for _ in range(9)]
-    #     cols = [set() for _ in range(9)]
-    #     boxes = [set() for _ in range(9)]
-        
-    #     for i in range(9):
-    #         for j in range(9):
-    #             num = board[i][j]
-    #             if num == '.':
-    #                 continue
-                
-    #             if num in rows[i]:
-    #                 return False
-    #             rows[i].add(num)
-
-    #             if num in cols[j]:
-    #                 return False
-    #             cols[j].add(num)
-                
-    #             box_index = ((i // 3) * 3) + (j // 3)
-    #             if num in boxes[box_index]:
-    #                 return False
-    #             boxes[box_index].add(num)
-        
-    #     return True
-    
-    # for i in range(9):
-    #     for j in range(9):            
-    #         if board[i][j] == '.':
-                
-    #             for num in map(str, range(1, 10)):
-    #                 board[i][j] = num
-
-    #                 if is_valid_sudoku(board):                    
-    #                     if solve_sudoku(board):
-    #                         return True
-                    
-    #                 board[i][j] = '.'
-                    
-    #             return False
-            
-    # return True   
-
-
-
-def solve_sudoku(board):
+def solveSudoku(board):
     rows = [set() for _ in range(9)]
     cols = [set() for _ in range(9)]
     boxes = [set() for _ in range(9)]
     
+    unsolved = []
+    
+    def get_box_idx(i, j):
+        return (i//3)*3 + (j // 3)
+    
     for i in range(9):
         for j in range(9):
-            if board[i][j] != '.':
-                num = board[i][j]
-                
+            num = board[i][j]
+            if num == '.':
+                unsolved.append((i, j))
+            else:
                 rows[i].add(num)
                 cols[j].add(num)
-                box_index = ((i // 3) * 3) + (j // 3)
-                boxes[box_index].add(num)
-                
+                boxes[get_box_idx(i, j)].add(num)
+    
     def is_valid(i, j, num):
-        box_index = ((i // 3) * 3) + (j // 3)
-        return num not in rows[i] and num not in cols[j] and num not in boxes[box_index]
+        return num not in rows[i] and num not in cols[j] and num not in boxes[get_box_idx(i, j)]
     
-    
-    def solve():
-        for i in range(9):
-            for j in range(9):
-                if board[i][j] == '.':
-                    
-                    for num in map(str, range(1, 10)):
-                        if is_valid(i, j, num):
-                            board[i][j] = num
-                            
-                            rows[i].add(num)
-                            cols[j].add(num)
-                            boxes[((i // 3) * 3) + (j // 3)].add(num)
-                            
-                            if solve():
-                                return True
-                            
-                            # Undo the move
-                            board[i][j] = '.'
-                            
-                            rows[i].remove(num)
-                            cols[j].remove(num)
-                            boxes[((i // 3) * 3) + (j // 3)].remove(num)
-                        
-                    return False
+    def solve(pos):
+        if pos == len(unsolved):
+            return True
         
-        return True
+        i, j = unsolved[pos]
+        for num in map(str, range(1, 10)):
+            if is_valid(i, j, num):
+                board[i][j] = num
+                rows[i].add(num)
+                cols[j].add(num)
+                boxes[get_box_idx(i, j)].add(num)
+                
+                if solve(pos + 1):
+                    return True
+                
+                board[i][j] = '.'
+                rows[i].remove(num)
+                cols[j].remove(num)
+                boxes[get_box_idx(i, j)].remove(num)
+        
+        return False
     
-    solve()
-
-
-# board = [
-#     [".",".",".",".",".",".",".",".","."],[".","9",".",".","1",".",".","3","."],[".",".","6",".","2",".","7",".","."],[".",".",".","3",".","4",".",".","."],["2","1",".",".",".",".",".","9","8"],[".",".",".",".",".",".",".",".","."],[".",".","2","5",".","6","4",".","."],[".","8",".",".",".",".",".","1","."],[".",".",".",".",".",".",".",".","."]
-# ]
-
+    solve(0)
+    
 board = [
     ["5","3",".",".","7",".",".",".","."],
     ["6",".",".","1","9","5",".",".","."],
@@ -111,6 +58,6 @@ board = [
 ]
 
 
-solve_sudoku(board)
+solveSudoku(board)
 for row in board:
     print(row)

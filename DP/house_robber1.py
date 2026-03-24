@@ -11,22 +11,26 @@
 """
     
 def rob(nums):   
-    n = len(nums)
+    # n = len(nums)
     
-    if not nums:
-        return 0    
-    if n == 1:
-        return nums[0]
+    # if not nums:
+    #     return 0    
+    # if n == 1:
+    #     return nums[0]
     
-    # Initialize 2 variables to store the maximum amount up to the last 2 houses
-    prev2 = nums[0]
-    prev1 = max(nums[0], nums[1])
+    # # Initialize 2 variables to store the maximum amount up to the last 2 houses
+    # prev2 = nums[0]
+    # prev1 = max(nums[0], nums[1])
     
-    for i in range(2, n):
-        current = max(prev1, prev2 + nums[i])
-        prev2 = prev1
-        prev1 = current
+    # for i in range(2, n):
+    #     current = max(prev1, prev2 + nums[i])
+    #     prev2 = prev1
+    #     prev1 = current
     
+    # return prev1
+    prev2, prev1 = 0, 0
+    for num in nums:
+        prev2, prev1 = prev1, max(prev1, prev2 + num)
     return prev1
 
 # Example usage:

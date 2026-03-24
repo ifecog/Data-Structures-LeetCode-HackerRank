@@ -37,4 +37,17 @@ def wallsAndGates(rooms):
     
     return []
             
-    
+# 🧠 Example Usage:
+INF = 2147483647
+rooms = [
+    [INF,  -1,   0,  INF],
+    [INF, INF, INF,  -1],
+    [INF,  -1, INF,  -1],
+    [0,    -1, INF, INF]
+]
+
+wallsAndGates(rooms)
+
+print("\nAfter filling with distances:")
+for row in rooms:
+    print(row)

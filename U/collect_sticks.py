@@ -24,7 +24,7 @@ def collect_sticks(forest, bird):
         if not (0 <= pos < n):
             break        
         while 0 <= pos < n and forest[pos] == 0:
-            pos  += direction
+            pos += direction
             
         # Pick the stick
         nest_size += forest[pos]

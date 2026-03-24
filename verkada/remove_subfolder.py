@@ -7,13 +7,13 @@ The format of a path is one or more concatenated strings of the form: '/' follow
     For example, "/leetcode" and "/leetcode/problems" are valid paths while an empty string and "/" are not.
 """
 
-def removeSubfolders(folder):
-    folder.sort()
+def removeSubfolders(folders):
+    folders.sort()
     result = []
     
-    for f in folder:
-        if not result or not f.startswith(result[-1] + '/'):
-            result.append(f)
+    for folder in folders:
+        if not result or not folder.startswith(result[-1] + '/'):
+            result.append(folder)
     
     return result
 

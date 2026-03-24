@@ -10,32 +10,37 @@ import threading
 from enum import Enum
 
 
-def updateMatrix(mat):
-    if not mat or not mat[0]:
-        return 0
-    
-    m, n = len(mat), len(mat[0])
-    distance = [[float('inf')] * n for _ in range(m)]
-    
-    queue = deque()
-    for i in range(m):
-        for j in range(n):
-            if mat[i][j] == 0:
-                distance[i][j] = 0
-                queue.append((i, j))
-    
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
-    while queue:
-        i, j = queue.popleft()
+class TrieNode:
+    def __init__(self):
+        self.children = {}
+        self.is_end = False
         
-        for di, dj in directions:
-            ni, nj = i + di, j + dj
-            
-            if 0 <= ni < m and 0 <= nj < n and distance[ni][nj] > distance[i][j] + 1:
-                distance[ni][nj] = distance[i][j] + 1
-                queue.append((ni, nj))
+class Trie:
+    def __init__(self):
+        self.root = TrieNode()
     
-    return distance
-
-mat = [[0,0,0],[0,1,0],[1,1,1]]
-print(updateMatrix(mat))
+    def addWord(self, word: str):
+        node = self.root
+        for ch in word:
+            if ch not in node.children:
+                node.children[ch] = TrieNode()
+            node = node.children[ch]
+        node.is_end = True
+        
+    def search(self, word: str):
+        def dfs(index, node):
+            if index == len(word):
+                return node.is_end.
+            
+            ch = word[index] 
+            if ch == '.':
+                for child in node.children.values():
+                    if dfs(index + 1, child):
+                        return True
+                return False
+            
+            else:
+                if ch not in node.children:
+                    return False
+                return dfs(index + 1, node.children[ch])
+            

@@ -3,7 +3,7 @@
 The cost of painting each house with a certain color is represented by a n x k cost matrix. For example, costs[0][0] is the cost of painting house 0 with color 0; costs[1][2] is the cost of painting house 1 with color 2, and so on... Find the minimum cost to paint all houses."""
 
 """
-dp[i][j] id the minimum cost to paint house i with color j
+dp[i][j] is the minimum cost to paint house i with color j
 
 dp[i][j] = cost[i][j] + min(dp[i - 1][x] for x != j)
 """

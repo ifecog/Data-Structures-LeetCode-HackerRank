@@ -8,4 +8,4 @@ def find_difference(nums1, nums2):
 # Example usage:
 nums1 = [1, 2, 3]
 nums2 = [2, 4, 6]
-print(find_difference(nums1, nums2))
+print(find_difference(nums1, nums2)) 

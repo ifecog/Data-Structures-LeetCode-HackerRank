@@ -1,12 +1,8 @@
-"""In a social group, there are N people, with unique integer ids from 0 to N-1.
+"""There are n people in a social group labeled from 0 to n - 1. You are given an array logs where logs[i] = [timestampi, xi, yi] indicates that xi and yi will be friends at the time timestampi.
 
-We have a list of logs, where each logs[i] = [timestamp, id_A, id_B] contains a non-negative integer timestamp, and the ids of two different people.
+Friendship is symmetric. That means if a is friends with b, then b is friends with a. Also, person a is acquainted with a person b if a is friends with b, or a is a friend of someone acquainted with b.
 
-Each log represents the time in which two different people became friends.  Friendship is symmetric: if A is friends with B, then B is friends with A.
-
-Let's say that person A is acquainted with person B if A is friends with B, or A is a friend of someone acquainted with B.
-
-Return the earliest time for which every person became acquainted with every other person. Return -1 if there is no such earliest time.
+Return the earliest time for which every person became acquainted with every other person. If there is no such earliest time, return -1.
 
 
 ✅ Key Idea: Union-Find (DSU)
@@ -54,10 +50,10 @@ def earliestAcq(logs, n):
     logs.sort()
     uf = UnionFind(n)
     
-    for time, a, b in logs:
+    for timestamp, a, b in logs:
         if uf.union(a, b):
             if uf.components == 1:
-                return time
+                return timestamp
             
     return -1
 

@@ -26,10 +26,15 @@ def wordBreak(s, wordDict):
                 
                 for rest in rest_sentences:
                     # Avoid extra space at the end
-                    sentence = word if rest == '' else word + ' ' + end
+                    sentence = word if rest == '' else word + ' ' + rest
                     sentences.append(sentence)
                     
         memo[start] = sentences
         return sentences
     
     return dfs(0)
+
+
+s = "catsanddog"
+wordDict = ["cat","cats","and","sand","dog"]
+print(wordBreak(s, wordDict))

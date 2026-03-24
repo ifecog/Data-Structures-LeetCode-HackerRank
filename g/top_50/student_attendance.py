@@ -12,29 +12,39 @@ Given an integer n, return the number of possible attendance records of length n
 dp[i][j][k] = number of valid records of length i with j absences and k trailing Ls
 """
 
-def checkRecord(n):
-    MOD = (10 ** 9) + 7
-    
+def checkRecord(n: int) -> int:
+    MOD = 10**9 + 7
+
+    # dp[i][j][k]:
+    # i = length of record
+    # j = number of 'A's used (0 or 1)
+    # k = number of trailing 'L's (0, 1, or 2)
     dp = [[[0] * 3 for _ in range(2)] for _ in range(n + 1)]
-    dp[0][0][0] = 1 # Base Case: empty record is valid
-    
+
+    # Base case: empty record
+    dp[0][0][0] = 1
+
     for i in range(n):
         for j in range(2):
             for k in range(3):
                 if dp[i][j][k] == 0:
                     continue
-                
-                # Add 'P'
+
+                # 1️⃣ Add 'P' (Present)
+                # Resets trailing Ls
                 dp[i + 1][j][0] = (dp[i + 1][j][0] + dp[i][j][k]) % MOD
-                
-                # Add 'A' only if j < 1
+
+                # 2️⃣ Add 'A' (Absent)
+                # Only if we haven't used an 'A' yet
                 if j < 1:
                     dp[i + 1][j + 1][0] = (dp[i + 1][j + 1][0] + dp[i][j][k]) % MOD
-                    
-                # Add 'L' only if k < 2
+
+                # 3️⃣ Add 'L' (Late)
+                # Only if it doesn't create 3 consecutive Ls
                 if k < 2:
                     dp[i + 1][j][k + 1] = (dp[i + 1][j][k + 1] + dp[i][j][k]) % MOD
-    
+
+    # Sum all valid states of length n
     return sum(dp[n][j][k] for j in range(2) for k in range(3)) % MOD
 
 

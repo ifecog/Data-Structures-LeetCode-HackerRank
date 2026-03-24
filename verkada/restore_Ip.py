@@ -18,12 +18,8 @@ def restoreIPAddresses(s):
                 break
             segment = s[start:start+length]
             
-            # Leading zero not allowed unless segment is '0'
-            if segment[0] == '0' and length > 1:
-                continue
-            
-            # Value must be <= 255
-            if int(segment) > 255:
+            # Leading zero not allowed unless segment is '0' and value must be <= 255
+            if not (1 <= length <= 3) or (segment[0] == '0' and length > 1) or not (0 <= int(segment) <= 255):
                 continue
             
             # Choose this segment

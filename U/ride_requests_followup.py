@@ -18,7 +18,7 @@ def maxEarnings(requests):
         # Option 1: skip this ride
         option1 = dp[i - 1]
         
-        # Option 2: Take this ride. Find first nonn-overlapping ride with binary search
+        # Option 2: Take this ride. Find first non-overlapping ride with binary search
         j = bisect.bisect_right(ends, starts[i - 1]) - 1
         
         option2 = dp[j] + profits[i - 1]

@@ -1,14 +1,4 @@
-from collections import deque
-
-class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
-        
-        
-def rightSideView(root):
-    """Given the root of a binary tree, imagine yourself standing on the right side of it, return the values of the nodes you can see ordered from top to bottom.
+"""Given the root of a binary tree, imagine yourself standing on the right side of it, return the values of the nodes you can see ordered from top to bottom.
 
     Args:
         root (root): root of the binary tre
@@ -16,7 +6,16 @@ def rightSideView(root):
     Returns:
         list: _description_
     """
-    
+
+from collections import deque
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+        
+        
+def rightSideView(root):   
     if not root:
         return []
     

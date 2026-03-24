@@ -14,8 +14,7 @@ def compress(chars):
     if not chars:
         return []
     
-    write = 0
-    read = 0
+    read = write = 0
     
     while read < len(chars):
         start = read
@@ -37,7 +36,7 @@ def compress(chars):
                 chars[write] = digit
                 write += 1
                 
-    return chars[:write]
+    return write
 
 # Example usage
 chars = ["a","a","b","b","c","c","c"]

@@ -29,7 +29,7 @@ def maxPathSum(root):
         # Update global max
         max_sum = max(max_sum, current_path_sum)
         
-        # Return the bext path extending to the parent
+        # Return the best path extending to the parent
         return node.val + max(left_gain, right_gain)
     
     dfs(root)

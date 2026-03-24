@@ -12,9 +12,6 @@ def longestIncreasingPath(matrix):
     # Memoization table to store computed results
     memo = {}
     
-    # Directions: up, down, left, right
-    directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-    
     def dfs(i, j):
         """
         DFS with memoization to find longest path starting from (i, j)
@@ -27,7 +24,7 @@ def longestIncreasingPath(matrix):
         max_length = 1
         
         # Try all four directions
-        for di, dj in directions:
+        for di, dj in [(-1, 0), (1, 0), (0, -1), (0, 1)]:
             ni, nj = i + di, j + dj
             
             # Check bounds and increasing condition

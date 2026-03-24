@@ -6,15 +6,12 @@ from collections import deque
 
 def shortestPath(grid, k):
     m, n = len(grid), len(grid[0])
-    directions = [
-        (0, 1), (0, -1), (1, 0), (-1, 0)
-    ]
     
     # Initialize visited array with infinity
     visited = [[float('inf')] * n for _ in range(m)]
     visited[0][0] = 0
     
-    queue = deque([(0, 0, 0, 0)])
+    queue = deque([(0, 0, 0, 0)]) # (i, j, steps, obstacles)
     
     while queue:
         i, j, steps, obstacles = queue.popleft()
@@ -23,7 +20,7 @@ def shortestPath(grid, k):
         if i == m - 1 and j == n - 1:
             return steps
         
-        for di, dj in directions:
+        for di, dj in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
             ni, nj = i + di, j + dj
             
             if 0 <= ni < m and 0 <= nj < n:

@@ -37,10 +37,11 @@ def sumPrefixScores(words):
     for word in words:
         trie.insert(word)
         
-    result = []
-    for word in words:
-        result.append(trie.prefixScore(word))
+    res = [0] * len(words)
+    for i, word in enumerate(words):
+        res[i] = trie.prefixScore(word)
     
-    return word
+    return res
         
-    
+words = ["abc","ab","bc","b"]
+print(sumPrefixScores(words))

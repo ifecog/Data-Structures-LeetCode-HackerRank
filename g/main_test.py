@@ -2,39 +2,59 @@ from collections import defaultdict, Counter, deque, OrderedDict
 import random, heapq, math, bisect
 from itertools import permutations
 from sortedcontainers import SortedList
+from typing import Optional
+from functools import lru_cache
+import math
 
 
-class DetectSquares:
-    def __init__(self):
-        self.point_count = defaultdict(int) # mao to store frequency (x, y) -> count
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
         
-    def add(self, point: list[int]):
-        x, y = point
-        self.point_count[(x, y)] += 1
+
+class Codec:
+    def serialize(self, root):
+        if not root:
+            return ""
+        
+        queue = deque([root])
+        res = []
+        
+        while queue:
+            node = queue.popleft()
+            
+            if node:
+                res.append(str(node.val))
+                queue.append(node.left)
+                queue.append(node.right)
+            else:
+                res.append("null")
+        
+        return ",".join(res)
     
-    def count(self, point: list[int]):
-        x, y = point
-        total_squares = 0
+    def deserialize(self, data):
+        if not data:
+            return None
         
-        for (x2, y2), freq in self.point_count.items():
-            # Must be on the same horizontal line, and not the same point
-            if y2 != y or x2 == x:
-                continue
+        values = data.split(",")
+        root = TreeNode(int(values[0]))
+        
+        queue = deque([root])
+        i = 1
+        
+        while queue:
+            node = queue.popleeft()
             
-            # Compute the side length
-            d = abs(x2 - x)
+            if values[i] != "null":
+                node.left = TreeNode(int(values[i]))
+                queue.append(node.left)
             
-            # Check 2 possible squares, one above and one below
-            for y_offset in [d, -d]:
-                p1 = (x, y + y_offset)
-                p2 = (x2, y + y_offset)
-                
-                # Multiply the frequency of the 3 known points
-                total_squares += (
-                    self.point_count.get(p1, 0) *
-                    self.point_count.get(p2, 0) *
-                    freq
-                )
+            if i < len(values) and values[i] != "null":
+                node.right = TreeNode(int(values[i]))
+                queue.append(node.right)
+            
+            i += 1
         
-        return total_squares
-        
+        return root

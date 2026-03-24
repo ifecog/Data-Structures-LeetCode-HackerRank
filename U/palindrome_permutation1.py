@@ -1,5 +1,14 @@
 """Given a string, determine if a permutation of the string could form a palindrome.
 """
+from collections import Counter
+
+def canFormPalin(s):
+    freq = Counter(s)
+    
+    odd_count = sum(1 for count in freq.values() if count % 2 != 0)
+    
+    return odd_count <= 1
+
 
 def canFormPalindrome(s):
     odd_chars = set()
@@ -14,4 +23,4 @@ def canFormPalindrome(s):
     return len(odd_chars) <= 1
 
 # Example usage 
-print(canFormPalindrome('aba'))
+print(canFormPalindrome('abac'))

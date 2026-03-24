@@ -1,5 +1,4 @@
-def easy_count_uber(coordinates):
-    """There is a long road with markers on it after each unit of distance. There are some ubers standing on the road. You are given the starting and ending coordinate of each uber (both inclusive).
+"""There is a long road with markers on it after each unit of distance. There are some ubers standing on the road. You are given the starting and ending coordinate of each uber (both inclusive).
     
     Note: At any given marker there may be multiple ubers or there may be none at all.
 
@@ -7,8 +6,9 @@ def easy_count_uber(coordinates):
 
     Args:
         coordinates (int): an array of coordinates
-    """
-    
+"""
+
+def easy_count_uber(coordinates):   
     # Initialize an empty set to store unique markers since sets do not store duplicates
     markers = set()
     

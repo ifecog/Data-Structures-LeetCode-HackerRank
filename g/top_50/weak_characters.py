@@ -11,7 +11,7 @@ def numberOfWeakCharacters(properties):
     max_defence = 0
     weak = 0
     
-    for attack, defence in properties:
+    for _, defence in properties:
         if defence < max_defence:
             weak += 1
         else:

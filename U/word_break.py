@@ -12,6 +12,7 @@ def wordBreak(s, wordDict):
     word_set = set(wordDict)
     n = len(s)
     dp = [False] * (n + 1)
+    print(dp)
     dp[0] = True # Empty string is valid
     
     for i in range(1, n + 1):
@@ -20,6 +21,7 @@ def wordBreak(s, wordDict):
                 dp[i] = True
                 break
     
+    print(dp)
     return dp[n]
 
 

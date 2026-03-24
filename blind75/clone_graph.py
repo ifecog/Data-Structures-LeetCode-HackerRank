@@ -17,29 +17,26 @@ For simplicity, each node's value is the same as the node's index (1-indexed). F
 An adjacency list is a collection of unordered lists used to represent a finite graph. Each list describes the set of neighbors of a node in the graph.
 
 The given node will always be the first node with val = 1. You must return the copy of the given node as a reference to the cloned graph."""
-
 class Node:
     def __init__(self, val=0, neighbors=None):
-        self.vals = val
+        self.val = val
         self.neighbors = neighbors if neighbors is not None else []
         
 def cloneGraph(node):
     if not node:
         return None
     
-    # Map original node to cloned node
-    old_to_new = {}
+    old_to_new = {}  # original -> copy mapping
     
-    # DFS function to recursively clone nodes
     def dfs(curr):
         if curr in old_to_new:
             return old_to_new[curr]
         
         # Clone the current node
-        copy = Node(curr.val)
+        copy = Node(curr.val)  # Using curr.val (fixed)
         old_to_new[curr] = copy
         
-        # Clone neighbors
+        # Clone neighbors recursively
         for neighbor in curr.neighbors:
             copy.neighbors.append(dfs(neighbor))
         
@@ -47,3 +44,25 @@ def cloneGraph(node):
     
     return dfs(node)
         
+        
+from collections import deque
+
+def cloneGraphBFS(node):
+    if not node:
+        return None
+    
+    old_to_new = {node: Node(node.val)}
+    queue = deque([node])
+    
+    while queue:
+        curr = queue.popleft()
+        
+        for neighbor in curr.neighbors:
+            if neighbor not in old_to_new:
+                old_to_new[neighbor] = Node(neighbor.val)
+                queue.append(neighbor)
+            
+            # Add neighbor to current node's copy
+            old_to_new[curr].neighbors.append(old_to_new[neighbor])
+    
+    return old_to_new[node]

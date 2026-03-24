@@ -10,33 +10,19 @@
 """
     
 def rob(nums):
-    if not nums:
-        return 0
-    
-    n = len(nums)
-    if n == 1:
+    if len(nums) == 1:
         return nums[0]
     
     def rob_linear(houses):
-        if not houses:
-            return 0
-        
-        n = len(houses)
-        if n == 1:
-            return houses[0]
-        
-        prev2 = houses[0]
-        prev1 = max(houses[0], houses[1])
-        
-        for i in range(2, n):
-            curr = max(prev1, prev2 + houses[i])
-            prev2 = prev1
-            prev1 = curr
-        
+        prev2, prev1 = 0, 0
+        for h in houses:
+            # The logic for 0 or 1 houses is naturally handled by the loop
+            prev2, prev1 = prev1, max(prev1, prev2 + h)
         return prev1
     
-    # Compute the maximum money in both scenarios (1) Exclude the last house (2) Exclude the first house
+    # Still the correct logic: compare excluding the first vs. excluding the last
     return max(rob_linear(nums[1:]), rob_linear(nums[:-1]))
+
 
 
 # Example usage

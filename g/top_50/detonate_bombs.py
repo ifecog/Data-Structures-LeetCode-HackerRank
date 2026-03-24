@@ -4,33 +4,28 @@ def maximumDetonation(bombs):
     n = len(bombs)
     
     # Build the graph as an adjacency list
-    adj_list = defaultdict(list)
-    
+    graph = defaultdict(list)    
     for i in range(n):
-        x1, y1, r1 = bombs[i]
-        
+        x1, y1, r1 = bombs[i]        
         for j in range(n):
-            if i != j:
-                x2, y2, _ = bombs[j]
-                
-                # Check if bomb[j] lies within the radius of bomb[i]
-                if ((x2 - x1) ** 2) + ((y2 - y1) ** 2) <= r1 ** 2:
-                    adj_list[i].append(j)
+            if i == j:
+                continue
+            x2, y2, _ = bombs[j]                
+            # Check if bomb[j] lies within the radius of bomb[i]
+            if ((x2 - x1) ** 2) + ((y2 - y1) ** 2) <= r1 ** 2:
+                graph[i].append(j)
                     
     def bfs(start):
         visited = {start}
         queue = deque([start])
-        count = 1
-        
+        count = 1        
         while queue:
             node = queue.popleft()
-            
-            for neighbor in adj_list[node]:
+            for neighbor in graph[node]:
                 if neighbor not in visited:
                     visited.add(neighbor)
                     queue.append(neighbor)
-                    count += 1
-            
+                    count += 1            
         return count
     
     max_detonations = 0

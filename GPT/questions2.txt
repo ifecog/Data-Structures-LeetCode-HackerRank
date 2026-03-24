@@ -1,0 +1,272 @@
+Problem Statement
+You are tasked with implementing a distributed algorithm to count all nodes in a hierarchical network where each node represents a machine in a tree structure.
+
+System Architecture
+You are given a tree where:
+
+Each node is a Machine object
+
+Communication is only allowed between parent-child nodes
+
+All communication is asynchronous
+
+
+Requirements
+1. Counting Algorithm
+Design and implement receiveMessage() to count the total number of machines in the tree:
+
+Propagation Phase:
+
+When a node receives a count_request message, it should forward the request to all its children
+
+If the node has no children (leaf), it should immediately respond with {"type": "count_response", "count": 1}
+
+Aggregation Phase:
+
+When a node receives a count_response from a child, it should record the response
+
+Once responses from all children are received, the node should:
+
+Calculate total = 1 (self) + sum of all child counts
+
+Send count_response with the total to its parent
+
+If the node is the root, the final response is the total count of all machines
+
+2. Constraints
+No global state: Each machine only knows about its parent and children
+
+Asynchronous only: Use only sendAsyncMessage() for communication
+
+No direct sibling communication: Messages must go through parent
+
+Handle multiple concurrent requests: Use request_id to distinguish different counting operations
+
+3. Example
+Consider this tree:
+
+text
+        Root
+       /    \
+     Child1 Child2
+     /   \    /   \
+   L1    L2  L3   L4
+Counting process:
+
+Root receives count_request (from external caller or could be self-initiated)
+
+Root forwards to Child1 and Child2
+
+Child1 forwards to L1 and L2
+
+L1 responds to Child1 with count=1
+
+L2 responds to Child1 with count=1
+
+Child1 now has both responses: total = 1 (self) + 1 + 1 = 3
+
+Child1 responds to Root with count=3
+
+Similarly, Child2 responds to Root with count=3
+
+Root now has both responses: total = 1 (self) + 3 + 3 = 7
+
+Root returns/prints the final count: 7 machines
+
+4. Edge Cases to Handle
+Empty tree: Single root returns 1
+
+Deep tree: Should work for any depth
+
+Lost messages: Your implementation should be robust to delayed or lost messages (hint: use timeouts or retries)
+
+Concurrent requests: Multiple count operations can happen simultaneously
+
+Node failures: Consider what happens if a child doesn't respond
+
+
+2. 
+Time-Bound GPU Credit Accounting
+
+You are designing a system to manage GPU usage credits over time.
+Credits can be added, automatically expire, and be consumed by workloads.
+
+All operations are processed in chronological order.
+
+📌 Operations
+
+The system supports the following operations, each occurring at a given timestamp t:
+
+1. Add Credits
+Add(t, x, t_expire)
+
+
+At time t, add x credits.
+
+These credits automatically expire at time t_expire.
+
+Expired credits must not be usable for future operations.
+
+2. Cost (Consume Credits)
+Cost(t, x)
+
+
+At time t, attempt to deduct x credits.
+
+Before deducting:
+
+All credits that have already expired (expiration time ≤ t) must be removed.
+
+The system checks whether the current available balance is at least x.
+
+If insufficient credits are available, return False.
+
+If sufficient credits exist:
+
+Deduct x credits.
+
+Credits must be consumed in order of earliest expiration first (FIFO by expiration time).
+
+Any partially consumed credit bucket should be updated to reflect the remaining balance.
+
+📌 Rules & Constraints
+
+Credits automatically expire when their expiration time is reached.
+
+Adds, expires, and costs may be interleaved arbitrarily.
+
+Credit consumption must not reorder expiration priorities.
+
+The system must correctly maintain future expiration entries after partial consumption.
+
+Expiration should be handled lazily (only when processing an operation).
+
+📌 Example
+Add(10, 5, expire=20)
+Cost(15, 3)
+
+
+At time 10: add 5 credits expiring at time 20
+
+At time 15: attempt to deduct 3 credits
+
+Credits have not expired → sufficient balance
+
+Deduct 3 credits from the earliest-expiring bucket
+
+✅ Remaining credits:
+
+(20, 2)
+
+📌 Expected Behavior
+
+Cost(t, x) returns:
+
+True if the operation succeeds
+
+False if insufficient credits exist at time t
+
+Future expiration entries must reflect any partial consumption.
+
+🧠 What This Question Evaluates
+
+Time-aware state management
+
+Priority-based resource consumption
+
+Correct handling of expiration semantics
+
+Maintaining strict invariants under interleaved operations
+
+Clean modeling of real-world billing / quota systems
+
+
+3. Spreadsheet with Dependent Cells
+
+You are asked to design and implement a simplified spreadsheet engine that supports numeric values and formulas referencing other cells, similar to Excel or Google Sheets.
+
+📌 Core API
+
+Implement a Spreadsheet class with the following methods:
+
+setCell(cell_id: str, value: int | str) -> None
+getCell(cell_id: str) -> int
+
+📌 Cell Semantics
+
+Each cell can contain either:
+
+A constant integer value
+
+setCell("A1", 10)
+
+
+A formula expression referencing other cells
+
+setCell("A3", "=A1+A2")
+
+Formula Rules
+
+Formulas start with =
+
+Operands are cell references (e.g., A1, B2)
+
+Operators are limited to addition (+) only
+
+All referenced cells must resolve to integer values
+
+
+4. 
+Dependency Version Check
+
+You are given a list of version strings for a dependency, ordered by release time (older → newer). Versions follow a major.minor.patch format (each part is an integer, but may contain leading zeros, e.g. 103.003.02).
+
+A version may support a particular feature. You will receive, for each version, whether it supports the feature (boolean), or you may be given an oracle function supports(version).
+
+Part 1 (Implementation)
+Write a function that returns the earliest (oldest) version that supports the feature. If no version supports it, return None.
+
+Input
+
+versions: list[str] — version strings ordered by release time (old → new)
+
+supports: callable(version: str) -> bool — returns whether that version supports the feature
+
+Output
+
+the earliest version string that returns True from supports, or None.
+
+Constraints
+
+Versions must be parsed and compared correctly (major/minor/patch).
+
+versions length up to, e.g., 10^5 (design accordingly).
+
+Part 2 (Interview / Analysis)
+You will be shown multiple test cases (some adversarial). Each test case might reveal exceptions such as:
+
+Non-monotonic support across releases (older v supports, later v doesn't)
+
+Pre-release tags, metadata, or extra version parts
+
+Versions with equal numeric value but different format
+
+Missing components (e.g., 1.2 vs 1.2.0)
+
+For each failing test case, (1) state the new assumption the data suggests, (2) update your algorithm or data parsing to accommodate it, and (3) re-run the check.
+
+Be prepared to discuss correctness, complexity, and how you’d handle noisy data or incomplete metadata.
+
+    # Handle home directory
+    def expand_tilde(path):
+        if path.startswith('~'):
+            if path == '~':
+                return home_dir
+            elif path.startswith('~/'):
+                return home_dir + path[1:]
+            else:
+                return path
+        return path
+    
+    curr_dir = expand_tilde(curr_dir)
+    new_dir = expand_tilde(new_dir)

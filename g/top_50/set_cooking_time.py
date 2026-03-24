@@ -17,36 +17,43 @@ Return the minimum cost to set targetSeconds seconds of cooking time.
 Remember that one minute consists of 60 seconds."""
 
 def minCostSetTime(startAt, moveCost, pushCost, targetseconds):
-    # Function to calculate the cost to enter the given time string (e.g., '0954)
+    # Function to calculate the cost to enter the given time string
     def calc_cost(time_str):
         cur_pos = str(startAt)
         total_cost = 0
         
         for digit in time_str:
             if digit != cur_pos:
-                # Move finger to a new digit (if not already there)
-                total_cost += moveCost
+                total_cost += moveCost   # move finger
                 cur_pos = digit
             
-            # Press the digit (regardless of move or not)
-            total_cost += pushCost
+            total_cost += pushCost      # press digit
         
         return total_cost
     
-    # Convert total target seconds to potential (minute, second) pairs
     result = []
     
-    for mm in (0, 100):
+    # Try possible minute values
+    for mm in range(0, 100):
         ss = targetseconds - mm * 60
-        if 0 <= ss < 100
         
-        # Build a 4-digit time string without leading 0s if possible
+        # ✅ missing + corrected condition
+        if not 0 <= ss < 100:
+            continue
+        
+        # Build time string (MMSS), strip leading zeros
         time_str = f'{mm:02d}{ss:02d}'.lstrip('0')
-        
         if time_str == '':
             time_str = '0'
         
         result.append(calc_cost(time_str))
     
-    return result
+    return min(result)
+
+
+startAt = 0
+moveCost = 1
+pushCost = 2
+targetSeconds = 76
+print(minCostSetTime(startAt, moveCost, pushCost, targetSeconds))
     

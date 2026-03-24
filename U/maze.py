@@ -38,7 +38,7 @@ def hasPath(maze, start, destination):
     
     return False
 
-# ✅ Example Usage
+# Example Usage
 maze = [
     [0, 0, 1, 0, 0],
     [0, 0, 0, 0, 0],

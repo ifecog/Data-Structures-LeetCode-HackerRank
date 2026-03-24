@@ -7,6 +7,7 @@ Return the minimum possible good integer after flipping the cards. If there are 
 def flipgame(fronts, backs):
     banned = {x for i, x in enumerate(fronts) if x == backs[i]}
     candidates = [x for x in fronts + backs if x not in banned]
+    print(candidates)
     return min(candidates) if candidates else 0
 
 

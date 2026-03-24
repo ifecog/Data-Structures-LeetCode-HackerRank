@@ -12,6 +12,7 @@ class SnapshotArray:
     def __init__(self, length: int):
         # For each index, store a list of (snap_id, value)
         self.data = [[(0, 0)] for _ in range(length)]
+        print(self.data)
         self.snap_id = 0
         
     def set(self, index: int, val: int):

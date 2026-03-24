@@ -19,7 +19,7 @@ def lowestCommonAncestor(root, p, q):
         
         left = dfs(node.left)
         right = dfs(node.right)
-        
+               
         if node == p:
             found_p = True
             return node
@@ -47,6 +47,8 @@ root.left.left = TreeNode(6)
 root.left.right = TreeNode(2)
 root.right.left = TreeNode(0)
 root.right.right = TreeNode(8)
+root.left.right.left = TreeNode(7)
+root.left.right.right = TreeNode(4)
 
 p = root.left        # Node with val 5
 q = root.right.right # Node with val 8

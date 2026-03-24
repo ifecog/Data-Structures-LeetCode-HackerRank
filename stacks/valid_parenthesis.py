@@ -1,5 +1,4 @@
-def is_valid(s):
-    """Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
+"""Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
     An input string is valid if:
 
@@ -10,8 +9,9 @@ def is_valid(s):
     Args:
         words (string): a sting of characters
         k (_type_): _description_
-    """
-    
+"""
+
+def isValid(s):    
     # Initialize an empty stack to keep track of opening brackets
     stack = []
     
@@ -37,7 +37,7 @@ def is_valid(s):
 
 # Example usage:
 s = "()[]{}"
-print(is_valid(s)) 
+print(isValid(s)) 
 
 # a = "(]"
 # print(is_valid(a))

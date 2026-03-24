@@ -1,13 +1,7 @@
-def arrange_zero_and_nonzero_elements(nums):
-    """Given an integer array nums, move all 0s to the end of it while maintaining the relative order of the non-zero elements. Note that you must do this in place without making a copy of the array.
+"""Given an integer array nums, move all 0s to the end of it while maintaining the relative order of the non-zero elements. Note that you must do this in place without making a copy of the array.
+"""
 
-    Args:
-        nums (int): the given array
-
-    Returns:
-        int: an array of nums with the 0 elements placed at the end of the array
-    """
-    
+def arrange_zero_and_nonzero_elements(nums):   
     n = len(nums)
     
     zero_index = 0

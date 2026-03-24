@@ -3,21 +3,15 @@
     Besides the root, each house has one and only one parent house. After a tour, the smart thief realized that all houses in this place form a binary tree. It will automatically contact the police if two directly-linked houses were broken into on the same night.
 
     Given the root of the binary tree, return the maximum amount of money the thief can rob without alerting the police.
-
-    Args:
-        root (int): The root of the binary tree representing the firt house
-
-    Returns:
-        int: Maximum amount of money the thief can rob without alerting the police
 """
-
+from typing import Optional
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
         
-def rob(root):   
+def rob(root: Optional[TreeNode]):   
     # Recursive helper function with memoization
     def helper(node, dp={}):
         if not node:

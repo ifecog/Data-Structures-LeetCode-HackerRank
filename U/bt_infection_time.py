@@ -42,6 +42,7 @@ def amountOfTime(root, start):
             
             for neighbor in graph[node]:
                 if neighbor not in visited:
+                    visited.add(neighbor)
                     queue.append(neighbor)
                     
         time += 1 # Each level = 1 minute

@@ -1,3 +1,7 @@
+"""Given a string n representing an integer, return the closest integer (not including itself), which is a palindrome. If there is a tie, return the smaller one.
+
+The closest is defined as the absolute difference minimized between two integers."""
+
 def nearestPalindrome(n):
     if n == '1':
         return '0'
@@ -8,8 +12,10 @@ def nearestPalindrome(n):
     candidates = set()
     
     # Edge cases: All 9s, 99s, 999s and 11s, 101s, 1001s, etc
-    high = '1' + '0' * (length - 2) + '1'
+    high = '1' + '0' * (length - 1) + '1'
     low = '9' * (length - 1) if length > 1 else '0'
+    print(low)
+    print(high)
     
     candidates.add(high)
     candidates.add(low)

@@ -2,6 +2,8 @@
 
 You must implement an algorithm that runs in O(n) time and uses O(1) auxiliary space."""
 
+# In a 1-indexed array, nums[nums[i] - 1] = nums[i] and nums[i] = i + 1
+
 def firstMissingPositive(nums):
     n = len(nums)
     

@@ -16,11 +16,11 @@ def ladderLength(beginWord, endWord, wordList):
     L = len(beginWord)
     
     # Build a dictionary where the key is a generic pattern of the word with one letter replaced by '*' and the value is a list of words from wordList that matches th pattern
-    all_combo_dict = defaultdict(list)
+    graph = defaultdict(list)
     for word in wordList:
         for i in range(L):
             pattern = word[:i] + '*' + word[i+1:]
-            all_combo_dict[pattern].append(word)
+            graph[pattern].append(word)
             
     # BFS Queue : (current_word, transformation_level)
     queue = deque([(beginWord, 1)])
@@ -32,7 +32,7 @@ def ladderLength(beginWord, endWord, wordList):
         for i in range(L):
             pattern = current_word[:i] + '*' + current_word[i+1:]
             
-            for neighbor in all_combo_dict[pattern]:
+            for neighbor in graph[pattern]:
                 if neighbor == endWord:
                     return level + 1
                 
@@ -40,7 +40,7 @@ def ladderLength(beginWord, endWord, wordList):
                     visited.add(neighbor)
                     queue.append((neighbor, level + 1))
                     
-            all_combo_dict[pattern] = []
+            graph[pattern] = []
             
     return 0
     

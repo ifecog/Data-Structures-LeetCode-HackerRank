@@ -34,6 +34,17 @@ def min_depth(root):
             queue.append((node.left, depth + 1))
         if node.right:
             queue.append((node.right, depth + 1))
+            
+
+from typing import Optional
+def max_depth(root: Optional[TreeNode]):
+    if not root:
+        return 0
+    
+    left_depth = max_depth(root.left)
+    right_depth = max_depth(root.right)
+    
+    return 1 + max(left_depth, right_depth)
     
             
 root = TreeNode(3)
@@ -43,3 +54,4 @@ root.right.left = TreeNode(15)
 root.right.right = TreeNode(7)
 
 print(min_depth(root))
+print(max_depth(root))

@@ -1,5 +1,4 @@
-def length_of_longest_substring(s):
-    """Given a string s, find the length of the longest 
+"""Given a string s, find the length of the longest 
     substring without repeating characters.
 
     Args:
@@ -7,12 +6,13 @@ def length_of_longest_substring(s):
 
     Returns:
         int: length of the longest substring without repeating characters
-    """
+"""
     
-    # This is solved using the sliding window approach and a hash set
-    # Initialize 2 pointers to represent the window. If s[right] is not in the window, add it and update the max length
-    # if s[right] is in the window, move left to remove s[left] from the window so that no duplicates remain.
-    
+# This is solved using the sliding window approach and a hash set
+# Initialize 2 pointers to represent the window. If s[right] is not in the window, add it and update the max length
+# if s[right] is in the window, move left to remove s[left] from the window so that no duplicates remain. 
+
+def lengthOfLongestSubstring(s):
     char_set = set()
     left = 0
     max_length = 0
@@ -31,10 +31,10 @@ def length_of_longest_substring(s):
     
 # Example usage
 s = "abcabcbb"
-print(length_of_longest_substring(s))
+print(lengthOfLongestSubstring(s))
 
 from collections import deque
-def longest_subarray(nums, limit):
+def longestSubarray(nums, limit):
     if not nums:
         return 0
     
@@ -68,5 +68,5 @@ def longest_subarray(nums, limit):
 # Example usage:
 nums = [8, 2, 4, 7]
 limit = 4
-output = longest_subarray(nums, limit)
+output = longestSubarray(nums, limit)
 print(output)

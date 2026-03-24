@@ -9,30 +9,37 @@ class ListNode:
         self.val = val
         self.next = next
         
-def mergeKLists(lists):
+
+def mergeKLists(lists):   
+    # Create a dummy head for the merged result list
+    dummy = ListNode(0)
+    curr = dummy  # Pointer to build the merged list
+    
+    # Min-heap to always get the smallest node from all lists
     heap = []
     
+    # Initialize heap with the first node from each non-empty list
     for i, node in enumerate(lists):
-        if node:
+        if node:  # Only add if list is not empty
+            # Push (value, index, node) tuple to heap
+            # i (index) ensures uniqueness for tie-breaking when values are equal
             heapq.heappush(heap, (node.val, i, node))
             
-    # Create a dummy node to build the result list
-    dummy = ListNode(0)
-    current = dummy
-    
-    # Process the heap until it is empty
+    # Process until heap is empty (all lists exhausted)
     while heap:
+        # Pop the smallest node from the heap
         val, idx, node = heapq.heappop(heap)
         
-        # Append the smallest node to the merged list
-        current.next = node
-        current = current.next
+        # Add this node to the merged list
+        curr.next = node
+        curr = curr.next  # Move pointer forward
         
-        # If there is a node in the same list, push it into the heap
+        # If this node has a next node in its original list,
+        # push that next node to the heap for consideration
         if node.next:
             heapq.heappush(heap, (node.next.val, idx, node.next))
-            
-    # Return the merged linked list starting from dummy.next
+        
+    # Return the merged list (skip dummy head)
     return dummy.next
 
 #  Helper to build a linked list from a list

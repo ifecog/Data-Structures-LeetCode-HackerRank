@@ -8,7 +8,7 @@ def generateMatrix(n):
     
     matrix = [[0] * n for _ in range(n)]
     
-    top = left = 0
+    top = left = 0 
     bottom = right = n - 1
     
     num = 1

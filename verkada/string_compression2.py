@@ -57,7 +57,7 @@ def getLengthOfOptimalCompression(s, k):
             if deletions > k:
                 break
             
-            print(count)
+            # print(count)
             
             # Compression length of this group + remaining string
             compressed = compression_length(count) + dp(j + 1, k - deletions)

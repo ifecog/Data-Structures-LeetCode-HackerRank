@@ -10,35 +10,34 @@ def longest_subarray(nums, limit):
     # This is solved using the sliding window approach
     
     # Double ended queues to store the min and max values of the current window
-    max_queue = deque()
-    min_queue = deque()
+    max_q = deque()
+    min_q = deque()
     
     left = 0
-    result = 0
+    max_length = 0
     
     for right in range(len(nums)):
         # Maintain the max queue in decreasing order
-        while max_queue and nums[right] > max_queue[-1]:
-            max_queue.pop()
-        max_queue.append(nums[right])
+        while max_q and nums[right] > max_q[-1]:
+            max_q.pop()
+        max_q.append(nums[right])
         
         # Maintain the min queue in increasing order
-        while min_queue and nums[right] < min_queue[-1]:
-            min_queue.pop()
-        min_queue.append(nums[right])
+        while min_q and nums[right] < min_q[-1]:
+            min_q.pop()
+        min_q.append(nums[right])
         
         # If the difference between the max queue and the min queue exceeds the limit, shrink the window
-        while max_queue[0] - min_queue[0] > limit:
-            if max_queue[0] == nums[left]:
-                max_queue.popleft()
-            if min_queue[0] == nums[left]:
-                min_queue.popleft()
+        while max_q[0] - min_q[0] > limit:
+            if max_q[0] == nums[left]:
+                max_q.popleft()
+            if min_q[0] == nums[left]:
+                min_q.popleft()
             left += 1
             
-        result = max(result, right - left + 1)
-    
-    return result
+        max_length = max(max_length, right - left + 1)
         
+    return max_length
 
 # Example usage:
 nums = [8, 2, 4, 7]

@@ -21,4 +21,4 @@ def longestPalindromicSubseq(s):
             else:
                 dp[i][j] = max(dp[i+1][j], dp[i][j-1])
                 
-    return dp[n]
+    return dp[0][n-1]

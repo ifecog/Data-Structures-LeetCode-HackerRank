@@ -6,16 +6,15 @@ Append the length of the prefix followed by c to comp.
 Return the string comp."""
 
 def compress(word):
-    n = len(word)
     i = 0
     comp = []
     
-    while i < n:
+    while i < len(word):
         char = word[i]
         count = 0
         
         # Count how many repeated characters up to n
-        while i + count < n and word[i + count] == char:
+        while i + count < len(word) and word[i + count] == char:
             count += 1
             
         # Emit chunks of at most 9

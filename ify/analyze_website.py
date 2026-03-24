@@ -1,6 +1,4 @@
 """
-1152. Analyze User Website Visit Pattern
-
 We are given some website visits: the user with name username[i] visited the website website[i] at time timestamp[i].
 
 A 3-sequence is a list of websites of length 3 sorted in ascending order by the time of their visits.  (The websites in a 3-sequence are not necessarily distinct.)

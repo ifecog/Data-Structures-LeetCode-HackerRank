@@ -12,7 +12,7 @@ def shortestPathLength(graph):
     # Start BFS from every node
     for i in range(n):
         state = (i, frozenset([i]))
-        queue.append((i, frozenset([i]), 0))
+        queue.append((i, frozenset([i]), 0)) # (node, visited, dist)
         seen.add(state)
     
     while queue:

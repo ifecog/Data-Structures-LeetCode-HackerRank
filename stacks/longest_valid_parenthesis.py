@@ -10,8 +10,8 @@ def longestValidParentheses(s):
     max_length = 0  # Variable to keep track of the maximum valid parentheses length found
 
     # Iterate through each character in the string along with its index
-    for i in range(len(s)):
-        if s[i] == '(':
+    for i, ch in enumerate(s):
+        if ch == '(':
             # Push the index of '(' onto the stack
             stack.append(i)
         else:

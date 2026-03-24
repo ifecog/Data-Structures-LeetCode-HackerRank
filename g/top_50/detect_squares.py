@@ -14,38 +14,39 @@ from collections import defaultdict
 
 class DetectSquares:
     def __init__(self):
-        self.point_count = defaultdict(int) # mao to store frequency (x, y) -> count
+        self.point_count = defaultdict(int) # map to store frequency (x, y) -> count
         
     def add(self, point: list[int]):
         x, y = point
         self.point_count[(x, y)] += 1
     
-    def count(self, point: list[int]):
+    def count(self, point: list[int]) -> int:
         x, y = point
-        total_squares = 0
-        
-        for (x2, y2), freq in self.point_count.items():
-            # Must be on the same horizontal line, and not the same point
+        res = 0
+
+        for (x2, y2), cnt in self.point_count.items():
+            # same row, different column (they have to be on the same row but different columnns)
             if y2 != y or x2 == x:
                 continue
-            
-            # Compute the side length
-            d = abs(x2 - x)
-            
-            # Check 2 possible squares, one above and one below
-            for y_offset in [d, -d]:
-                # Other 2 points
-                p1 = (x, y + y_offset)
-                p2 = (x2, y + y_offset)
-                
-                # Multiply the frequency of the 3 known points
-                total_squares += (
-                    self.point_count.get(p1, 0) *
-                    self.point_count.get(p2, 0) *
-                    freq
-                )
-        
-        return total_squares
+
+            side = x2 - x
+
+            # check square above
+            res += (
+                cnt *
+                self.point_count.get((x, y + side), 0) *
+                self.point_count.get((x2, y + side), 0)
+            )
+
+            # check square below
+            res += (
+                cnt *
+                self.point_count.get((x, y - side), 0) *
+                self.point_count.get((x2, y - side), 0)
+            )
+
+        return res
+
         
 
 # Example usage

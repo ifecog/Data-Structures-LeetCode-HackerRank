@@ -1,1 +1,2 @@
-    nums1 += [0] * n
+    alerts.sort(key=lambda i: len(i))
+    print(alerts)

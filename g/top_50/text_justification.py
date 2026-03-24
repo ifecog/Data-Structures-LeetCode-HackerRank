@@ -15,49 +15,37 @@ Note:
 
 def fullJustify(words, maxWidth):
     n = len(words)
-    i = 0 # Pointer to track the current word
-    result = []
+    i = 0
+    res = []
     
     while i < n:
-        line_len = len(words[i]) # Length of the 1st word in the line
-        j = i + 1 # Pointer to explore how mny words fit
-        
-        # Try to fit as many words as possible in the current line
+        # Find words for this line
+        j = i
+        line_len = 0
         while j < n and line_len + len(words[j]) + (j - i) <= maxWidth:
-            line_len += len(words[j]) # Add next word length
-            j += 1 # Move to the next word
-            
-            # Now, words from i to j - 1 fit in this line
-            
-        # Build the line with the justified text
-        line = ''
-        number_of_words = j - i
-            
-        # If it is the last line or only one word, left-justify
-        if j == n or number_of_words == 1:
+            line_len += len(words[j])
+            j += 1
+        
+        # Build line
+        num_words = j - i
+        num_spaces = maxWidth - line_len
+        
+        if j == n or num_words == 1:  # Last line or single word
             line = ' '.join(words[i:j])
-            line += ' ' * (maxWidth - len(line)) # Fill the rest with spaces
-        
+            line += ' ' * (maxWidth - len(line))
         else:
-            total_spaces = maxWidth - line_len
-            space_between_words = total_spaces // (number_of_words - 1)
-            extra_spaces = total_spaces % (number_of_words - 1)
-            
-            # Distribute spaces
-            for k in range(i, j - 1):
-                line += words[k]
-                
-                # Add base spaces + 1 extra if needed
-                line += ' ' * (space_between_words + (1 if k - i < extra_spaces else 0))
-            
-            line += words[j - 1] # Add the last word
+            avg = num_spaces // (num_words - 1)
+            extra = num_spaces % (num_words - 1)
+            line = words[i]
+            for k in range(i + 1, j):
+                spaces = avg + (1 if k - i <= extra else 0)
+                line += ' ' * spaces + words[k]
         
-        result.append(line)
+        res.append(line)
         i = j
-        
-    return result    
-            
-            
+    
+    return res
+
         
 words = ["This", "is", "an", "example", "of", "text", "justification."]
 maxWidth = 16
