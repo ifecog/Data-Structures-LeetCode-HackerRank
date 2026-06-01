@@ -26,6 +26,7 @@ class DetectSquares:
 
         for (x2, y2), cnt in self.point_count.items():
             # same row, different column (they have to be on the same row but different columnns)
+            # Basically, look for an horizontal partner
             if y2 != y or x2 == x:
                 continue
 

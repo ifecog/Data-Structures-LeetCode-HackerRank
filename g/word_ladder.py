@@ -47,3 +47,37 @@ endWord = "cog"
 wordList = ["hot","dot","dog","lot","log","cog"]
 
 print(ladderLength(beginWord, endWord, wordList))
+
+
+def ladderLength_bi(beginWord, endWord, wordList):
+    word_set = set(wordList)
+    if endWord not in word_set:
+        return 0
+    
+    length = len(beginWord)
+    graph = defaultdict(list)
+    for word in wordList:
+        for i in range(length):
+            pattern = word[:i] + "*" + word[i+1:]
+            graph[pattern].append(word)
+            
+    begin_set = {}
+    end_set = {}
+    
+    visited = set()
+    level = 1
+    
+    while begin_set and end_set:
+        if len(begin_set) > len(end_set):
+            begin_set, end_set = end_set, begin_set
+        
+        next_level = set()
+        
+        for word in begin_set:
+            for i in range(length):
+                pattern = word[:i] + "*" + word[i+1:]
+                
+        
+        level += 1
+    
+    return 0

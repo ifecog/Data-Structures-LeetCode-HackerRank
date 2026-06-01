@@ -11,11 +11,12 @@ class TreeNode:
         self.left = left
         self.right = right
 
-def hasPathSum(self, root: Optional[TreeNode], targetSum: int) -> bool:
+def hasPathSum(root: Optional[TreeNode], targetSum: int) -> bool:
     if not root:
         return False
     
     queue = deque([(root, root.val)])
+    
     while queue:
         node, curr_sum = queue.popleft()
         
@@ -29,3 +30,27 @@ def hasPathSum(self, root: Optional[TreeNode], targetSum: int) -> bool:
             queue.append((node.right, curr_sum + node.right.val))
     
     return False
+
+
+# Example 1: Simple tree with valid path
+#       5
+#      / \
+#     4   8
+#    /   / \
+#   11  13  4
+#  /  \      \
+# 7    2      1
+# targetSum = 22 (5→4→11→2)
+
+root = TreeNode(5)
+root.left = TreeNode(4)
+root.right = TreeNode(8)
+root.left.left = TreeNode(11)
+root.left.left.left = TreeNode(7)
+root.left.left.right = TreeNode(2)
+root.right.left = TreeNode(13)
+root.right.right = TreeNode(4)
+root.right.right.right = TreeNode(1)
+
+print(hasPathSum(root, 22))  # True
+print(hasPathSum(root, 26))  # True (5→8→13)print(hasPathSum(root, 18))  # True (5→4→11→7?)

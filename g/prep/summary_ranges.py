@@ -13,9 +13,9 @@ def summaryRanges(nums):
     if not nums:
         return []
     
+    n = len(nums)
     res = []
     i = 0
-    n = len(nums)
     
     while i < n:
         start = nums[i]
@@ -37,6 +37,7 @@ def summaryRanges(nums):
 nums = [0,1,2,4,5,7]
 print(summaryRanges(nums))
 
+
 import bisect
 
 def rangeOverlayCount(intervals: list[list[int]], queries: list[int]) -> list[int]:
@@ -53,9 +54,9 @@ def rangeOverlayCount(intervals: list[list[int]], queries: list[int]) -> list[in
         res.append(start_idx - end_idx)
     return res
 
-intervals = [[1,4],[2,5],[7,10]]
-queries = [2,6,8]
-print(rangeOverlayCount(intervals, queries))
+# intervals = [[1,4],[2,5],[7,10]]
+# queries = [2,6,8]
+# print(rangeOverlayCount(intervals, queries))
 
 
 def maxFreeTime(eventTime, startTime, endTime, k):

@@ -3,7 +3,6 @@ from collections import Counter
 
 def uniqueOccurrences(arr):
     counter = Counter(arr)
-    print(counter)
     unique = set()
     
     for count in counter.values():

@@ -1,10 +1,10 @@
 """ Given are N cities and M roads that travel between the given pair of cities and time it takes to travel that road. Also we are given a list of favourite cities L and a source city S . we have to tell the favourite city which can be reached from source city the fastest(in minimum time)"""
 import heapq
+from collections import defaultdict
 
 def fastest_favourite_city(n, roads, source, favourites):
-    # Step 1: Build adjacency list
-    graph = {i: [] for i in range(n)}
-    
+    # Step 1: Build adjacency list   
+    graph = defaultdict(list)
     for u, v, time in roads:
         graph[u].append((v, time))
         graph[v].append((u, time))  # remove this line if roads are directed

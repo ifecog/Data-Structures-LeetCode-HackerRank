@@ -9,7 +9,6 @@ def numDistinctIslands(grid):
         return 0
     
     m, n = len(grid), len(grid[0])
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
     visited = set()
     shapes = set()
     
@@ -19,7 +18,7 @@ def numDistinctIslands(grid):
         # Store relative position
         shape.append((r - r0, c - c0))
         
-        for dr, dc in directions:
+        for dr, dc in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
             nr, nc = r+dr, c+dc
             if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1 and (nr, nc) not in visited:
                 dfs(nr, nc, r0, c0, shape)

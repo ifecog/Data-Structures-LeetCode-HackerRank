@@ -8,12 +8,6 @@
     A binary tree is perfect if all parent nodes have two children and all leaves are on the same level.
 
     The level of a node is the number of edges along the path between it and the root node.
-
-    Args:
-        root (int): The root of the binary tree
-
-    Returns:
-        int: the binary tree with reversed odd levels
     """
     
 from collections import deque

@@ -31,6 +31,7 @@ def visiblePoints(points, angle, location):
     
     # 2. Duplicate angles to handle circular wrap-around
     extended = angles + [a + 360 for a in angles]
+    print(extended)
     
     max_visible = 0
     left = 0

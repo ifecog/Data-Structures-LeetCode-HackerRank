@@ -4,7 +4,7 @@
 
 def countComponents(n, edges):
     # Initially, each node is its own parent (disjoint set)
-    parent = [i for i in range(n)]
+    parent = list(range(n))
 
     # Find function with path compression
     def find(u):
@@ -23,7 +23,6 @@ def countComponents(n, edges):
     for u, v in edges:
         union(u, v)
         
-    print(parent)
     # Find the root of each node and add to a set to count unique components
     roots = set()
     for i in range(n):

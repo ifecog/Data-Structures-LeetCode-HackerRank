@@ -39,7 +39,7 @@ def findAllRecipes(recipes, ingredients, supplies):
     return result
 
 # Example usage
-recipes = ["bread", "sandwich", "burger"]
-ingredients = [["yeast", "flour"], ["bread", "cheese"], ["sandwich", "patty"]]
-supplies = ["yeast", "flour", "cheese", "patty"]
+recipes = ["bread"]
+ingredients = [["yeast","flour"]]
+supplies = ["yeast", "flour", "corn"]
 print("Recipes that can be created:", findAllRecipes(recipes, ingredients, supplies))

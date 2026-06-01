@@ -1,5 +1,8 @@
 from collections import deque
 
+"""
+    Given the root of a binary tree, return the bottom-up level order traversal of its nodes' values. (i.e., from left to right, level by level from leaf to root).
+    """
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -7,14 +10,7 @@ class TreeNode:
         self.right = right
 
 
-def level_order_bottom(root):
-    """
-    Given the root of a binary tree, return the bottom-up level order traversal of its nodes' values. (i.e., from left to right, level by level from leaf to root).
-
-    Args:
-        root (int): The root of the binary tree
-    """
-    
+def level_order_bottom(root):   
     if not root:
         return []
 

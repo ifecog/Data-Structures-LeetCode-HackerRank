@@ -48,4 +48,5 @@ root.left.right = TreeNode(4)
 root.right.right = TreeNode(7)
 key = 7
 a = deleteNode(root, key)
-print(a)
+print(a.val)
+

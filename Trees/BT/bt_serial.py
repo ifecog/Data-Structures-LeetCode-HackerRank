@@ -26,6 +26,8 @@ class Codec:
             else:
                 result.append('null')
                 
+        for ch in rs
+                
         return ','.join(result)
     
     

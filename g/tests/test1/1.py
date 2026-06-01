@@ -1,7 +1,4 @@
-"""Problem: Interval Coverage Queries
-
-You’re given:
-
+"""
 A list of intervals intervals, where each interval is represented as [start, end] (inclusive).
 
 A list of integers queries.

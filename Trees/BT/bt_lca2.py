@@ -11,7 +11,7 @@ def lowestCommonAncestor(root, p, q):
     found_q = False
     
     # Use postorder to traverse the left and right subtrees before processsing the current node
-    def dfs(node):
+    def postorder(node):
         nonlocal found_p, found_q
         
         if not node:
@@ -32,7 +32,7 @@ def lowestCommonAncestor(root, p, q):
         
         return left if left else right
     
-    lca = dfs(root)
+    lca = postorder(root)
     if found_p and found_q:
         return lca
     else:

@@ -11,20 +11,24 @@ sentence1[i] and sentence2[i] are similar.
 Notice that a word is always similar to itself, also notice that the similarity relation is not transitive. For example, if the words a and b are similar, and the words b and c are similar, a and c are not necessarily similar."""
 
 def areSentencesSimilar(sentence1, sentence2, similarPairs):
+    # Check if sentences have the same length
     if len(sentence1) != len(sentence2):
         return False
     
-    # Store all similar pairs
-    similar_pairs = set()
+    # Create a set of similar pairs (bidirectional)
+    similar_set = set()
     for x, y in similarPairs:
-        similar_pairs.add((x, y))
-        similar_pairs.add((y, x))
-        
+        similar_set.add((x, y))
+        similar_set.add((y, x))
+    
+    # Compare each pair of words
     for w1, w2 in zip(sentence1, sentence2):
-        if w1 == w2: # a word is always similar to itself
+        # Words are similar if they are identical
+        if w1 == w2:
             continue
         
-        if (w1, w2) not in similar_pairs:
+        # Check if the pair exists in the similar pairs set
+        if (w1, w2) not in similar_set:
             return False
     
     return True

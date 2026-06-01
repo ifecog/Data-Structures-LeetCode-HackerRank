@@ -16,8 +16,8 @@ def wordCount(startWords, targetWords):
     # Preproces startWords: store each word's sorted tuple in a set
     start_set = set()
     for word in startWords:
-        sorted_words = tuple(sorted(word))
-        start_set.add(sorted_words)
+        sorted_word = tuple(sorted(word))
+        start_set.add(sorted_word)
         
     print(start_set)
         

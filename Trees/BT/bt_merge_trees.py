@@ -1,5 +1,14 @@
 from collections import deque
 
+"""
+    You are given two binary trees root1 and root2.
+
+    Imagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.
+
+    Return the merged tree.
+
+    Note: The merging process must start from the root nodes of both trees.
+    """
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -20,21 +29,7 @@ def print_tree(root):
             queue.append(node.right)
     print()
 
-def merge_trees(root1, root2):
-    """
-    You are given two binary trees root1 and root2.
-
-    Imagine that when you put one of them to cover the other, some nodes of the two trees are overlapped while the others are not. You need to merge the two trees into a new binary tree. The merge rule is that if two nodes overlap, then sum node values up as the new value of the merged node. Otherwise, the NOT null node will be used as the node of the new tree.
-
-    Return the merged tree.
-
-    Note: The merging process must start from the root nodes of both trees.
-
-    Args:
-        root1 (int): The root of the 1st binary tree
-        root2 (int): The root of the 2nd binary tree
-    """
-    
+def merge_trees(root1, root2):    
     # if not root1:
     #     return root2
     # if not root2:

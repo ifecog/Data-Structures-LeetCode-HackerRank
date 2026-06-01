@@ -15,6 +15,7 @@ def wiggleSortII(nums: list[int]):
     nums[::2] = small
     nums[1::2] = large 
     
+    return nums
 
 nums = [1,5,1,1,6,4]
 print(wiggleSortII(nums))
@@ -23,9 +24,8 @@ print(wiggleSortII(nums))
 # small = [1,1,1], large = [6,5,4]
     
 
-class Solution:
-    def wiggleSort(self, nums: List[int]) -> None:
-        n = len(nums)
-        nums.sort()
-        mid = (n - 1) // 2
-        nums[::2], nums[1::2] = nums[mid::-1], nums[:mid:-1]
+# def wiggleSort(self, nums: List[int]) -> None:
+#     n = len(nums)
+#     nums.sort()
+#     mid = (n - 1) // 2
+#     nums[::2], nums[1::2] = nums[mid::-1], nums[:mid:-1]

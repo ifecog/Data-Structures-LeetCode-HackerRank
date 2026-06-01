@@ -9,6 +9,7 @@ import bisect
 def jobScheduling(startTime, endTime, profit):
     # Combine all jobs into tuples and sort them by endtimes
     jobs = sorted(zip(startTime, endTime, profit), key=lambda i: i[1])
+    print(jobs)
     
     # Initialize dp arrays
     # dp_end[i] = end time of the ith recorded job

@@ -42,3 +42,5 @@ def solveNQueens(n):
 
 
 print(solveNQueens(4))
+
+# O(n!) time and O(n2) space

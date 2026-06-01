@@ -11,10 +11,11 @@ def maxEvents(events: list[list[int]]) -> int:
         return 0
     
     events.sort()
+    n = len(events)
+    
     heap = []
     count = 0
     i = 0
-    n = len(events)
     day = 0
     
     while i < n or heap:

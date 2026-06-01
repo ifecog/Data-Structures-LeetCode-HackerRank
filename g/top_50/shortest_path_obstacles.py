@@ -34,6 +34,6 @@ def shortestPath(grid, k):
     return -1
 
 # Example usage
-grid = [[0,1,1],[1,1,1],[1,0,0]]
+grid = [[0,0,0],[1,1,0],[0,0,0],[0,1,1],[0,0,0]]
 k = 1
 print(shortestPath(grid, k))

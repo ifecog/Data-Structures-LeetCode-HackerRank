@@ -5,7 +5,8 @@ from collections import defaultdict, deque
 def alienOrder(words):
     n = len(words)
     graph = defaultdict(set)
-    in_degree = {ch: 0 for word in words for ch in word}
+    in_degree = {ch: 0 for word in words for ch in word} # to track how many dependencies each character has
+    
     
     for i in range(n - 1):
         w1, w2 = words[i], words[i + 1]

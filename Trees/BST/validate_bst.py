@@ -1,20 +1,13 @@
+"""
+    Determines if a binary tree is a valid Binary Search Tree (BST).
+    """
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
 
-def is_valid_BST(root):
-    """
-    Determines if a binary tree is a valid Binary Search Tree (BST).
-
-    Args:
-        root: The root node of the binary tree.
-
-    Returns:
-        True if the tree is a valid BST, False otherwise.
-    """
-    
+def is_valid_BST(root):    
     # Use a helper function with min/max bounds for each node
     def validate(node, min_val, max_val):
         if not node:

@@ -147,3 +147,6 @@ def maxEvents(events):
             heapq.heappop(heap)
     
     return count
+
+events = [[1,2],[2,3],[3,4]]
+print(maxEvents(events))

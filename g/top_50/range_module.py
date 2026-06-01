@@ -77,3 +77,20 @@ class RangeModule:
         self.ranges = new_ranges
 
 
+
+# Example usage
+rm = RangeModule()
+
+rm.addRange(10, 20)
+rm.queryRange(10, 20)  # True
+
+rm.addRange(15, 25)
+rm.queryRange(15, 20)  # True
+
+rm.removeRange(14, 16)
+rm.queryRange(10, 14)  # True
+rm.queryRange(16, 17)  # True
+rm.queryRange(14, 16)  # False
+
+rm.addRange(5, 30)
+rm.queryRange(1, 35)   # False

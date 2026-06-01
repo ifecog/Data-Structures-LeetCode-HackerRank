@@ -1,3 +1,4 @@
+"""Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree."""
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
@@ -5,17 +6,7 @@ class TreeNode:
         self.right = right
         
 
-def kth_smallest(root, k):
-    """Given the root of a binary search tree, and an integer k, return the kth smallest value (1-indexed) of all the values of the nodes in the tree.
-
-    Args:
-        root (int): root of the BST
-        k (int): parameter
-
-    Returns:
-        int: kth smallest value
-    """
-    
+def kth_smallest(root, k):    
     # Initialize an empty stack to store nodes for traversal
     # stack = []
     
@@ -44,6 +35,7 @@ def kth_smallest(root, k):
         in_order(node.right)
     
     in_order(root)
+    print(trav)
     
     for i in range(len(trav) - 1, -1, -1):
         k -= 1

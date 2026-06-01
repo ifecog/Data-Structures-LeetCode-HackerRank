@@ -15,9 +15,7 @@ def findItenary(tickets: list[list[str]]):
     # Build a graph: use a min-heap so smallest lexical is chosen first
     for src, dst in tickets:
         heapq.heappush(graph[src], dst)
-    
-    print(graph.items())
-        
+           
     route = []
     
     def dfs(airport):

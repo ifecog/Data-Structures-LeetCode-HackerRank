@@ -9,7 +9,7 @@ bool search(word) Returns true if there is any string in the data structure that
 class TrieNode:
     def __init__(self):
         self.children = {}
-        self.iis_end = False
+        self.is_end = False
 
 
 class Trie:
@@ -30,11 +30,13 @@ class Trie:
                 return node.is_end
             
             char = word[index]
+            
             if char == '.':
                 for child in node.children.values():
                     if dfs(index + 1, child):
                         return True
                 return False
+            
             else:
                 if char not in node.children:
                     return False
@@ -42,3 +44,17 @@ class Trie:
             
         return dfs(0, self.root)
             
+            
+# Example usage
+word_dict = Trie()
+
+# Add words
+word_dict.addWord("bad")
+word_dict.addWord("dad")
+word_dict.addWord("mad")
+
+# Search
+print(word_dict.search("pad"))  # False
+print(word_dict.search("bad"))  # True
+print(word_dict.search(".ad"))  # True (matches bad, dad, mad)
+print(word_dict.search("b.."))  # True (matches bad)

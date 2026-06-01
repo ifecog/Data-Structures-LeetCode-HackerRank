@@ -61,7 +61,7 @@ class MockRobot:
 
 def cleanRoom(robot: MockRobot):
     visited = set()
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
+    directions = [(-1, 0), (0, 1), (1, 0), (0, -1)]
     
     def go_back():
         robot.turnRight()
@@ -90,4 +90,45 @@ def cleanRoom(robot: MockRobot):
             robot.turnRight()
     
     dfs(0, 0, 0)
+
+room = [
+    [0, 0, 1],
+    [0, 1, 1],
+    [0, 0, 0]
+]
+robot = MockRobot(room, start_pos=(0, 0))
+cleanRoom(robot)
+robot.print_cleaned()
+
+
+def cleanRoomOptimized(robot: MockRobot):
+    visited = set()
+    dirs = [(-1, 0), (0, 1), (1, 0), (0, -1)]
     
+    def go_back():
+        robot.turnRight()
+        robot.turnRight()
+        robot.move()
+        robot.turnRight()
+        robot.turnRight()
+    
+    def dfs(x, y, d):
+        visited.add((x, y))
+        robot.clean()
+        
+        for i in [0, 1, 3, 2]:
+            nd = (d + i) % 4
+            
+            turns = (nd - d) % 4
+            for _ in range(turns):
+                robot.turnRight
+            
+            nx, ny = x + dirs[nd][0], y + dirs[nd][1]
+            
+            if (nx, ny) not in visited and robot.move():
+                dfs(nx, ny, nd)
+                go_back()
+            
+            d = nd
+    
+    dfs(0, 0, 0)

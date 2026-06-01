@@ -1,0 +1,1 @@
+"""Given a weighted binary tree, find the minimum total cost to cut edges such that every leaf node becomes disconnected from the root. You can cut any edges, paying their weight. A leaf is disconnected if there's no path to root (at least one edge on its path is cut)."""

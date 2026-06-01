@@ -7,15 +7,16 @@ Return the reformatted license key."""
 def licenseKeyFormatting(s: str, k: int) -> str:
     # Remove dashes and convert to uppercase
     cleaned = s.replace('-', '').upper()
+    print(cleaned)
     
     # Result groups
     groups = []
     
     # Process string from right to left in chunks of size k
-    i = len(cleaned)
-    while i > 0:
-        groups.append(cleaned[max(0, i - k):i])
-        i -= k
+    n = len(cleaned)
+    while n > 0:
+        groups.append(cleaned[max(0, n - k):n])
+        n -= k
     
     # Reverse to restore correct order and join with dashes
     return '-'.join(reversed(groups))

@@ -13,26 +13,26 @@ Return the maximum score of a valid node sequence with a length of 4. If no such
 from collections import defaultdict
 
 def maxScore(scores, edges):
-    adj = defaultdict(list)
+    graph = defaultdict(list)
     
     # Build the adjacency list
     for u, v in edges:
-        adj[u].append(v)
-        adj[v].append(u)
+        graph[u].append(v)
+        graph[v].append(u)
         
     # Reduce adjacency list to keep only top 3 highest-scoring neighbors
-    for node in adj:
-        adj[node] = sorted(adj[node], key=lambda x: -scores[x])[:3]
+    for node in graph:
+        graph[node] = sorted(graph[node], key=lambda x: -scores[x])[:3]
         
     max_score = -1
     
     # Try forming a sequence (A -> B -> C -> D) for each edge (B, C)
     for b, c in edges:
-        for a in adj[b]:
+        for a in graph[b]:
             if a == c:
                 continue
             
-            for d in adj[c]:
+            for d in graph[c]:
                 if d == b or d == a:
                     continue
                 

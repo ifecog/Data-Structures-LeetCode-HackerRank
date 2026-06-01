@@ -11,13 +11,15 @@ class TreeNode:
         self.left = left
         self.right = right
         
-def rob(root: Optional[TreeNode]):   
-    # Recursive helper function with memoization
-    def helper(node, dp={}):
+def rob(root: Optional[TreeNode]):
+    memo = {}
+       
+    # Recursive helper function
+    def helper(node):
         if not node:
             return 0
-        if node in dp:
-            return dp[node]
+        if node in memo:
+            return memo[node]
         
         # Option 1: Rob root node, skip children, and rob grandchildren
         rob_root = node.val
@@ -28,11 +30,12 @@ def rob(root: Optional[TreeNode]):
             
         # Option 2: Rob children
         rob_children = helper(node.left) + helper(node.right)
+        ans = max(rob_root, rob_children)
         
-        dp[node] = max(rob_root, rob_children)
-        
-        return dp[node]
+        memo[node] = ans
+        return ans
     
+    # return f"{helper(root):b}"
     return helper(root)
 
 

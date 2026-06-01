@@ -29,36 +29,45 @@ def numberOfPatterns(m, n):
     visited = [False] * 10
     
     # DFS to count pattern starting frorm curr
-    def dfs(curr, length):
-        if length > n:
+    def count_paths(current_dot, current_length):
+        # Base Case: If we've reached a length longer than n, stop searching.
+        if current_length > n:
             return 0
         
-        # Count this pattern if length >= m
-        count = 1 if length >= m else 0
+        # If current_length is within [m, n], this path counts as 1 valid pattern.
+        # We continue searching though, because this path could get longer!
+        valid_patterns = 1 if current_length >= m else 0
         
-        visited[curr] = True
+        visited[current_dot] = True # Mark this dot so we don't reuse it
         
-        for nxt in range(1, 10):
-            # nxt must be unused
-            # and the skipped dot must already be visited
-            if not visited[nxt] and (
-                skip[curr][nxt] == 0 or visited[skip[curr][nxt]]
-            ):
-                count += dfs(nxt, length + 1)
+        # Try moving to every possible next dot (1 through 9)
+        for next_dot in range(1, 10):
+            if not visited[next_dot]:
+                # RULE CHECK:
+                # Is there a dot between 'current' and 'next'? 
+                dot_in_between = skip[current_dot][next_dot]
+                
+                # Condition: Either there's no dot in between (0),
+                # OR the dot in between has already been visited.
+                if dot_in_between == 0 or visited[dot_in_between]:
+                    valid_patterns += count_paths(next_dot, current_length + 1)
         
-        visited[curr] = False
-        return count
-    
+        # BACKTRACKING: Unmark the dot so other path combinations can use it.
+        visited[current_dot] = False 
+        return valid_patterns
+
+    # 3. EXPLOITING SYMMETRY
+    # The grid is symmetrical. We don't need to run DFS 9 times.
     total = 0
     
-    # 4 symmetric corners
-    total += dfs(1, 1) * 4
+    # Group 1: Corners (1, 3, 7, 9) - All behave the same.
+    total += count_paths(1, 1) * 4
     
-    # 4 symmetric edges
-    total += dfs(2, 1) * 4
+    # Group 2: Mid-edges (2, 4, 6, 8) - All behave the same.
+    total += count_paths(2, 1) * 4
     
-    # center
-    total += dfs(5, 1)
+    # Group 3: The Center (5) - Unique behavior.
+    total += count_paths(5, 1)
     
     return total
 

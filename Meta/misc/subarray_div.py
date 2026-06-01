@@ -4,10 +4,14 @@ A subarray is a contiguous part of an array."""
 
 def subarraysDivByK(nums, k):
     remainder_count = {0: 1}
-    curr_sum = count = 0
+    curr_sum = 0
+    count = 0
     
     for num in nums:
         curr_sum += num
+        
+        if k == 0:
+            continue
         
         remainder = curr_sum % k
         if remainder in remainder_count:

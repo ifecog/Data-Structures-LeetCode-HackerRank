@@ -7,7 +7,7 @@ def allPathsSourceTarget(graph: list[list[int]]) -> list[list[int]]:
     target = len(graph) - 1
     res = []
     
-    def dfs(node, path):
+    def backtrack(node, path):
         if node == target:
             res.append(path[:])
             return
@@ -15,10 +15,10 @@ def allPathsSourceTarget(graph: list[list[int]]) -> list[list[int]]:
         # Explore outgoing edges
         for neigh in graph[node]:
             path.append(neigh)
-            dfs(neigh, path)
+            backtrack(neigh, path)
             path.pop()
     
-    dfs(0, [0])
+    backtrack(0, [0])
     return res
 
 graph = [[1,2],[3],[3],[]]

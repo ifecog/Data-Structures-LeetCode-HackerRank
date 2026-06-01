@@ -13,23 +13,23 @@ def numDistinctIslands(grid):
     visited = set()
     shapes = set()
     
-    def dfs(r, c, island):
+    def dfs(r, c, shape):
         visited.add((r, c))
-        island.append((r, c)) # store absolute coordinates
+        shape.append((r, c)) # store absolute coordinates
         
         for dr, dc in directions:
             nr, nc = r+dr, c+dc
             if 0 <= nr < m and 0 <= nc < n and grid[nr][nc] == 1 and (nr, nc) not in visited:
-                dfs(nr, nc, island)
+                dfs(nr, nc, shape)
     
-    def normalize(island):
+    def normalize(shape):
         forms = []
         
         # Generate 8 transformations
         for k in range(8):
             transformed = []
             
-            for x, y in island:
+            for x, y in shape:
                 if k == 0:      tx, ty = x, y
                 elif k == 1:    tx, ty = x, -y
                 elif k == 2:    tx, ty = -x, y
@@ -56,8 +56,19 @@ def numDistinctIslands(grid):
     for r in range(m):
         for c in range(n):
             if grid[r][c] == 1 and (r, c) not in visited:
-                island = []
-                dfs(r, c, island)
-                shapes.add(normalize(island))
+                shape = []
+                dfs(r, c, shape)
+                shapes.add(tuple(normalize(shape)))
     
     return len(shapes)
+
+
+grid = [
+    [1,1,0,0],
+    [1,0,0,0],
+    [0,0,0,0],
+    [0,0,1,1],
+    [0,0,1,0]
+]
+
+print(numDistinctIslands(grid))

@@ -1,6 +1,4 @@
 """
-1554. Strings Differ by One Character
-
 Given a list of strings dict where all the strings are of the same length.
 
 Return True if there are 2 strings that only differ by 1 character in the same index, otherwise return False.

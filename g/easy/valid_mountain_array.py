@@ -29,3 +29,7 @@ def validMountainArray(arr):
     
     # Must reach end
     return i == n  - 1
+
+
+arr = [3,5,5]
+print(validMountainArray(arr))

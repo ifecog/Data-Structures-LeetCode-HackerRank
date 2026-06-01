@@ -11,9 +11,9 @@ def unequalTriplets(nums):
     # Count how many times each value appears
     freq = Counter(nums)
 
-    result = 0
     left_count = 0     # Total count of elements to the left
     remaining = len(nums)
+    result = 0
 
     # Iterate over each distinct value
     for count in freq.values():

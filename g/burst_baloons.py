@@ -63,3 +63,5 @@ def maxCoinsMemo(nums):
 
 nums = [3,1,5,8]
 print(maxCoinsMemo(nums))
+
+# What if the balloons have different point values when burst in different orders?

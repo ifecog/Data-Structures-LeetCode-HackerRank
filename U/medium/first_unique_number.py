@@ -15,7 +15,7 @@ class Node:
         
 class FirstUnique:
     def __init__(self, nums: list[int]):
-        self.count = {}          # value -> frequency
+        self.freq = {}          # value -> frequency
         self.nodes = {}          # value -> node (if unique)
         
         self.head = Node()
@@ -40,23 +40,22 @@ class FirstUnique:
         prev_node.next = next_node
         next_node.prev = prev_node
     
-    def showFirstUnique(self):
-        if self.head.next == self.tail:
-            return -1
-        return self.head.next.val
-    
-    def add(self, value):
-        if value not in self.count:
-            self.count[value] = 1
+    def showFirstUnique(self) -> int:
+        return -1 if self.head.next == self.tail else self.head.next.val
+
+    def add(self, value: int) -> None:
+        self.freq[value] = self.freq.get(value, 0) + 1
+
+        # case 1: first time → becomes unique
+        if self.freq[value] == 1:
             node = Node(value)
             self.nodes[value] = node
             self._add_node(node)
-        else:
-            self.count[value] += 1
-            if self.count[value] == 2:
-                node = self.nodes.pop(value, None)
-                if node:
-                    self._remove_node(node)
+
+        # case 2: second time → no longer unique
+        elif self.freq[value] == 2:
+            node = self.nodes.pop(value)
+            self._remove_node(node)
                     
                     
 firstUnique = FirstUnique([2, 3, 5])

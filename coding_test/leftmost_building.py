@@ -10,46 +10,44 @@ import heapq
 
 def findMeetingBuilding(heights, queries):
     n, q = len(heights), len(queries)
-    
-    # Array to store answers for each query
+    deferred = [[] for _ in range(n)]  # Store queries waiting for each building
+    qp = []  # Min-heap of (heightThreshold, originalIndex)
     ans = [-1] * q
     
-    # Deferred queries waiting for a taller building
-    deferred = [[] for _ in range(n)]
-    
-    # Minimum heap to process the queries in lieue of the heights
-    query_processor = []
-    
-    # Step1: Preprocess the query
+    # Process each query
     for i in range(q):
         a, b = queries[i]
         
+        # Ensure a is the smaller index (person on the left)
         if a > b:
             a, b = b, a
             
-        # If alice can already reach Bob, the result at that point is b
+        # Case 1: Same building or first person is shorter -> can meet at b
         if a == b or heights[a] < heights[b]:
             ans[i] = b
-            
         else:
-            # Defer this query and wait for a taller building
+            # Person a needs to find a building taller than heights[a]
+            # Defer processing until we reach building b
             deferred[b].append((heights[a], i))
-            
-    # Step2: Process buildings from left to right
+    
+    # Process buildings from left to right
     for i in range(n):
+        # Add all queries that are waiting for this building
         for query in deferred[i]:
-            heapq.heappush(query_processor, query)
-            
-        while query_processor and query_processor[0][0] < heights[i]:
-            ans[query_processor[0][1]] = i
-            
-            heapq.heappop(query_processor)
-            
+            heapq.heappush(qp, query)
+        
+        # Remove queries that can be satisfied by current building
+        # Current building height must be > the required height threshold
+        while qp and qp[0][0] < heights[i]:
+            _, query_idx = heapq.heappop(qp)
+            ans[query_idx] = i
+    
     return ans
 
 
-
+# Example usage
 heights = [6,4,8,5,2,7]
 queries = [[0,1],[0,3],[2,4],[3,4],[2,2]]
 
 print(findMeetingBuilding(heights, queries))
+# Output: [1, 2, 2, 4, 2]

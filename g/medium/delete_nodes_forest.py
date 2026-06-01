@@ -19,7 +19,7 @@ def delNodes(root: Optional[TreeNode], to_delete: list[int]):
         if not node:
             return None
         
-        # Check if current nonde should be deleted
+        # Check if current node should be deleted
         node_deleted = node.val in del_set
         
         # If parent wwas deleted and the current node is not,
@@ -36,3 +36,30 @@ def delNodes(root: Optional[TreeNode], to_delete: list[int]):
     # Root has no parent, so parent_deleted = True
     dfs(root, True)
     return forest
+
+
+
+# 1. Build the tree
+#       1
+#      / \
+#     2   3
+#    / \ / \
+#   4  5 6  7
+root = TreeNode(1)
+root.left = TreeNode(2)
+root.right = TreeNode(3)
+root.left.left = TreeNode(4)
+root.left.right = TreeNode(5)
+root.right.left = TreeNode(6)
+root.right.right = TreeNode(7)
+
+# 2. Define nodes to delete
+to_delete = [3, 5]
+
+# 3. Run the function
+result_forest = delNodes(root, to_delete)
+
+# 4. Check the results
+print(f"Number of trees in forest: {len(result_forest)}")
+for i, node in enumerate(result_forest):
+    print(f"Root of tree {i+1}: {node.val}")

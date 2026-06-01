@@ -13,7 +13,7 @@ def assignCars(N: int, requests: list[dict]) -> list[dict]:
     heapq.heapify(available_cars)
     
     assignment = {} # requestId: carId
-    max_car_used = 0
+    max_cars_used = 0
     
     for req in requests:
         pickup = req['pickup']
@@ -34,11 +34,11 @@ def assignCars(N: int, requests: list[dict]) -> list[dict]:
         
         # Mark car as busy
         heapq.heappush(busy_cars, (dropoff, car_id))
-        max_car_used = max(max_car_used, len(busy_cars))
+        max_cars_used = max(max_cars_used, len(busy_cars))
         
     return [
         {'request_id': k, 'car_id': v} for k, v in assignment.items()
-    ], max_car_used
+    ], max_cars_used
     
     
 N = 3

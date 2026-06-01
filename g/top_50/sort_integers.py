@@ -26,6 +26,7 @@ def getKth(lo, hi, k):
     # Generate list of (power(x), x)
     nums = [(power(x), x) for x in range(lo, hi + 1)]
     nums.sort()
+    print(nums)
     
     return nums[k - 1][1]
 

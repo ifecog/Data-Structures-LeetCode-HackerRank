@@ -1,1 +1,2 @@
-    print(graph.items())
+
+            if new_prob > best[neigh]:

@@ -11,10 +11,9 @@ def findMinDifference(timePoints):
     minutes = []
     for time in timePoints:
         h, m = map(int, time.split(':'))
-        minutes.append((h * 60) + m)
+        minutes.append(h * 60 + m)
         
     minutes.sort()
-    print(minutes)
     
     # Compare adjacent time points
     min_diff = float('inf')
@@ -22,7 +21,7 @@ def findMinDifference(timePoints):
         min_diff = min(min_diff, minutes[i] - minutes[i - 1])
         
     # Check the circular difference between the first and last time points
-    min_diff = min(min_diff, (1440 + minutes[0]) - minutes[-1])
+    min_diff = min(min_diff, (60 * 24 + minutes[0]) - minutes[-1])
     
     return min_diff
 

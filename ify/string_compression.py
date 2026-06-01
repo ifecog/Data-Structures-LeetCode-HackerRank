@@ -37,7 +37,8 @@ def compress(chars):
                 chars[write] = digit
                 write += 1
                 
-    return chars[:write]
+    # return chars[:write]
+    return write
 
 # Example usage
 chars = ["a","a","b","b","c","c","c"]

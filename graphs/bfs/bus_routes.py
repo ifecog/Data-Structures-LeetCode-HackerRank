@@ -1,24 +1,16 @@
-from collections import defaultdict, deque
-
-
-def num_buses_to_destination(routes, source, target):
-    """
+"""
     You are given an array routes representing bus routes where routes[i] is a bus route that the ith bus repeats forever.
 
     For example, if routes[0] = [1, 5, 7], this means that the 0th bus travels in the sequence 1 -> 5 -> 7 -> 1 -> 5 -> 7 -> 1 -> ... forever.
     You will start at the bus stop source (You are not on any bus initially), and you want to go to the bus stop target. You can travel between bus stops by buses only.
 
     Return the least number of buses you must take to travel from source to target. Return -1 if it is not possible.
-
-    Args:
-        routes (graph): a graph in the form of an adjacency list
-        source (int): starting vertex for the BFS traversal
-        target (int): the value being searched for in the graph
-        
-    Returns:
-        int: the least number of buses
     """
     
+from collections import defaultdict, deque
+
+
+def num_buses_to_destination(routes, source, target):    
     if source == target:
         return 0
     
@@ -44,8 +36,7 @@ def num_buses_to_destination(routes, source, target):
         # Check all routes that contain the current stop
         for route_index in stop_to_routes[current_stop]:
             if route_index in visited_routes:
-                continue
-            
+                continue            
             visited_routes.add(route_index)
             
             # Add all stops on this route

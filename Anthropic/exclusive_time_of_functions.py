@@ -8,13 +8,13 @@ A function's exclusive time is the sum of execution times for all function calls
 
 Return the exclusive time of each function in an array, where the value at the ith index represents the exclusive time for the function with ID i."""
 
-def exclusiveTime(n: int, logs: list[str]) -> list[int]:
-    res = [0] * n
-    
+def exclusiveTime(n: int, logs: list[str]) -> list[int]:   
     # Stack to simulate the call stack of function IDs
     stack = []
     
     prev_time = 0 # tracks the previous timestamp we have processed
+
+    res = [0] * n
     
     for log in logs: # parse the log entry
         parts = log.split(':') 
@@ -42,3 +42,32 @@ def exclusiveTime(n: int, logs: list[str]) -> list[int]:
 n = 2
 logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]
 print(exclusiveTime(n, logs))
+
+
+class MultiThreadExclusiveTimeTracker:
+    def __init__(self, n: int):
+        self.res = [0] * n
+        self.stacks = defaultdict(list) # thread_id -> [l1, l2]
+        self.prev_times = {} # thread_id -> timestamp
+        
+    def process_logs(self, log: str) -> None:
+        parts = log.split(":")
+        thread_id, fn_id, event, timestamp = int(parts[0]), int(parts[1]), parts[2], int(parts[3])
+        
+        if thread_id not in self.prev_times:
+            self.prev_times[thread_id] = timestamp
+        
+        if event == "start":
+            if self.stacks[thread_id]:
+                self.res[self.stacks[thread_id][-1]] += timestamp - self.prev_times[thread_id]
+            
+            self.stacks[thread_id].append(fn_id)
+            self.prev_times[thread_id] = timestamp
+        
+        else:
+            finished_fn_id = self.stacks[thread_id].pop()
+            self.res[finished_fn_id] += timestamp - self.prev_times[thread_id] + 1
+            self.prev_times[thread_id] = timestamp + 1
+            
+    def get_result(self) -> list[int]:
+        return self.res if self.res else []

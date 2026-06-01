@@ -5,6 +5,9 @@ A subarray is a contiguous non-empty sequence of elements within an array."""
 # key: prefix sum value
 # value: how many times this prefix sum has appeared so far
 
+# sum(i, j) = prefix[j+1] - prefix[i]
+# sum(i, j) == k; prefix[i] = prefix[j+1] - k
+
 def subarraySum(nums, k):
     prefix_sums = {0: 1}
     current_sum = 0
@@ -27,5 +30,18 @@ nums = [1,1,1]
 k = 2
 print(subarraySum(nums, k))
 
+
+def subarraySumBrute(nums, k):
+    n = len(nums)
+    count = 0
+    
+    for i in range(n):
+        curr_sum = 0
+        for j in range(i, n):
+            curr_sum += nums[j]
+            if curr_sum == k:
+                count += 1
+    
+    return count
 
 

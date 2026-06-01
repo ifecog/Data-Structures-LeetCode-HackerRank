@@ -1,19 +1,13 @@
-import heapq
-
-def schedule_course(courses):
-    """There are n different online courses numbered from 1 to n. You are given an array courses where courses[i] = [durationi, lastDayi] indicate that the ith course should be taken continuously for durationi days and must be finished before or on lastDayi.
+"""There are n different online courses numbered from 1 to n. You are given an array courses where courses[i] = [durationi, lastDayi] indicate that the ith course should be taken continuously for durationi days and must be finished before or on lastDayi.
 
     You will start on the 1st day and you cannot take two or more courses simultaneously.
 
     Return the maximum number of courses that you can take.
+"""
 
-    Args:
-        courses (list): A list of tuples
+import heapq
 
-    Returns:
-        int: maximum number of courses that can be taken
-    """
-    
+def schedule_course(courses):    
     # # Sort the courses by their last day
     # courses.sort(key=lambda i: i[1])
     

@@ -26,6 +26,9 @@ class Codec:
             else:
                 result.append('null')
                 
+        while result and result[-1] == 'null':
+            result.pop()
+                
         return ','.join(result)
     
     
@@ -42,7 +45,7 @@ class Codec:
         while queue:
             node = queue.popleft()
             
-            if values[i] != 'null':
+            if i < len(values) and values[i] != 'null':
                 node.left = TreeNode(int(values[i]))
                 queue.append(node.left)    
             i += 1            

@@ -3,7 +3,7 @@
 def generateParenthesis(n):
     result = []
     
-    def bactrack(current, open_count, close_count):
+    def backtrack(current, open_count, close_count):
         # Base Case: If the current string is complete
         if len(current) == 2 * n:
             result.append(current)
@@ -18,7 +18,7 @@ def generateParenthesis(n):
             bactrack(current + ')', open_count, close_count + 1)
             
     # Start the recursion
-    bactrack('', 0, 0)
+    backtrack('', 0, 0)
     return result
 
 # Example usage

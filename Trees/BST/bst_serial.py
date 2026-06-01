@@ -11,21 +11,7 @@ class TreeNode:
         self.right = right
         
         
-class Codec:
-    """Helper function to reconstruct BST within given bounds"""
-    def _build_tree(self, values, lower, upper):
-        if not values or values[0] < lower or values[0] > upper:
-            return None
-        
-        val = values.pop(0)
-        root = TreeNode(val)
-        
-        root.left = self._build_tree(values, lower, val)
-        root.right = self._build_tree(values, val, upper)
-        
-        return root
-    
-    
+class Codec: 
     def serialize(self, root):
         def preorder(node):
             if not node:
@@ -45,7 +31,18 @@ class Codec:
         
         return self._build_tree(values, float('-inf'), float('inf'))
     
-    
+    """Helper function to reconstruct BST within given bounds"""
+    def _build_tree(self, values, lower, upper):
+        if not values or values[0] < lower or values[0] > upper:
+            return None
+        
+        val = values.pop(0)
+        root = TreeNode(val)
+        
+        root.left = self._build_tree(values, lower, val)
+        root.right = self._build_tree(values, val, upper)
+        
+        return root
     
     
 # Example Tree

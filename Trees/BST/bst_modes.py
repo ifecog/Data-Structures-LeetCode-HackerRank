@@ -1,19 +1,14 @@
+"""
+    Given the root of a binary search tree (BST) with duplicates, return all the mode(s) (i.e., the most frequently occurred element) in it.
+    If the tree has more than one mode, return them in any order.
+"""
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
         
-def find_mode(root):
-    """
-    Given the root of a binary search tree (BST) with duplicates, return all the mode(s) (i.e., the most frequently occurred element) in it.
-
-    If the tree has more than one mode, return them in any order.
-
-    Args:
-        root (int): The root of the BST
-    """
-    
+def find_mode(root):    
     if not root:
         return []
     

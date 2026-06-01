@@ -29,4 +29,4 @@ def isSubsequence(s, t):
 # Example usage:
 s = "ace"
 t = "abcde"
-print(is_subsequence(s, t))isSubsequence
+print(isSubsequence(s, t))

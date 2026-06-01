@@ -32,3 +32,5 @@ def minimumDifference(nums):
     dfs(right, 0, 0, 0, right_sums)
     
     
+nums = [3,9,7,3]
+print(minimumDifference(nums))

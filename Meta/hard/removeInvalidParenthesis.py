@@ -25,7 +25,7 @@ def removeInvalidParentheses(s):
     while queue:
         curr = queue.popleft()
         
-        # If valid, resocr it and dont generate deeper strings
+        # If valid, record it and dont generate deeper strings
         if is_valid(curr):
             res.append(curr)
             found_valid = True

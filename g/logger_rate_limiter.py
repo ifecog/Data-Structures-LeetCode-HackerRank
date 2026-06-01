@@ -7,6 +7,7 @@ Implement the Logger class:
 Logger() Initializes the logger object.
 bool shouldPrintMessage(int timestamp, string message) Returns true if the message should be printed in the given timestamp, otherwise returns false."""
 
+from collections import defaultdict
 
 class Logger:
     def __init__(self):
@@ -18,7 +19,7 @@ class Logger:
             return True
         
         if timestamp - self.last_time[message] >= 10:
-            self.time[message] = timestamp
+            self.last_time[message] = timestamp
             return True
         
         return False
@@ -29,8 +30,6 @@ class Logger:
 The new requirement is:
 If, within that delayed batch of messages, none of them were printed in the previous 10 seconds, then all of them should be allowed to be processed (printed).
 In other words, even though the timestamps fall close together due to delay, the logger should still permit them, since they were originally generated outside the restricted 10-second window but only arrived later due to system lag."""
-
-from collections import defaultdict
 
 class Logger2:
     def __init__(self):
@@ -45,22 +44,29 @@ class Logger2:
         res = [False] * len(batch)
         
         for msg, entries in groups.items():
-            # Sort by event time
-            entries.sort()
+            entries.sort() # Ensure chronological order
             
-            earliest_time = entries[0][0]
-            latest_time = entries[-1][0]
-            
-            last_time = self.last_printed.get(msg, float('-inf'))
-            
-            # Event-time based check
-            if earliest_time - last_time >= 10:
-                # Allow all messages in this batch for this msg
+            last_ts = self.last_printed.get(msg, float('-inf'))
+            earliest_in_batch = entries[0][0]
+
+            # The "Grace Period" Check:
+            # If the first message in this delayed batch is valid...
+            if earliest_in_batch - last_ts >= 10:
+                # ...then the requirement says "ALL of them should be allowed"
                 for _, idx in entries:
                     res[idx] = True
-                    
-                # Update using latest event-time
-                self.last_printed[msg] = latest_time
+                
+                # Update the threshold to the LATEST timestamp in the batch
+                self.last_printed[msg] = entries[-1][0]
+            else:
+                # If the earliest was too soon, we fall back to 
+                # standard one-by-one processing for the rest of the batch
+                curr_last = last_ts
+                for ts, idx in entries:
+                    if ts - curr_last >= 10:
+                        res[idx] = True
+                        curr_last = ts
+                self.last_printed[msg] = curr_last
         
         return res
     

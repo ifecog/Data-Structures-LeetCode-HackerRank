@@ -1,11 +1,7 @@
-def minMeetingRooms(intervals):
-    """
-    Given an array of meeting time intervals intervals where intervals[i] = [start_i, end_i], return the minimum number of conference rooms required.
+"""Given an array of meeting time intervals intervals where intervals[i] = [start_i, end_i], return the minimum number of conference rooms required.
+"""
 
-    Args:
-        intervals (array): An array of interval pairs
-    """
-    
+def minMeetingRooms(intervals):
     if not intervals:
         return 0
     
@@ -61,4 +57,4 @@ def minMeetingRoomsHeap(intervals):
 
 # Example usage
 intervals = [[0, 30], [5, 10], [15, 20]]
-print(minMachines(intervals))
+print(minMeetingRoomsHeap(intervals))

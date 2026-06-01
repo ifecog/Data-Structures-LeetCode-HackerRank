@@ -29,7 +29,6 @@ def level_order_traversal(root):
                 queue.append(node.right)
                 
         result.append(level)
-        # print(' '.join(map(str, level)))
     
     return result            
 

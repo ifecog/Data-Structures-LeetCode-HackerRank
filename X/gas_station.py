@@ -5,18 +5,23 @@ You have a car with an unlimited gas tank and it costs cost[i] of gas to travel 
 Given two integer arrays gas and cost, return the starting gas station's index if you can travel around the circuit once in the clockwise direction, otherwise return -1. If there exists a solution, it is guaranteed to be unique."""
 
 def canCompleteCircuit(gas, cost):
+    if sum(gas) < sum(cost):
+        return -1
+    
     total_tank = 0 # Total gas - total cost
-    curr_tank = 0 # Running gas while simulating
     start_index = 0 
     
     for i in range(len(gas)):
         diff = gas[i] - cost[i]
         total_tank += diff
-        curr_tank += diff
         
         # If we cannot reach the next station from here, reset
-        if curr_tank < 0:
-            curr_tank = 0
+        if total_tank < 0:
             start_index = i + 1
+            total_tank = 0
             
-    return start_index if total_tank >= 0 else -1
+    return start_index
+
+gas = [1, 2, 3, 4, 5]
+cost = [3, 4, 5, 1, 2]
+print(canCompleteCircuit(gas, cost))

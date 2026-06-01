@@ -23,9 +23,9 @@ def minCostConnectPoints(points):
         cost, u = heapq.heappop(min_heap)
         
         if visited[u]:
-            continue
-        
+            continue        
         visited[u] = True
+        
         total_cost += cost
         
         for v in range(n):

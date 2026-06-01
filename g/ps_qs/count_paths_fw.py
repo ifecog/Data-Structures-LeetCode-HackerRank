@@ -1,5 +1,8 @@
 """Follow-Up 1: A list of specific checkpoints within the grid is now introduced. In this variation, you are required to count only those paths that pass through each of these checkpoints once before reaching the bottom-right corner."""
 def countPathsBetween(m, start_r, start_c, end_r, end_c):
+    if start_r == end_r and start_c == end_c:
+        return 1
+    
     if start_c > end_c:
         return 0 # can't move left
     
@@ -36,3 +39,11 @@ def countPathsWithCheckPoints(m, n, checkPoints):
         total *= segment
     
     return total
+
+# Example usage
+m = 3
+n = 5
+checkPoints = [[1, 1], [1, 3]] # must pass through (row1,col1) and (row0,col2)
+
+result = countPathsWithCheckPoints(m, n, checkPoints)
+print(f"Number of valid paths: {result}")

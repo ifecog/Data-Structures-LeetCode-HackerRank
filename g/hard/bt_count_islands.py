@@ -9,11 +9,6 @@ Output:
 
 Explanation: Tree structure:
 
-      1
-     / \
-    1   0
-   / \   \
-  1   1   0
 All 1s are connected through parent–child links, forming a single island of value 1 (size 4). The two 0s are connected to each other and form a single island of value 0 (size 2). Therefore, the tree has 2 islands total.
 
 Constraints:
@@ -36,22 +31,19 @@ class TreeNode:
 def analyze_islands(root: Optional[TreeNode]):
     total_islands = 0
     island_sizes = []
-    value_to_islands = defaultdict(list)
+    islands_by_value = defaultdict(list)
     
     def dfs(node, parent_val):
-        """counts the size of the island starting at node"""
         if not node:
             return 0
         
-        # If this node does not match the parent val, it does not belond in this island
+        # If this node does not match the parent val, it does not belong in this island
         if node.val != parent_val:
             return 0
         
         size = 1
-        
         size += dfs(node.left, node.val)
         size += dfs(node.right, node.val)
-        
         return size
     
     def traverse(node, parent_val=None):
@@ -60,22 +52,24 @@ def analyze_islands(root: Optional[TreeNode]):
         if not node:
             return
         
-        # If this node starts a new island
+        # Start of a new island
         if node.val != parent_val:
             total_islands += 1
             
-            # Count size of this new island
             size = dfs(node, node.val)
-            
             island_sizes.append(size)
-            value_to_islands[node.val].append(size)
+            islands_by_value[node.val].append(size)
         
         traverse(node.left, node.val)
         traverse(node.right, node.val)
     
     traverse(root)
     
-    return total_islands, island_sizes, dict(value_to_islands)
+    return {
+        "total_islands": total_islands,
+        "island_sizes": island_sizes,
+        "islands_by_value": dict(islands_by_value)
+    }
 
 root = TreeNode(1)
 root.left = TreeNode(1)
@@ -84,3 +78,25 @@ root.left.left = TreeNode(1)
 root.left.right = TreeNode(1)
 root.right.right = TreeNode(0)
 print(analyze_islands(root))
+
+
+def delNodes(root: Optional[TreeNode], to_delete: list[int]):
+    del_set = set(to_delete)
+    forest = []
+    
+    def dfs(node, parent_deleted):
+        if not node:
+            return None
+        
+        node_deleted = node.val in del_set
+        
+        if parent_deleted and not node_deleted:
+            forest.append(node)
+        
+        node.left = dfs(node.left, node_deleted)
+        node.right = dfs(node.right, node_deleted)
+        
+        return None if node_deleted else node
+    
+    dfs(root, True)
+    return forest

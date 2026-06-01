@@ -17,7 +17,7 @@ B-C-E-D"""
 from collections import deque
 
 def min_distinct_edges(graph, A, B, D):
-    # BFS helper function to return the shortest distance from start nonde to every other node
+    # BFS helper function to return the shortest distance from start node to every other node
     def bfs(start):
         dist = {node: float('inf') for node in graph}
         dist[start] = 0
@@ -32,7 +32,7 @@ def min_distinct_edges(graph, A, B, D):
         
         return dist
     
-    # Compute shortest distance from Alice, Bobo and deestination
+    # Compute shortest distance from Alice, Bob and deestination
     distA = bfs(A)
     distB = bfs(B)
     distD = bfs(D)

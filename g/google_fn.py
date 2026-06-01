@@ -1,6 +1,8 @@
 """Question: Write a function `fn(value: int)` that takes an integer as input and stores it in a data stream. After each insertion, it must return a tuple from the data stream satisfying: `abs(x-y) <= distance && abs(y-z) <= distance && abs(z-x) <= distance`. If no such tuple exists, return `None`."""
 
-import bisect
+# This is equivalent to saying that:
+# max(x, y, z) - min(x, y, z) <= distance
+
 import bisect
 
 class StreamTripletOptimized:

@@ -12,6 +12,8 @@ Return the minimum possible height that the total bookshelf can be after placing
 dp[i] = dp[j] + max_height
 """
 
+# dp[i] is the minimum possible height to arrange the first i books
+
 def minHeightShelves(books, shelfWidth):
     n = len(books)
     dp = [float('inf')] * (n + 1)

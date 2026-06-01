@@ -22,7 +22,7 @@ class HitCounter:
         self.total_hits += 1
     
     def getHits(self, timestamp: int) -> int:
-        # Remove hits that are oldeer than 300 seconds
+        # Remove hits that are older than 300 seconds
         while self.queue and self.queue[0][0] <= timestamp - 300:
             _, count = self.queue.popleft()
             self.total_hits -= count

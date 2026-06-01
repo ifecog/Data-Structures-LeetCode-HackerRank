@@ -14,7 +14,7 @@ def longestStrChain(words):
     # Sort words by length
     words.sort(key=len)
     
-    dp = {} # dp[word] = longest chain endidng at word
+    dp = {} # dp[word] = longest chain ending at word
     max_chain = 1
     
     for word in words:

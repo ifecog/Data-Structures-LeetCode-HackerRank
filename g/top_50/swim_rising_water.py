@@ -8,7 +8,6 @@ import heapq
 
 def swimInWater(grid):
     n = len(grid)    
-    directions = [(0, 1), (0, -1), (1, 0), (-1, 0)]
     
     # Min heap to store (max-elevation-so-far and i, j)
     heap = [(grid[0][0], 0, 0)]
@@ -21,12 +20,13 @@ def swimInWater(grid):
             return t
         
         # Explore neighbors
-        for di, dj in directions:
+        for di, dj in [(0, 1), (0, -1), (1, 0), (-1, 0)]:
             ni, nj = i + di, j + dj            
             if 0 <= ni < n and 0 <= nj < n and not visited[ni][nj]:
                 visited[ni][nj] = True                
                 # Push the maximum elevation encountered so far
-                heapq.heappush(heap, (abs(t - grid[ni][nj]), ni, nj))
+                max_elevation = abs(t - grid[ni][nj])
+                heapq.heappush(heap, (max_elevation, ni, nj))
     
     return -1
 
