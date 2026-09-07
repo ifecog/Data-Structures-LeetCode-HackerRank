@@ -14,6 +14,7 @@ A half-closed interval [a, b) is the interval between a and b including a and no
 
 import heapq
 
+
 def mostBooked(n, meetings):
     meetings.sort()
     

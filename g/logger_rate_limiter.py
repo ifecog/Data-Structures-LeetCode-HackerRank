@@ -7,7 +7,7 @@ Implement the Logger class:
 Logger() Initializes the logger object.
 bool shouldPrintMessage(int timestamp, string message) Returns true if the message should be printed in the given timestamp, otherwise returns false."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
 
 class Logger:
     def __init__(self):
@@ -23,6 +23,33 @@ class Logger:
             return True
         
         return False
+    
+"""Design a rate limitor that limits requests to K times for every 30 seconds.
+
+It's very similar to https://leetcode.com/problems/logger-rate-limiter/ but with a K value."""
+
+class Logger:
+    def __init__(self, rate: int, limit: int):
+        self.rate = rate
+        self.limit = limit
+        self.data = {} # messge -> deque of timestamps
+        
+    def shouldPrintMessage(self, timestamp: int, message: str) -> bool:
+        if message not in self.data:
+            self.data[message] = deque([timestamp])
+            return True
+        
+        timestamps = self.data[message]
+        
+        # Remove timestamps that are outside of the time window
+        while timestamps and timestamps[0] <= timestamp - self.limit:
+            timestamps.popleft()
+            
+        if len(timestamps) >= self.rate:
+            return False
+        
+        timestamps.append(timestamp)
+        return True
     
     
 """Now, suppose the system experiences occasional processing delays that cause messages to “queue up” within the 10-second window. Because of this delay, several messages might arrive all at once after being held back for a short period.

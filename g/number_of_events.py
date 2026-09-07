@@ -6,6 +6,7 @@ Return the maximum number of events you can attend."""
 
 import heapq
 
+
 def maxEvents(events: list[list[int]]) -> int:
     if not events:
         return 0
@@ -13,11 +14,11 @@ def maxEvents(events: list[list[int]]) -> int:
     events.sort()
     n = len(events)
     
-    heap = []
-    count = 0
-    i = 0
+    heap = [] # stores end day
     day = 0
+    count = 0
     
+    i = 0
     while i < n or heap:
         # If no events available today, jump to next event's start
         if not heap:
@@ -30,10 +31,8 @@ def maxEvents(events: list[list[int]]) -> int:
         
         # Attend the event ending soonest
         heapq.heappop(heap)
-        count += 1
-        
-        # Move to next day
-        day += 1
+        count += 1        
+        day += 1 # Move to next day
         
         # Remove expired events
         while heap and heap[0] < day:
@@ -41,4 +40,4 @@ def maxEvents(events: list[list[int]]) -> int:
     
     return count
 
-print(maxEvents([[1,2],[1,2],[3,3],[1,5],[1,5]]))  # 3
+print(maxEvents([[1,2],[2,3],[3,4]]))  # 3

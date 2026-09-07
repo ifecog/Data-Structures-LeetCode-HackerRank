@@ -7,27 +7,34 @@ Return an array of integers answer where answer[i] is the number of islands afte
 An island is surrounded by water and is formed by connecting adjacent lands horizontally or vertically. You may assume all four edges of the grid are all surrounded by water"""
 
 def numIslands2(m: int, n: int, positions: list[list[int]]) -> list[int]:
-    grid = [[0] * n for _ in range(m)]
+    """Return number of islands after each land addition using Union-Find."""
+    
+    # DSU data structures
     parent = {}
     rank = {}
+    grid = [[0] * n for _ in range(m)]
     num_islands = 0
-    res = []
+    result = []
+    directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
     
-    def get_id(i, j):
+    def get_id(i: int, j: int) -> int:
         return i * n + j
     
-    def find(x):
+    def find(x: int) -> int:
+        """Find with path compression."""
         if parent[x] != x:
             parent[x] = find(parent[x])
         return parent[x]
     
-    def union(x, y):
+    def union(x: int, y: int) -> None:
+        """Union by rank. Decrements island count when merging."""
         nonlocal num_islands
         
         px, py = find(x), find(y)
         if px == py:
             return
         
+        # Union by rank
         if rank[px] < rank[py]:
             parent[px] = py
         elif rank[px] > rank[py]:
@@ -35,32 +42,33 @@ def numIslands2(m: int, n: int, positions: list[list[int]]) -> list[int]:
         else:
             parent[py] = px
             rank[px] += 1
-        num_islands -= 1
         
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
-
+        num_islands -= 1
+    
+    # Process each position
     for i, j in positions:
+        # Skip if already land
         if grid[i][j] == 1:
-            res.append(num_islands)
+            result.append(num_islands)
             continue
         
+        # Add new land
         grid[i][j] = 1
-        idx = get_id(i, j)
-        parent[idx] = idx
-        rank[idx] = 0
+        curr_id = get_id(i, j)
+        parent[curr_id] = curr_id
+        rank[curr_id] = 0
         num_islands += 1
         
+        # Check neighbors
         for di, dj in directions:
             ni, nj = i + di, j + dj
-            
             if 0 <= ni < m and 0 <= nj < n and grid[ni][nj] == 1:
-                neighbor_idx = get_id(ni , nj)
-                union(idx, neighbor_idx)
+                neighbor_id = get_id(ni, nj)
+                union(curr_id, neighbor_id)
         
-        res.append(num_islands)
+        result.append(num_islands)
     
-    return res
-    
+    return result
 
 m = 3
 n = 3

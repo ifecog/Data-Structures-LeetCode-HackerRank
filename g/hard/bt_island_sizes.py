@@ -20,7 +20,7 @@ def island_sizes(root):
         
         return count
     
-    def dfs(node, parent_is_land):
+    def dfs(node, parent_is_land) -> None:
         if not node:
             return
         

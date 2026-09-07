@@ -3,6 +3,11 @@
 Given two strings source and target, return the minimum number of subsequences of source such that their concatenation equals target. If the task is impossible, return -1."""
 
 def shortestWay(source: str, target: str) -> int:
+    if not source:
+        return -1
+    if not target:
+        return 0
+    
     m, n = len(source), len(target)
     num_subseq = 0
     

@@ -2,7 +2,7 @@
 
 The line could be horizontal, vertical, diagonal, or anti-diagonal."""
 
-# dp[i][j] if the max length of the longest line
+# dp[i][j] is the max length of the longest line
 # dp[i][j] stores : [horizontal, vertial, diag, anti-diag]
 
 def longestLine(mat: list[list[int]]) -> int:
@@ -35,5 +35,7 @@ def longestLine(mat: list[list[int]]) -> int:
     return max_line
       
 
-mat = [[0],[1]]
+mat = [[0,1,1,0],
+ [0,1,1,0],
+ [0,0,0,1]]
 print(longestLine(mat))

@@ -10,7 +10,7 @@ Output:
 Explanation: Tree structure:
 
 All 1s are connected through parent–child links, forming a single island of value 1 (size 4). The two 0s are connected to each other and form a single island of value 0 (size 2). Therefore, the tree has 2 islands total.
-
+ 
 Constraints:
 
 The number of nodes in the tree is in the range [0, 10^4]
@@ -22,18 +22,25 @@ from collections import defaultdict
 from typing import Optional
 
 class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
+    def __init__(self, val=0):
         self.val = val
-        self.left = left
-        self.right = right
+        self.left = self.right = None
 
 
 def analyze_islands(root: Optional[TreeNode]):
+    if not root:
+        return {
+            "total_islands": 0,
+            "island_Sizes": [],
+            "islands_by_value": {},
+        }
+        
     total_islands = 0
     island_sizes = []
     islands_by_value = defaultdict(list)
     
     def dfs(node, parent_val):
+        """DFS function to calculate size of the island"""
         if not node:
             return 0
         
@@ -78,25 +85,3 @@ root.left.left = TreeNode(1)
 root.left.right = TreeNode(1)
 root.right.right = TreeNode(0)
 print(analyze_islands(root))
-
-
-def delNodes(root: Optional[TreeNode], to_delete: list[int]):
-    del_set = set(to_delete)
-    forest = []
-    
-    def dfs(node, parent_deleted):
-        if not node:
-            return None
-        
-        node_deleted = node.val in del_set
-        
-        if parent_deleted and not node_deleted:
-            forest.append(node)
-        
-        node.left = dfs(node.left, node_deleted)
-        node.right = dfs(node.right, node_deleted)
-        
-        return None if node_deleted else node
-    
-    dfs(root, True)
-    return forest

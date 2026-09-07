@@ -9,12 +9,6 @@ def find_words(board, words):
     Each word must be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. 
     The same letter cell may not be used more than once in a word.
 
-    Args:
-        board (list[list[str]]): an m x n grid of characters.
-        words (list[str]): a list of words to search for in the board.
-    
-    Returns:
-        list[str]: a list of words found in the board.
     """
     
     m, n = len(board), len(board[0])

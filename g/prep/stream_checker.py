@@ -9,33 +9,56 @@ boolean query(char letter) Accepts a new character from the stream and returns t
 """
 from collections import deque
 
+
+# for word in words: # Naive solution
+#     if stream.endswith(word):
+#         return True
+
+
 class StreamChecker:
     def __init__(self, words: list[str]):
         self.trie = {}
         self.stream = deque()
-        self.max_len = 0 # to avooid deep searches
+        self.max_len = 0
         
         for word in words:
             self.max_len = max(self.max_len, len(word))
+            
             node = self.trie
             
+            # Insert the word backwards
             for ch in reversed(word):
                 if ch not in node:
                     node[ch] = {}
                 node = node[ch]
-            node['#'] = True # mark the end of the word
-            
+                
+            node["#"] = True # Marks the end of the word
+    
     def query(self, letter: str) -> bool:
         self.stream.appendleft(letter)
-        if len(self.history) > self.max_len:
-            self.history.pop()
+        if len(self.stream) > self.max_len:
+            self.stream.pop()
             
         node = self.trie
-        # Check suffixes by traversing stream history backwwards
-        for ch in self.stream
+        
+        for ch in self.stream:
             if ch not in node:
                 return False
             node = node[ch]
-            if '#' in node:
+            
+            # If we've reached the end of a word,
+            # we've found a matching suffix.
+            if "#" in node:
                 return True
+        
         return False
+    
+
+streamChecker = StreamChecker(["cd", "f", "kl"])
+
+print(streamChecker.query("a"))  # False
+print(streamChecker.query("b"))  # False
+print(streamChecker.query("c"))  # False
+print(streamChecker.query("d"))  # True  ("cd")
+print(streamChecker.query("e"))  # False
+print(streamChecker.query("f"))  # True  ("f")

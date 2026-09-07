@@ -12,9 +12,7 @@ Given the current state of the board, update the board to reflect its next state
 
 Note that you do not need to return anything."""
 
-from typing import List
-
-def gameOfLife(board: List[List[int]]) -> None:
+def gameOfLife(board: list[list[int]]) -> None:
     m, n = len(board), len(board[0])
     
     directions = [
@@ -23,7 +21,7 @@ def gameOfLife(board: List[List[int]]) -> None:
         (1, -1), (1, 0), (1, 1)
     ]
     
-    def live_neighbors(i, j):
+    def count_live(i, j):
         count = 0
         for di, dj in directions:
             ni, nj = i + di, j + dj
@@ -34,14 +32,14 @@ def gameOfLife(board: List[List[int]]) -> None:
     # First pass: mark transition
     for i in range(m):
         for j in range(n):
-            ln = live_neighbors(i, j)
+            live_neighbors = count_live(i, j)
             
             if board[i][j] == 1:
-                if ln < 2 or ln > 3:
+                if live_neighbors < 2 or live_neighbors > 3:
                     board[i][j] = 2 # -> live to dead
             
             else:
-                if ln == 3:
+                if live_neighbors == 3:
                     board[i][j] = 3 # -> dead to live
                     
     # Second pass: finalize states
@@ -52,3 +50,7 @@ def gameOfLife(board: List[List[int]]) -> None:
 board = [[0,1,0],[0,0,1],[1,1,1],[0,0,0]]
 gameOfLife(board)
 print(board)
+
+
+# Meta medium: minesweeper
+    

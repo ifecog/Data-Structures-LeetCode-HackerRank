@@ -7,6 +7,7 @@
 
 import heapq
 
+
 def schedule_course(courses):    
     # # Sort the courses by their last day
     # courses.sort(key=lambda i: i[1])
@@ -29,7 +30,7 @@ def schedule_course(courses):
     # return len(max_heap)
     
 
-
+    courses.sort(key=lambda i: i[1])
     
     # Initialize current count and course time to 0
     time, count = 0, 0

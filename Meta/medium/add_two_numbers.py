@@ -7,8 +7,8 @@ class ListNode:
         self.val = val
         self.next = next
         
-def addTwoNumbers(l1, l2):
-    dummy = ListNode() # is a placeholder node to make building the result easier
+def addTwoNumbers(l1: ListNode, l2: ListNode) -> ListNode:
+    dummy = ListNode(0) # is a placeholder node to make building the result easier
     current = dummy
     carry = 0 # handles when digits sum to 10 or more
     

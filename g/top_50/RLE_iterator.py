@@ -11,17 +11,14 @@ int next(int n) Exhausts the next n elements and returns the last element exhaus
 class RLEIterator:
     def __init__(self, encoded: list[int]):
         self.encoded = encoded
-        self.index = 0
-        
+        self.index = 0        
     
     def next(self, n: int) -> int:
         while self.index < len(self.encoded):
             if self.encoded[self.index] >= n:
                 # Consume n elements from the current sum
-                self.encoded[self.index] -= n
-                
+                self.encoded[self.index] -= n                
                 return self.encoded[self.index + 1]
-            
             else:
                 # Move the next run, reducing n accordingly
                 n -= self.encoded[self.index]

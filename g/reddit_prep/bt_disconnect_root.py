@@ -12,26 +12,20 @@ def minCutCost(root: Optional[TreeNode]):
     if not root:
         return 0
     
-    memo = {}
-    
     def dp(node):
-        if node in memo:
-            return memo[node]
-        if not node.left and not node.right: # leaf node:
+        if not node.left and not node.right:
             return node.edge_weight
-        
+
         children_cost = 0
+
         if node.left:
             children_cost += dp(node.left)
         if node.right:
             children_cost += dp(node.right)
-        cost = min(children_cost, node.edge_weight)
-        
-        memo[node] = cost
-        return cost
+
+        return min(node.edge_weight, children_cost)
     
     total = 0
-    
     if root.left:
         total += dp(root.left)
     if root.right:

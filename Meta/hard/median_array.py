@@ -1,9 +1,4 @@
-"""Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.
-    The overall runtime complexity should be 0(log(m+n))
-
-    Args:
-        nums1 (array): an array of integers
-        nums2 (array): an array of integers
+"""Given two sorted arrays nums1 and nums2 of size m and n respectively, return the median of the two sorted arrays.The overall runtime complexity should be 0(log(m+n))
 """
 
 def findMedianSortedArrays(nums1, nums2):
@@ -26,7 +21,7 @@ def findMedianSortedArrays(nums1, nums2):
         left2 = nums2[j - 1] if j > 0 else float('-inf')
         right2 = nums2[j] if j < n else float('inf')
 
-        # ✅ Correct partition found:
+        # Correct partition found:
         # left halves of both arrays ≤ right halves of both arrays
         if left1 <= right2 and left2 <= right1:
             # Odd total → median is the first element in right half
@@ -35,10 +30,10 @@ def findMedianSortedArrays(nums1, nums2):
             # Even total → median is average of two middle values
             return (max(left1, left2) + min(right1, right2)) / 2
         
-        # ❌ Too far right in nums1 → move left
+        # Too far right in nums1 → move left
         elif left1 > right2:
             right = i - 1
-        # ❌ Too far left in nums1 → move right
+        # Too far left in nums1 → move right
         else:
             left = i + 1
 

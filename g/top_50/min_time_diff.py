@@ -14,6 +14,7 @@ def findMinDifference(timePoints):
         minutes.append(h * 60 + m)
         
     minutes.sort()
+    print(minutes)
     
     # Compare adjacent time points
     min_diff = float('inf')
@@ -26,5 +27,5 @@ def findMinDifference(timePoints):
     return min_diff
 
 # Test findMinDifference
-timePoints = ["23:59", "00:00", "12:34"]
+timePoints = ["23:59", "00:19", "12:34"]
 print("Minimum Time Difference:", findMinDifference(timePoints))

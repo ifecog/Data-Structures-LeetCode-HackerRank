@@ -2,13 +2,13 @@
 Given a string s and an integer k, find out if the given string is a K-Palindrome or not.
 
 A string is K-Palindrome if it can be transformed into a palindrome by removing at most k characters from it."""
+from functools import cache
 
-from functools import lru_cache
 
 def isValidPalindrome(s, k):
     
-    @lru_cache(None)
-    def helper(left, right, k):
+    @cache
+    def dp(left, right, k):
         if k < 0:
             return False # too many deletions
         
@@ -22,9 +22,9 @@ def isValidPalindrome(s, k):
             return True
         
         # Try deleting left or deleting right 
-        return helper(left + 1, right, k - 1) or helper(left, right - 1, k - 1)
+        return dp(left + 1, right, k - 1) or dp(left, right - 1, k - 1)
     
-    return helper(0, len(s) - 1, k)
+    return dp(0, len(s) - 1, k)
 
 
 s = "abcdeca"

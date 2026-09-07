@@ -1,14 +1,9 @@
 """Given a string s containing just the characters '(', ')', '{', '}', '[' and ']', determine if the input string is valid.
 
     An input string is valid if:
-
     Open brackets must be closed by the same type of brackets.
     Open brackets must be closed in the correct order.
     Every close bracket has a corresponding open bracket of the same type.
-
-    Args:
-        words (string): a sting of characters
-        k (_type_): _description_
 """
 
 def isValid(s):    
@@ -24,7 +19,7 @@ def isValid(s):
     
     for char in s:
         if char in mapping:
-            top_element = stack.pop() if stack else '#'
+            top_element = stack.pop() if stack else None
             
             if mapping[char] != top_element:
                 return False
@@ -36,7 +31,7 @@ def isValid(s):
     return not stack
 
 # Example usage:
-s = "()[]{}"
+s = "([]{})"
 print(isValid(s)) 
 
 # a = "(]"

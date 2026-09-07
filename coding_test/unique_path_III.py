@@ -29,10 +29,10 @@ def uniquePathsIII(grid):
         if grid[i][j] == 2:
             return 1 if visited_count == total_cells else 0
         
-        temp, grid[i][j] = grid[i][j], -1
-        
         paths = 0
         
+        temp, grid[i][j] = grid[i][j], -1
+                
         paths += dfs(i-1, j, visited_count + 1)
         paths += dfs(i+1, j, visited_count + 1)
         paths += dfs(i, j-1, visited_count + 1)

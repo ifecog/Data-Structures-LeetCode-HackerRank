@@ -4,7 +4,7 @@
 
 def countComponents(n, edges):
     # Initially, each node is its own parent (disjoint set)
-    parent = [i for i in range(n)]
+    parent = list(range(n))
 
     # Find function with path compression
     def find(u):

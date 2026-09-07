@@ -54,3 +54,34 @@ print(removeInvalidParentheses("()())()"))
 
 # print(removeInvalidParentheses(")("))
 # Output: [""]
+
+
+def minSwaps(s):
+    balance = 0
+    for ch in s:
+        if ch == "[":
+            balance += 1
+        elif balance > 0:
+            balance -= 1
+    
+    return (balance + 1) // 2
+
+
+s = "]]][[["
+print(minSwaps(s))
+
+
+def minAddtoMakeValid(s):
+    balance = 0
+    additions = 0
+    
+    for ch in s:
+        if ch == "(":
+            balance += 1
+        else:
+            if balance > 0:
+                balance -= 1
+            else:
+                additions += 1
+    
+    return additions + balance

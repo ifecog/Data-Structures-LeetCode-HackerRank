@@ -1,7 +1,4 @@
 """Given a string containing just the characters '(' and ')', find the length of the longest valid (well-formed) parenthesis substring.
-
-Args:
-s (string): a string of characters '(' and ')'
 """
 
 def longestValidParentheses(s):
@@ -24,8 +21,7 @@ def longestValidParentheses(s):
                 # Calculate the length of the current valid substring
                 current_length = i - stack[-1]
                 # Update max_length if the current valid substring is longer
-                if current_length > max_length:
-                    max_length = current_length
+                max_length = max(max_length, current_length)
 
     # Return the maximum valid parentheses length found
     return max_length  

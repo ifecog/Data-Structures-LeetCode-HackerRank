@@ -33,3 +33,8 @@ def isMatch(s: str, p: str) -> bool:
                     dp[i][j] = dp[i][j] or dp[i - 1][j]
                     
     return dp[m][n]
+
+
+s = "ab"
+p = ".*"
+print(isMatch(s, p))

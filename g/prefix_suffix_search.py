@@ -1,3 +1,10 @@
+"""Design a special dictionary that searches the words in it by a prefix and a suffix.
+
+Implement the WordFilter class:
+
+WordFilter(string[] words) Initializes the object with the words in the dictionary.
+f(string pref, string suff) Returns the index of the word in the dictionary, which has the prefix pref and the suffix suff. If there is more than one valid index, return the largest of them. If there is no such word in the dictionary, return -1."""
+
 class TrieNode:
     def __init__(self):
         self.children = {}
@@ -23,9 +30,10 @@ class WordFilter:
                     node.weight = weight  # track largest weight
     
     def f(self, pref: str, suff: str) -> int:
+        node = self.root
+
         # Search for suff + '{' + pref
         search = suff + '{' + pref
-        node = self.root
         
         for ch in search:
             if ch not in node.children:

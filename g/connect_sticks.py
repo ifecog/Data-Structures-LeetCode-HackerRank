@@ -12,6 +12,7 @@ def connectSticks(sticks: list[int]) -> int:
     
     heapq.heapify(sticks)
     total_cost = 0
+    print(sticks)
     
     while len(sticks) > 1:
         # Get 2 smallest sticks

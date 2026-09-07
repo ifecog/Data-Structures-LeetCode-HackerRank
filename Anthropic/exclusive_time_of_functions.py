@@ -44,10 +44,13 @@ logs = ["0:start:0","1:start:2","1:end:5","0:end:6"]
 print(exclusiveTime(n, logs))
 
 
+from collections import defaultdict
+
+
 class MultiThreadExclusiveTimeTracker:
     def __init__(self, n: int):
         self.res = [0] * n
-        self.stacks = defaultdict(list) # thread_id -> [l1, l2]
+        self.stacks = defaultdict(list) # thread_id -> [func_id1, func_id2, ...]
         self.prev_times = {} # thread_id -> timestamp
         
     def process_logs(self, log: str) -> None:
@@ -71,3 +74,21 @@ class MultiThreadExclusiveTimeTracker:
             
     def get_result(self) -> list[int]:
         return self.res if self.res else []
+    
+    
+# Example usage
+n = 2
+logs = [
+    "0:0:start:0",  # Thread 0, Function 0 starts at time 0
+    "0:1:start:2",  # Thread 0, Function 1 starts at time 2
+    "0:1:end:5",    # Thread 0, Function 1 ends at time 5
+    "1:0:start:3",  # Thread 1, Function 0 starts at time 3
+    "1:0:end:4",    # Thread 1, Function 0 ends at time 4
+    "0:0:end:6",    # Thread 0, Function 0 ends at time 6
+]
+
+tracker = MultiThreadExclusiveTimeTracker(n)
+for log in logs:
+    tracker.process_logs(log)
+
+print(tracker.get_result())  #

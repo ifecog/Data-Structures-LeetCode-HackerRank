@@ -22,6 +22,7 @@ def fullJustify(words, maxWidth):
         # Find words for this line
         j = i
         line_len = 0
+        
         while j < n and line_len + len(words[j]) + (j - i) <= maxWidth:
             line_len += len(words[j])
             j += 1

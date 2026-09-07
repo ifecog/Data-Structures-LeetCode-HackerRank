@@ -4,7 +4,6 @@ If there is no path from start to end, return 0."""
 
 import heapq
 from collections import defaultdict
-import math
 
 def maxProbability(n, edges, succProb, start, end):
     graph = defaultdict(list)
@@ -14,6 +13,7 @@ def maxProbability(n, edges, succProb, start, end):
         
     max_heap = [(-1.0, start)] # (prob, node)
     
+    # best[x] is the maximum probability found so far to reach node x starting from the start node.
     best = [0.0] * n
     best[start] = 1.0
     
@@ -43,5 +43,4 @@ edges = [[0,1],[1,2],[0,2]]
 succProb = [0.5, 0.5, 0.2]
 start = 0
 end = 2
-
 print(maxProbability(n, edges, succProb, start, end))

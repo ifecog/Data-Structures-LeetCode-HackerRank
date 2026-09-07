@@ -11,7 +11,7 @@ Output(Country) - IND"""
 
 class IPRangeLookup:
     def __init__(self, ranges=None):
-        self.ranges = ranges if ranges is not None else []
+        self.ranges = ranges or []
         self.processed_ranges = []
         
         for start, end, country in ranges:

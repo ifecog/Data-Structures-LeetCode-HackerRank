@@ -4,6 +4,7 @@ You are also given three integers src, dst, and k, return the cheapest price fro
 
 from collections import defaultdict
 import heapq
+from heapq import heappush, heappop
 
 
 def findCheapestPrice(n, flights, src, dst, k):
@@ -47,3 +48,45 @@ dst = 3
 k = 1
 
 print(findCheapestPrice(n, flights, src, dst, k))
+
+
+def findFastestRouteWithTransfers(shuttle_paths, start_building, dest_building, max_transfers):
+    if start_building == dest_building:
+        return 0
+    
+    graph = defaultdict(list)
+    for u, v, cost in shuttle_paths:
+        graph[u].append((v, cost))
+    
+    heap = [(0, start_building, 0)]
+    min_costs = {(start_building, 0): 0}
+    
+    while heap:
+        current_cost, node, stops = heappop(heap)
+        if node == dest_building:
+            return current_cost
+        
+        for next_node, next_cost in graph[node]:
+            new_cost = current_cost + next_cost
+            new_stops = stops + 1
+            actual_transfers = new_stops - 1
+            
+            if actual_transfers <= max_transfers:
+                state = (next_node, actual_transfers)
+                if new_cost < min_costs.get(state, float("inf")):
+                    min_costs[state] = new_cost
+                    heappush(heap, (new_cost, next_node, new_stops))
+                          
+    return -1
+
+
+paths = [
+    ("A", "B", 10),
+    ("A", "C", 15),
+    ("B", "D", 12),
+    ("C", "D", 5),
+    ("D", "E", 3),
+    ("C", "E", 20)
+]
+
+print(findFastestRouteWithTransfers(paths, "A", "E", 1))

@@ -9,7 +9,7 @@ def splitArray(nums, k):
     
     # Function to check if we can split nums into <= k subarrays
     # such that no subarray has sum > max_sum
-    def can_split(max_sum):
+    def can_split(max_sum) -> bool:
         subarrays = 1
         curr_sum = 0
         

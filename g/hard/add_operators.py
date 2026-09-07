@@ -11,7 +11,7 @@ def addOperators(num, target):
         # Base case
         if index == len(num):
             if value == target:
-                res.append(path)
+                res.append(path[:])
             return
         
         for i in range(index, len(num)):

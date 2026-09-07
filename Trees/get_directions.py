@@ -1,9 +1,3 @@
-class TreeNode:
-    def __init__(self, val=0, left=None, right=None):
-        self.val = val
-        self.left = left
-        self.right = right
-        
 """Step-By-Step Directions From a Binary Tree Node to Another
 You are given the root of a binary tree with n nodes. Each node is uniquely assigned a value from 1 to n. You are also given an integer startValue representing the value of the start node s, and a different integer destValue representing the value of the destination node t.
 
@@ -13,6 +7,10 @@ Find the shortest path starting from node s and ending at node t. Generate step-
 'R' means to go from a node to its right child node.
 'U' means to go from a node to its parent node.
 Return the step-by-step directions of the shortest path from node s to node t."""
+class TreeNode:
+    def __init__(self, val=0):
+        self.val = val
+        self.left = self.right = None
         
 def getDirections(root, startValue, destValue):
     def find_path(node, target, path):

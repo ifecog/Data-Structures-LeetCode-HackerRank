@@ -11,32 +11,44 @@ boolean book(int startTime, int endTime) Returns true if the event can be added 
 
 class MyCalendar:
     def __init__(self):
-        self.intervals = []        
-        
-    def book(self, startTime, endTime):
-        # Find the position to insert the new interval
+        # Sorted list of (startTime, endTime) intervals
+        # Invariant: always sorted by startTime
+        self.intervals = []
+
+    def book(self, startTime: int, endTime: int) -> bool:
+        # Binary search for insertion position
+        # Find the first interval whose start >= new event's start
         left, right = 0, len(self.intervals)
-        
+
         while left < right:
             mid = (left + right) // 2
-            
-            if startTime > self.intervals[mid][1]:
+            if self.intervals[mid][0] < startTime:  # FIX: compare start times
                 left = mid + 1
             else:
                 right = mid
-                
-        # Check if the new interval overlaps with the next interval
+
+        # At this point, left is our insertion position
+        # Check overlap with the NEXT interval (the one at position left)
+        # Overlap condition: existing.start < newEvent.end
+        # [existing.start ----) overlaps [newStart ---- newEnd) if existing.start < newEnd
         if left < len(self.intervals) and self.intervals[left][0] < endTime:
             return False
-        
-        # Insert the new interval
+
+        # Check overlap with the PREVIOUS interval (the one at position left - 1)
+        # Overlap condition: newEvent.start < existing.end
+        # [existingStart ---- existing.end) overlaps if newStart < existing.end
+        if left > 0 and startTime < self.intervals[left - 1][1]:
+            return False
+
+        # No overlap — safe to insert
         self.intervals.insert(left, (startTime, endTime))
-        
-        # print(self.intervals)
-        
         return True
-    
+
+
+# Test cases
 myCalendar = MyCalendar()
-print(myCalendar.book(10, 20))  # ✅ True (No conflicts)
-print(myCalendar.book(15, 25))  # ❌ False (Overlap with [10,20))
-print(myCalendar.book(20, 30))  # ✅ True (No conflicts)
+print(myCalendar.book(10, 20))  # True  ✅
+print(myCalendar.book(15, 25))  # False ❌ overlaps [10,20)
+print(myCalendar.book(20, 30))  # True  ✅ [20,30) starts exactly where [10,20) ends — no overlap
+print(myCalendar.book(5, 10))   # True  ✅ ends exactly where [10,20) starts — no overlap
+print(myCalendar.book(8, 12))   # False ❌ overlaps [5,10) and [10,20)

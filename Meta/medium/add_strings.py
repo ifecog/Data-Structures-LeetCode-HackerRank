@@ -2,9 +2,6 @@
 
 You must solve the problem without using any built-in library for handling large integers (such as BigInteger). You must also not convert the inputs to integers directly."""
 
-
-
-
 def addStrings(num1, num2):
     i, j = len(num1) - 1, len(num2) - 1
     carry = 0

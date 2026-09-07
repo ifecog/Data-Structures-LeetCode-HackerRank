@@ -1,13 +1,6 @@
-def maximum_profit(prices):
-    """You are given an array of prices where prices[i] is the price of a given stock on an ith day. You want to maximize your profit by choosing a single day to buy stock and choosing a different day in the future to sell that stock. Return the maximum profit you can achieve from this transaction. If you cannot return any profit, return 0.
-
-    Args:
-        prices (int): the given array
-
-    Returns:
-        int: the maximum profit that can be realized.
-    """
-    
+"""You are given an array of prices where prices[i] is the price of a given stock on an ith day. You want to maximize your profit by choosing a single day to buy stock and choosing a different day in the future to sell that stock. Return the maximum profit you can achieve from this transaction. If you cannot return any profit, return 0.
+"""
+def maximum_profit(prices):    
     if not prices:
         return 0
     

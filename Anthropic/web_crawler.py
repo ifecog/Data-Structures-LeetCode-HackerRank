@@ -3,6 +3,9 @@ from queue import Queue
 from urllib.parse import urlparse
 import threading
 
+from Anthropic.parser import HtmlParser
+
+
 def crawl(startUrl: str, htmlParser: 'HtmlParser') -> list[str]:
     hostname = urlparse(startUrl).hostname
     

@@ -37,3 +37,6 @@ def solveNQueens(n):
     
     backtrack(0)
     return res
+
+
+print(solveNQueens(4))

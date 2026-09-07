@@ -14,7 +14,7 @@ def leastInterval(tasks, n):
     max_freq_tasks = sum(1 for count in task_counts.values() if count == max_freq)
     
     return max(len(tasks), (max_freq - 1) * (n + 1) + max_freq_tasks)
-    # (max_freq - 1) = number of gaps between tasks
+    # (max_freq - 1) = number of gaps between same tasks
     # (n + 1) = size of the block itself i.e. 1 task + n cooling spots
     # 
     

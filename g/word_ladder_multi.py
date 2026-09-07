@@ -1,5 +1,6 @@
 from collections import defaultdict
 
+
 def ladderLength(beginWord, endWord, wordList):
     word_set = set(wordList)
     if endWord not in word_set:

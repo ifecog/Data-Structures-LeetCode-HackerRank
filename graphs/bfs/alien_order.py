@@ -1,5 +1,6 @@
 from collections import defaultdict, deque
 
+
 def alienOrder(words):
     n = len(words)
     

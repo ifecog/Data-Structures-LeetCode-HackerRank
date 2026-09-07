@@ -5,6 +5,16 @@ Return the fewest number of coins that you need to make up that amount. If that 
 You may assume that you have an infinite number of each kind of coin."""
 
 # dp[i] = minimum amount of coins needed to make the amount i
+# Think About the Last Coin You Use
+# To make amount i, consider using a coin of value coin.
+
+# If you use this coin as the last coin:
+
+# Before adding this coin, you had amount i - coin
+
+# You needed dp[i - coin] coins to make i - coin
+
+# Then you add 1 more coin → dp[i - coin] + 1
 
 def coinChange(coins, amount):
     dp = [float('inf')] * (amount + 1)

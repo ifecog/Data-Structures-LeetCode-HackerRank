@@ -7,8 +7,9 @@ Otherwise, assign the request to the next available server (wrapping around the 
 You are given a strictly increasing array arrival of positive integers, where arrival[i] represents the arrival time of the ith request, and another array load, where load[i] represents the load of the ith request (the time it takes to complete). Your goal is to find the busiest server(s). A server is considered busiest if it handled the most number of requests successfully among all the servers.
 
 Return a list containing the IDs (0-indexed) of the busiest server(s). You may return the IDs in any order."""
-import heapq
 import bisect
+import heapq
+
 
 def busiestServers(k, arrival, load):
     request_count = [0] * k

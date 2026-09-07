@@ -36,11 +36,12 @@ def maximumDetonation(bombs):
                     count += 1            
         return count
     
-    max_detonations = 0
-    for i in range(n):
-        max_detonations = max(max_detonations, bfs(i))
+    # max_detonations = 0
+    # for i in range(n):
+    #     max_detonations = max(max_detonations, bfs(i))
     
-    return max_detonations
+    # return max_detonations
+    return max(bfs(i) for i in range(n))
         
                 
 # Example usage

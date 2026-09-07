@@ -42,28 +42,26 @@ print(minReorder(6, connections))
 
 # Follow up... to reachh a particuclar node e.g. 2
 
-def minReorder2(n, edges, t):
+def minReorderII(n, edges, t):
     graph = defaultdict(list)
     for u, v in edges:
         graph[u].append((v, 0))
         graph[v].append((u, 1))
-    
-    visited = [False] * n
-    
-    def dfs(u):
-        visited[u] = True
-        cost = 0
         
-        for v, w in graph[u]:
-            if not visited[v]:
-                if w == 0:
-                    cost += 1 # edge direction is wrong
-                cost += dfs(v)
-        
-        return cost
-
+    visited = set()
+    
+    def dfs(city):
+        visited.add(city)
+        changes = 0
+        for nei, cost in graph[city]:
+            if nei not in visited:
+                if cost == 0:
+                    changes += 1 # edge direction is wrong
+                changes += dfs(nei)
+        return changes
+    
     return dfs(t)
 
 n = 6
 connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]
-print(minReorder2(6, connections, 2))
+print(minReorderII(6, connections, 2))

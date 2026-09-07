@@ -14,9 +14,7 @@ def employeeFreeTime(schedule):
     intervals = []
     for emp in schedule:
         intervals.extend(emp)
-        
-    # Sort by start time
-    intervals.sort(key=lambda i: i[0])
+    intervals.sort()
     
     # Merge intervals
     merged = []
@@ -25,15 +23,16 @@ def employeeFreeTime(schedule):
             merged.append(interval)
         else:
             merged[-1][1] = max(merged[-1][1], interval[1])
-    
+            
+    print(merged)
+                
     # Find gaps
     free = []
     for i in range(1, len(merged)):
         prev_end = merged[i-1][1]
         curr_start = merged[i][0]
         if prev_end < curr_start:
-            free.append([prev_end, curr_start])
-    
+            free.append([prev_end, curr_start])    
     return free
 
 test = [

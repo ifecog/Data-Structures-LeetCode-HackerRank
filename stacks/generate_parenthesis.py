@@ -11,11 +11,11 @@ def generateParenthesis(n):
         
         # Try adding an opening bracket if we still have one left
         if open_count < n:
-            bactrack(current + '(', open_count + 1, close_count)
+            backtrack(current + '(', open_count + 1, close_count)
         
         # Try adding a closing bracket if we've opened more
         if close_count < open_count:
-            bactrack(current + ')', open_count, close_count + 1)
+            backtrack(current + ')', open_count, close_count + 1)
             
     # Start the recursion
     backtrack('', 0, 0)

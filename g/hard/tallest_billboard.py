@@ -4,28 +4,65 @@ You are given a collection of rods that can be welded together. For example, if 
 
 Return the largest possible height of your billboard installation. If you cannot support the billboard, return 0."""
 
-# State: Use a dictionary dp where the key is the current difference in height between the two supports (left_height - right_height), and the value is the maximum possible height of the taller support for that specific difference.
-# Initial State: dp = {0: 0}. This represents a difference of 0 with a maximum height of 0.
+"""
+diff = taller - shorter
 
+For example,
+
+Left = 10
+Right = 7
+
+diff = 3
+
+dp[3] = 7
+
+Knowing the shorter height and the difference completely determines the taller height:
+
+taller = shorter + diff
+Initial State
+
+Before using any rods,
+
+Left = 0
+Right = 0
+
+diff = 0
+shorter = 0
+
+So
+
+dp = {0: 0}
+Processing Each Rod
+
+For every rod, we have three choices:
+
+Ignore it.
+Add it to the taller support.
+Add it to the shorter support.
+
+We iterate over a copy of the current DP because we're updating states.
+"""
 def tallestBillboard(rods):
-    # dp[difference] = max_height_of_taller_support
-    dp = {0: 0}
+    dp = {0: 0} # diff -> max height of the shorter support
     
-    for h in rods:
-        # Create a copy to avoid modifying the dictionary while iterating
-        current_states = list(dp.items())
-        for diff, taller in current_states:
-            # Option 1: Add rod to the taller support
-            new_diff_plus = diff + h
-            dp[new_diff_plus] = max(dp.get(new_diff_plus, 0), taller + h)
+    for rod in rods:
+        current = dp.copy()
+        
+        for diff, shorter in current.items():
+            # Put rod on taller side
+            dp[diff + rod] = max(
+                dp.get(diff + rod, 0),
+                shorter
+            )
             
-            # Option 2: Add rod to the shorter support
-            # The shorter support's height is (taller - diff)
-            new_diff_minus = abs(diff - h)
-            new_taller = max(taller, taller - diff + h)
-            dp[new_diff_minus] = max(dp.get(new_diff_minus, 0), new_taller)
-            
-    # The answer is the maximum height when the difference is 0
+            # Put rod on shorter side
+            new_diff = abs(diff - rod)
+            new_shorter = shorter + min(diff, rod)            
+            dp[new_diff] = max(
+                dp.get(new_diff, 0),
+                new_shorter
+            )
+    
     return dp.get(0, 0)
 
 # Example usage:

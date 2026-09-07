@@ -4,20 +4,11 @@
     Given an integer array nums representing the amount of money of each house, return the maximum amount of money you can rob tonight without alerting the police.
 """
     
-def rob(nums):           
-    if not nums:
-        return 0
-    
-    n = len(nums)
-    if n == 1:
-        return nums[0]
-    
-    prev2, prev1 = nums[0], max(nums[0], nums[1])
-    
-    for i in range(2, n):
-        curr = max(prev1, prev2 + nums[i])
-        prev2, prev1 = prev1, curr
-    
+def rob(nums):
+    prev2, prev1 = 0, 0
+    for num in nums:
+        # The logic for 0 or 1 houses is naturally handled by the loop
+        prev2, prev1 = prev1, max(prev1, prev2 + num)
     return prev1
 
 # Example usage:

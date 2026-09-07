@@ -7,8 +7,8 @@ You can see some set of points if, for each point, the angle formed by the point
 There can be multiple points at one coordinate. There may be points at your location, and you can always see these points regardless of your rotation. Points do not obstruct your vision to other points.
 
 Return the maximum number of points you can see."""
-
 import math
+
 
 def visiblePoints(points, angle, location):
     px, py = location

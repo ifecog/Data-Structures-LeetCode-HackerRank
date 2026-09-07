@@ -10,7 +10,7 @@ def isStrobogrammatic(num: str) -> bool:
         left_digit = num[left]
         right_digit = num[right]
         
-        if left_digit not in rotation_map and rotation_map[left_digit] != right_digit:
+        if left_digit not in rotation_map or rotation_map[left_digit] != right_digit:
             return False
         
         left += 1

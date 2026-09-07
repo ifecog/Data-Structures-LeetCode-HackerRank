@@ -2,6 +2,7 @@
 
 import bisect
 
+
 def lengthOfLIS(nums):
     sub = []
     
@@ -11,7 +12,7 @@ def lengthOfLIS(nums):
         
         # If number is bigger than all elements in the sub, append it
         if pos == len(sub):
-            bisect.insort(sub, num)
+            sub.append(num)
         else:
             # Replace the first element that is >= num
             sub[pos] = num

@@ -1,17 +1,13 @@
+"""Given an m x n grid of characters board and a string word, return true if word exists in the grid.
+
+    The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
+    """
+
 directions = [
     (0, 1), (0, -1), (1, 0), (-1, 0)
 ]
 
-def exist(board, word):
-    """Given an m x n grid of characters board and a string word, return true if word exists in the grid.
-
-    The word can be constructed from letters of sequentially adjacent cells, where adjacent cells are horizontally or vertically neighboring. The same letter cell may not be used more than once.
-
-    Args:
-        board (grid): an m x n grid of characters board
-        word (string): a word
-    """
-    
+def exist(board, word):    
     m, n = len(board), len(board[0])
     
     # DFS helper Function to find words in the board

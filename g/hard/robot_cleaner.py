@@ -61,7 +61,6 @@ class MockRobot:
 
 def cleanRoom(robot: MockRobot):
     visited = set()
-    directions = [(-1, 0), (0, 1), (1, 0), (0, -1)]
     
     def go_back():
         robot.turnRight()
@@ -78,8 +77,8 @@ def cleanRoom(robot: MockRobot):
         
         for i in range(4):
             nd = (d + i) % 4
-            nx = x + directions[nd][0]
-            ny = y + directions[nd][1]
+            dx, dy = MockRobot.dirs[nd]
+            nx, ny = x + dx, y + dy
             
             # If not visited and movement is possible
             if (nx, ny) not in visited and robot.move():

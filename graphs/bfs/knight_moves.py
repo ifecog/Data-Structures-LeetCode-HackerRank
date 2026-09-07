@@ -1,17 +1,9 @@
+"""Given a N x N chessboard, find the shortest hops needed by a Knight to reach from (x1, y1) to (x2, y2) on chessboard
+"""
+
 from collections import deque
 
-def min_knight_moves(N, start, end):
-    """Given a N x N chessboard, find the shortest hops needed by a Knight to reach from (x1, y1) to (x2, y2) on chessboard
-
-    Args:
-        N (int): Size of the chessboard
-        start (tuple): Starting position of the knight
-        end (tuple): ending position of the knight
-
-    Returns:
-        _type_: _description_
-    """
-    
+def min_knight_moves(N, start, end):    
     directions = [
         (1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)
     ]
@@ -24,15 +16,14 @@ def min_knight_moves(N, start, end):
     
     # Queue for BFS, storing (current_position, hop_count)
     queue = deque([(x1, y1, 0)])
-    visited_positions = {x1, y1}
+    visited_positions = {(x1, y1)}
     
     while queue:
         x, y, hops = queue.popleft()
         
         # Explore all possible knight moves
         for dx, dy in directions:
-            nx, ny = x + dx, y + dy
-            
+            nx, ny = x + dx, y + dy            
             if (nx, ny) == (x2, y2):
                 return hops + 1
             

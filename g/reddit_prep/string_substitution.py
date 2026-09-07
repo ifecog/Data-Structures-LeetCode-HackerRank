@@ -54,50 +54,64 @@ print(render_template(template, values))
 # Follow-up: Nested Replacements
 
 def render_template_nested(template, values):
+
     memo = {}
-    
-    def resolve_key(key, visited):
+
+    def resolve_key(key, visiting):
+
         if key in memo:
             return memo[key]
-        
-        # Cycle detection
-        if key in visited:
-            raise ValueError(f"Cyclic reference detected: {key}")
-        
-        visited.add(key)
-        
-        # Missing key
+
+        if key in visiting:
+            raise ValueError(f"Cycle detected: {key}")
+
+        visiting.add(key)
+
         if key not in values:
-            res = "%" + key + "%"
+            result = "%" + key + "%"
         else:
-            res = expand(values[key], visited)
-        
-        visited.remove(key)
-        memo[key] = res
-        
-        return res
-    
-    def expand(text, visited):
+            result = expand(values[key], visiting)
+
+        visiting.remove(key)
+
+        memo[key] = result
+
+        return result
+
+    def expand(text, visiting):
+
         res = []
-        n = len(text)
         i = 0
-        
-        while i < n:
+
+        while i < len(text):
+
             if text[i] == "%":
+
                 j = i + 1
-                
-                while j < n and text[j] != "%":
+
+                while j < len(text) and text[j] != "%":
                     j += 1
-                
-                if j < n:
+
+                if j < len(text):
                     key = text[i + 1:j]
-                    resolved = resolve_key(key, visited)
-                    res.append(resolved)
+                    res.append(resolve_key(key, visiting))
                     i = j + 1
                 else:
                     res.append(text[i])
                     i += 1
-            
+
             else:
                 res.append(text[i])
                 i += 1
+
+        return "".join(res)
+
+    return expand(template, set())
+
+template = "%GREETING%"
+values = {
+    "USER": "Ife",
+    "LOCATION": "Lagos",
+    "GREETING": "Hello %USER%, welcome to %LOCATION%!"
+}
+print(render_template_nested(template, values))

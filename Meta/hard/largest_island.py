@@ -12,7 +12,7 @@ def largestIsland(grid):
     
     n = len(grid)
     label = 2
-    island_area = defaultdict(int)
+    island_area = defaultdict(int) # label -> area
     directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
     
     def dfs(i, j, current_label):

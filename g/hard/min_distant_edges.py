@@ -42,6 +42,7 @@ def minDistinctEdges(edges: list[list[str]]):
     
     # Shortest distances from A, B, and D
     distA = bfs('A', graph)
+    print(distA)
     distB = bfs('B', graph)
     distD = bfs('D', graph)
     
@@ -49,7 +50,7 @@ def minDistinctEdges(edges: list[list[str]]):
     
     # Try every node as a possible meeting point
     for node in graph:
-        # Node must bee reachable from A. B, and D
+        # Node must be reachable from A. B, and D
         if node in distA and node in distB and node in distD:
             total = distA[node] + distB[node] + distD[node]
             ans = min(ans, total)

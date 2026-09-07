@@ -17,8 +17,8 @@ def lowestCommonAncestor(root, p, q):
         if not node:
             return None
         
-        left = dfs(node.left)
-        right = dfs(node.right)
+        left = postorder(node.left)
+        right = postorder(node.right)
                
         if node == p:
             found_p = True
@@ -28,15 +28,11 @@ def lowestCommonAncestor(root, p, q):
             return node
         
         if left and right:
-            return node
-        
+            return node        
         return left if left else right
     
     lca = postorder(root)
-    if found_p and found_q:
-        return lca
-    else:
-        return None
+    return lca if found_p and found_q else None
 
 
 # Build tree

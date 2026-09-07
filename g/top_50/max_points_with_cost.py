@@ -15,36 +15,50 @@ dp[r][c] = points[r][c] + max(dp[r - 1][k] - abs(k - c)) for all k
 """
 
 def maxPoints(points):
-    m, n = len(points), len(points[0])  # m = number of rows, n = number of columns
+    # Naive approach:
+    # dp[r][c] = points[r][c] + max(dp[r-1][c1] - abs(c1 - c) for c1 in range(n))
+
+    # That inner max over all c1 is O(n) per cell → O(n²) per row → O(m·n²) total. Works, but too slow for large n.
+
+    # The optimization — split the abs into two cases:
+
+    # For a fixed c, we want max over c1 of (dp[c1] - abs(c1 - c)). Split by whether c1 is to the left or right of c:
+
+    # If c1 <= c: dp[c1] - (c - c1) = (dp[c1] + c1) - c
+    # If c1 >= c: dp[c1] - (c1 - c) = (dp[c1] - c1) + c
+
+    # So instead of scanning all c1 for every c, precompute two running-max arrays once per row:
+
+    # left_max[c] = best value of (dp[c1] + c1) for c1 <= c (scan left→right)
+    # right_max[c] = best value of (dp[c1] - c1) for c1 >= c (scan right→left)
+
+    # Then new_dp[c] = points[r][c] + max(left_max[c] - c, right_max[c] + c) — O(1) per cell.
     
-    # dp[r][c] = max score you can get ending on column c of row r
-    dp = [[0] * n for _ in range(m)]
+    m, n = len(points), len(points[0])
+    dp = points[0][:] # dp[c] = best score after row 0, ending at column c
     
-    # Base case: First row, just use the points directly (no penalty yet)
-    for c in range(n):
-        dp[0][c] = points[0][c]
-    
-    # Fill the dp table row by row
     for r in range(1, m):
-        # prefix_max[c] will store the best (dp[r-1][k] + k) for k <= c
-        prefix_max = [0] * n
-        prefix_max[0] = dp[r - 1][0] + 0
-        for c in range(1, n):
-            prefix_max[c] = max(prefix_max[c - 1], dp[r - 1][c] + c)
+        left_max = [0] * n
+        right_max = [0] * n
         
-        # suffix_max[c] will store the best (dp[r-1][k] - k) for k >= c
-        suffix_max = [0] * n
-        suffix_max[-1] = dp[r - 1][-1] - (n - 1)
-        for c in range(n - 2, -1, -1):
-            suffix_max[c] = max(suffix_max[c + 1], dp[r - 1][c] - c)
-
-        # Calculate dp[r][c] using the best possible transitions
+        # left_max[c] = max over c1 <= c of (dp[c1] + c1)
+        left_max[0] = dp[0] + 0
+        for c in range(1, n):
+            left_max[c] = max(left_max[c-1], dp[c] + c)
+            
+        # right_max[c] = max over c1 >= c of (dp[c1] - c1)
+        right_max[n-1] = dp[n-1] - (n-1)
+        for c in range(n-2, -1, -1):
+            right_max[c] = max(right_max[c+1], dp[c] - c)
+        
+        new_dp = [0] * n
         for c in range(n):
-            # max of coming from left (prefix) or right (suffix)
-            dp[r][c] = points[r][c] + max(prefix_max[c] - c, suffix_max[c] + c)
-
-    # The answer is the max value in the last row
-    return max(dp[-1])
+            best_prev = max(left_max[c] - c, right_max[c] + c)
+            new_dp[c] = points[r][c] + best_prev
+        
+        dp = new_dp
+    
+    return max(dp)
 
     
 # Example usage

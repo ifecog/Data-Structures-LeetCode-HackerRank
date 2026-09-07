@@ -14,15 +14,15 @@ Return the resulting string after performing all replacement operations on s.
 
 A substring is a contiguous sequence of characters in a string."""
 
-from typing import List
-
-def findReplaceString(s: str, indices: List[int], sources: List[str], targets: List[str]) -> str:
+def findReplaceString(s: str, indices: list[int], sources: list[str], targets: list[str]) -> str:
     replace_map = {}
     
     # Validate replacements
     for idx, src, tgt in zip(indices, sources, targets):
         if s[idx: idx + len(src)] == src:
             replace_map[idx] = (len(src), tgt)
+    
+    print(replace_map.items())
     
     # Build results
     res = []

@@ -51,12 +51,5 @@ def countContainedSubstrings(stream: str, k: int) -> int:
     return count
 
 
-class Alert:
-    def __init__(self, alert_type: str, priority: int, timestamp: int):
-        self.alert_type = alert_type
-        self.priority = priority
-        self.last_seen = timestamp
-        self.buffer = []
-        
-    def _dispatch(self, alert):
-        
+s = 'AABBBCC'
+print(countContainedSubstrings(s, 2))

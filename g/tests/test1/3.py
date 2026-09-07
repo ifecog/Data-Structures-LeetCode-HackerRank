@@ -53,10 +53,10 @@ def extractContext(words: list[str], keyword: str, k: int) -> list[str]:
         if words[i] == keyword:
             # Compute window bounds safely
             start = max(0, i - k)
-            end = min(n, i + k + 1)
+            end = min(n - 1, i + k)
 
             # Extract words in the window and join into a string
-            context = " ".join(words[start:end])
+            context = " ".join(words[start:end+1])
             result.append(context)
 
     return result

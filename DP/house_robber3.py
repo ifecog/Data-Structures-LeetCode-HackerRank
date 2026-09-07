@@ -15,7 +15,7 @@ def rob(root: Optional[TreeNode]):
     memo = {}
        
     # Recursive helper function
-    def helper(node):
+    def dp(node):
         if not node:
             return 0
         if node in memo:
@@ -24,19 +24,20 @@ def rob(root: Optional[TreeNode]):
         # Option 1: Rob root node, skip children, and rob grandchildren
         rob_root = node.val
         if node.left:
-            rob_root += helper(node.left.left) + helper(node.left.right)
+            rob_root += dp(node.left.left) + dp(node.left.right)
         if node.right:
-            rob_root += helper(node.right.left) + helper(node.right.right)
+            rob_root += dp(node.right.left) + dp(node.right.right)
             
         # Option 2: Rob children
-        rob_children = helper(node.left) + helper(node.right)
-        ans = max(rob_root, rob_children)
+        rob_children = dp(node.left) + dp(node.right)
         
+        ans = max(rob_root, rob_children)
         memo[node] = ans
         return ans
     
-    # return f"{helper(root):b}"
-    return helper(root)
+    a = f"{dp(root):b}"
+    print(a)
+    return dp(root)
 
 
 # Tree construction for the test

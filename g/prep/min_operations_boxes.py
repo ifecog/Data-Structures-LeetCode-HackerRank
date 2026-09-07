@@ -32,3 +32,12 @@ def minOperations(boxes: str) -> list[int]:
 
 boxes = "110"
 print(minOperations(boxes))
+
+import unittest
+
+class TestMinOperations(unittest.TestCase):
+    def test_given_example(self):
+        self.assertEqual(minOperations("110"), [1, 1, 3])
+
+if __name__ == "__main__":
+    unittest.main()

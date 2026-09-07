@@ -30,16 +30,16 @@ def checkRecord(n: int) -> int:
                 if dp[i][j][k] == 0:
                     continue
 
-                # 1️⃣ Add 'P' (Present)
+                # 1. Add 'P' (Present)
                 # Resets trailing Ls
                 dp[i + 1][j][0] = (dp[i + 1][j][0] + dp[i][j][k]) % MOD
 
-                # 2️⃣ Add 'A' (Absent)
+                # 2️. Add 'A' (Absent)
                 # Only if we haven't used an 'A' yet
                 if j < 1:
                     dp[i + 1][j + 1][0] = (dp[i + 1][j + 1][0] + dp[i][j][k]) % MOD
 
-                # 3️⃣ Add 'L' (Late)
+                # 3️. Add 'L' (Late)
                 # Only if it doesn't create 3 consecutive Ls
                 if k < 2:
                     dp[i + 1][j][k + 1] = (dp[i + 1][j][k + 1] + dp[i][j][k]) % MOD

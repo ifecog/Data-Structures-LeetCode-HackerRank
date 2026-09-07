@@ -3,19 +3,18 @@ Assign one unique bike to each worker so that the sum of the Manhattan distances
 Return the minimum possible sum of Manhattan distances.
 The Manhattan distance between two points p1 and p2 is |p1.x - p2.x| + |p1.y - p2.y|."""
 
+from functools import lru_cache
+
 def assignBikes(workers, bikes):
     n, m = len(workers), len(bikes)
     
     def dist(i, j):
         return abs(workers[i][0] - bikes[j][0]) + abs(workers[i][1] - bikes[j][1])
     
-    memo = {}
-    
+    @lru_cache(None)
     def dfs(i, used):
         if i == n:
             return 0
-        if (i, used) in memo:
-            return memo[(i, used)]
         
         used_set = set(used)
         print(used_set)
@@ -26,7 +25,6 @@ def assignBikes(workers, bikes):
                 new_used = tuple(sorted(used_set | {j}))
                 res = min(res, dist(i, j) + dfs(i + 1, new_used))
         
-        memo[(i, used)] = res    
         return res
     
     return dfs(0, tuple())

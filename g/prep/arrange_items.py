@@ -19,6 +19,7 @@ def arrange_items(m: int, n: int, items: list[tuple[str, int]]) -> list[list[str
         return []
     
     items.sort(key=lambda i: -i[1])    
+    print(items)
     grid = [[None] * n for _ in range(m)]
     
     # dfs function to attempt to place remaining cells of an item after (r, c) to ensure connectivity

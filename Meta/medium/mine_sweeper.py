@@ -69,3 +69,5 @@ click = [3, 0]
 updated = updateBoard(board, click)
 for row in updated:
     print(row)
+
+# check Game of Life

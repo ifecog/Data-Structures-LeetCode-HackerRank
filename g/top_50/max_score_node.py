@@ -12,6 +12,7 @@ Return the maximum score of a valid node sequence with a length of 4. If no such
 
 from collections import defaultdict
 
+
 def maxScore(scores, edges):
     graph = defaultdict(list)
     

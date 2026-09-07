@@ -8,19 +8,19 @@ Given two words, beginWord and endWord, and a dictionary wordList, return the nu
 
 from collections import defaultdict, deque
 
+
 def ladderLength(beginWord, endWord, wordList):
     word_set = set(wordList)
     if endWord not in word_set:
         return 0
     
     length = len(beginWord)
-    
     graph = defaultdict(list)
     for word in wordList:
         for i in range(length):
-            pattern = word[:i] + '*' + word[i+1:]
+            pattern = word[:i] + "*" + word[i+1:]
             graph[pattern].append(word)
-    
+        
     queue = deque([(beginWord, 1)])
     visited = {beginWord}
     
@@ -77,7 +77,15 @@ def ladderLength_bi(beginWord, endWord, wordList):
             for i in range(length):
                 pattern = word[:i] + "*" + word[i+1:]
                 
+                for nei_word in graph[pattern]:
+                    if nei_word in end_set:
+                        return level + 1
+
+                    if nei_word not in visited:
+                        visited.add(nei_word)
+                        next_level.add(nei_word)
         
+        begin_set = next_level
         level += 1
     
     return 0

@@ -18,5 +18,16 @@ def canConvert(str1, str2):
             mapping[c1] = c2
             
     return len(set(str2)) < 26
+
+
+"""
+I should explain the line "return len(set(str2)) < 26"
+
+imagine str1 = "ab" and str2 = "ba", a maps to b and vice versa. A cycle. If you convert all as to bs or even vice versa, you get aa or bb against ba and you're stuck in a cycle
+The only way to break it is to convert a to a free leter and then b to a and free leter to b and this reequires a character that does not exist in str b as a scratch space
+"""
             
-    
+
+str1 = "aabcc"
+str2 = "ccdee"
+print(canConvert(str1, str2))

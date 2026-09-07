@@ -11,47 +11,38 @@ class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
-        self.right = right
-       
+        self.right = right       
     
 def is_leaf(node):
     return not node.left and not node.right
     
-    
 def add_left_boundary(node, result):
     while node:
         if not is_leaf(node):
-            result.append(node.val)
-            
+            result.append(node.val)            
         if node.left:
             node = node.left
         else:
-            node = node.right
-    
+            node = node.right    
         
 def add_leaves(node, result):
     if not node:
-        return
-        
+        return        
     if is_leaf(node):
         result.append(node.val)
-        
+        return      
     add_leaves(node.left, result)
     add_leaves(node.right, result)
         
-        
-def add_right_boundary(node, result):
-    stack = []
-        
+def add_right_boundary(node, result):    
+    stack = []    
     while node:
         if not is_leaf(node):
-            stack.append(node.val)
-                
+            stack.append(node.val)                
         if node.right:
             node = node.right                   
         else:
-            node = node.left
-                    
+            node = node.left                    
     while stack:
         result.append(stack.pop())
         

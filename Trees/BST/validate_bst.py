@@ -1,6 +1,6 @@
 """
-    Determines if a binary tree is a valid Binary Search Tree (BST).
-    """
+Determines if a binary tree is a valid Binary Search Tree (BST).
+"""
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val

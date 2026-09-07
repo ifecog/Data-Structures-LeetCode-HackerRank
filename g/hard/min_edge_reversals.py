@@ -45,5 +45,6 @@ def minEdgeReversals(n, edges: list[list[int]]) -> list[int]:
     return ans
 
 
-
-""""""
+n = 4
+edges = [[2,0],[2,1],[1,3]]
+print(minEdgeReversals(n, edges))

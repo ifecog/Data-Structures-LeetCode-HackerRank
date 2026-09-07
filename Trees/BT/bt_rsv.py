@@ -1,11 +1,5 @@
 """Given the root of a binary tree, imagine yourself standing on the right side of it, return the values of the nodes you can see ordered from top to bottom.
-
-    Args:
-        root (root): root of the binary tre
-
-    Returns:
-        list: _description_
-    """
+"""
 
 from collections import deque
 class TreeNode:

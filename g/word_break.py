@@ -27,32 +27,30 @@ print(wordBreak(s, wordDict))
 
 Note that the same word in the dictionary may be reused multiple times in the segmentation."""
 
+from functools import lru_cache
+
 def wordBreak(s: str, wordDict: list[str]) -> list[str]:
     # Convert wordDict to set for O(1) lookup
     word_set = set(wordDict)
     n = len(s)
-    memo = {}
     
-    def dfs(start):
+    @lru_cache(None)    
+    def dfs(i):
         # Base case: reached the end of string, return empty string to build upon
-        if start == n:
+        if i == n:
             return ['']
-        
-        # Return memoized result if we've already computed sentences from this position
-        if start in memo:
-            return memo[start]
         
         # List to store all valid sentences starting from current position
         sentences = []
         
         # Try all possible words starting from current position
-        for end in range(start + 1, n + 1):
-            word = s[start:end]
+        for j in range(i + 1, n + 1):
+            word = s[i:j]
             
             # If current substring is a valid word in dictionary
             if word in word_set:
                 # Recursively get all valid sentences for the remaining substring
-                rest_sentence = dfs(end)
+                rest_sentence = dfs(j)
                 
                 # Combine current word with each valid sentence from the rest
                 for rest in rest_sentence:
@@ -60,14 +58,16 @@ def wordBreak(s: str, wordDict: list[str]) -> list[str]:
                     # Otherwise, add a space between word and rest
                     sentence = word if rest == '' else word + ' ' + rest
                     sentences.append(sentence)
-        
-        # Memoize the result for this starting position
-        memo[start] = sentences
-        
+                
         return sentences    
     
     # Start DFS from position 0
     return dfs(0)
+
+
+s = "pineapplepenapple"
+wordDict = ["apple","pen","applepen","pine","pineapple"]
+print(wordBreak(s, wordDict))
 
 ## Example Walkthrough
 

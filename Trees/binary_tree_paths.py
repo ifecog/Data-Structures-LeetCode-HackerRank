@@ -2,12 +2,6 @@
     Given the root of a binary tree, return all root-to-leaf paths in any order.
 
     A leaf is a node with no children.
-
-    Args:
-        root (int): The root of the binary tree
-
-    Returns:
-        list: A list of the possible tree paths
 """
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
@@ -28,7 +22,6 @@ def binary_tree_paths(root):
         
         if not node.left and not node.right:            
             result.append('->'.join(path))
-            
         else:
             if node.left:
                 dfs(node.left, path)
@@ -38,8 +31,7 @@ def binary_tree_paths(root):
         # Backtrack to explore other paths
         path.pop()
 
-    dfs(root, [])
-    
+    dfs(root, [])    
     return result
 
 root = TreeNode(1)

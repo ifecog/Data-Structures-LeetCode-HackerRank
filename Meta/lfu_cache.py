@@ -14,6 +14,7 @@ The functions get and put must each run in O(1) average time complexity."""
 import threading
 from collections import defaultdict
 
+
 class Node:
     def __init__(self, key=0, val=0):
         self.key = key

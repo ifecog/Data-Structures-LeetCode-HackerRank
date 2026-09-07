@@ -2,9 +2,6 @@
 
 Return the number of possible unique paths that the robot can take to reach the bottom-right corner. The testcases are generated so that the answer will be less than or equal to 2 * 109.
 """
-
-
-
 def uniquePathsWithObstacles(grid):
     m, n = len(grid), len(grid[0])
     if grid[0][0] == 1 or grid[m-1][n-1] == 1:

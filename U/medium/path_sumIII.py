@@ -12,7 +12,29 @@ class TreeNode:
         self.right = right
 
 def pathSum(root: Optional[TreeNode], targetSum: int) -> int:
+    if not root:
+        return 0
     
+    prefix_map = defaultdict(int) # prefix_sum -> frequency
+    prefix_map[0] = 1
+    
+    def dfs(node, curr_sum):
+        if not node:
+            return 0
+        
+        curr_sum += node.val
+        count = prefix_map[curr_sum - targetSum]
+        
+        prefix_map[curr_sum] += 1
+        
+        count += dfs(node.left, curr_sum)
+        count += dfs(node.right, curr_sum)
+        
+        prefix_map[curr_sum] -= 1
+        
+        return count
+    
+    return dfs(root, 0)
     
 
 # Example usage:

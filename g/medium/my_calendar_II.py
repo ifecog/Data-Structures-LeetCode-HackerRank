@@ -13,20 +13,20 @@ Implement the MyCalendarTwo class:
 class MyCalendarTwo:
     def __init__(self):
         self.booked = []
-        self.overlaps = []
-        
-    def book(self, start, end):
-        # Check if it overlaps with an already double-booked interval
-        for s, e in self.overlaps:
-            if max(s, start) < min(e, end):
-                return False # Tripple booking would occur
-            
+        self.double_booked = []
+
+    def book(self, startTime: int, endTime: int) -> bool:
+        # Check against double bookings first
+        for s, e in self.double_booked:
+            if startTime < e and endTime > s:
+                return False
+
+        # Add overlaps with existing bookings to double_booked
         for s, e in self.booked:
-            if max(s, start) < min(e, end): # There is an overlap
-                self.overlaps.append((max(s, start), min(e, end)))
-                
-        # Add the new event to the booked
-        self.booked.append((start, end))
+            if startTime < e and endTime > s:
+                self.double_booked.append((max(startTime, s), min(endTime, e)))
+
+        self.booked.append((startTime, endTime))
         return True
         
         

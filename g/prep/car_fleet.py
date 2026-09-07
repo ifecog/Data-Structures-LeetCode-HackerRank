@@ -16,7 +16,7 @@ def carFleet(target: int, position: list[int], speed: list[int]) -> int:
     cars = sorted(zip(position, speed), reverse=True)
     print(cars)
     
-    stack = []
+    stack = [] # stores time
     
     for pos, spd in cars:
         # Time for this car to reach the target

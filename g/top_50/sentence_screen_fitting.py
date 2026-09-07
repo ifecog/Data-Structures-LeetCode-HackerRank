@@ -13,6 +13,7 @@ Note:
 
 def wordsTyping(sentence, rows, cols):
     s = ' '.join(sentence) + ' '  # e.g., "hello world "
+    print(s)
     length = len(s)
     pos = 0  # total characters fitted so far
 
@@ -31,3 +32,4 @@ def wordsTyping(sentence, rows, cols):
 sentence = ['Hello', 'World']
 row, col = 2, 8
 print(wordsTyping(sentence, row, col))
+

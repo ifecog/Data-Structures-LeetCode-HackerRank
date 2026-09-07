@@ -13,6 +13,7 @@ Return the length of the longest possible word chain with words chosen from the 
 def longestStrChain(words):
     # Sort words by length
     words.sort(key=len)
+    print(words)
     
     dp = {} # dp[word] = longest chain ending at word
     max_chain = 1

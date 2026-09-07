@@ -1,45 +1,29 @@
-def sorted_squares(nums):
-    """Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
-
-    Args:
-        nums (int): an array of integers
+"""Given an integer array nums sorted in non-decreasing order, return an array of the squares of each number sorted in non-decreasing order.
     """
-  
-    
 #     nums_square = [i ** 2 for i in nums]
 #     nums_square.sort()
 #     return nums_square
 
-
-# # Example usage:
-# nums = [-4, -1, 0, 3, 10]
-# result = sorted_squares(nums)
-# print(result)
-
-
-def sorted_squares(nums):
+def sortedSquares(nums):
     n = len(nums)
-    l, r = 0, n - 1
+    left, right = 0, n - 1
     pos = n - 1
-    result = [0] * n
+    res = [0] * n
     
-    while l <= r:
-        left_square, right_square = nums[l] ** 2, nums[r] ** 2
-        
+    while left <= right:
+        left_square, right_square = nums[left]**2, nums[right]**2
         if left_square > right_square:
-            result[pos] = left_square
-            l += 1
+            res[pos] = left_square
+            left += 1
         else:
-            result[pos] = right_square
-            r -= 1
-            
+            res[pos] = right_square
+            right -= 1
         pos -= 1
-        
     
-    return result
+    return res
             
 
 # Example usage:
 nums = [-4, -1, 0, 3, 10]
-result = sorted_squares(nums)
+result = sortedSquares(nums)
 print(result)

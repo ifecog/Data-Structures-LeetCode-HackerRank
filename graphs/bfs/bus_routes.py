@@ -10,12 +10,13 @@
 from collections import defaultdict, deque
 
 
-def num_buses_to_destination(routes, source, target):    
+def numBusesToDestination(routes, source, target):    
     if source == target:
         return 0
     
-    # Convert each route to a set for lookup
+    # Convert each route to a set for O(1) lookup
     routes = [set(route) for route in routes]
+    print(routes)
     
     # Build the Graph of stop to routes
     stop_to_routes = defaultdict(set)
@@ -53,4 +54,4 @@ def num_buses_to_destination(routes, source, target):
 routes1 = [[1,2,7],[3,6,7]]
 source1 = 1
 target1 = 6
-print(num_buses_to_destination(routes1, source1, target1))
+print(numBusesToDestination(routes1, source1, target1))

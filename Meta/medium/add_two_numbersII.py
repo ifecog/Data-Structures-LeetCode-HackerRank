@@ -14,8 +14,7 @@ def addTwoNumbers(l1, l2):
     # Push values into the stack
     while l1:
         s1.append(l1.val)
-        l1 = l1.next
-    
+        l1 = l1.next    
     while l2:
         s2.append(l2.val)
         l2 = l2.next

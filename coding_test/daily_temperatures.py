@@ -7,8 +7,7 @@ def dailyTemperatures(temperatures):
     
     for i, temp in enumerate(temperatures):
         while stack and temp > temperatures[stack[-1]]:
-            prev_temp_index = stack.pop()
-            
+            prev_temp_index = stack.pop()            
             answer[prev_temp_index] = i - prev_temp_index
         
         stack.append(i)

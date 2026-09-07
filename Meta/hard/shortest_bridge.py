@@ -6,12 +6,6 @@
     You may change 0's to 1's to connect the two islands to form one island.
 
     Return the smallest number of 0's you must flip to connect the two islands.
-
-    Args:
-        grid (int): N X N Matrix
-
-    Returns:
-        int:  Smallest number of 0's you must flip to connect the two islands.
 """
 
 from collections import deque

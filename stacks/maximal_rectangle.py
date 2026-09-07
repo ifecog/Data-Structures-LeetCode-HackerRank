@@ -21,7 +21,7 @@ def maxRectangle(matrix):
                 max_area = max(max_area, height * width)
             stack.append(i)
         
-        heights.pop()  # Clean up the sentinel
+        # heights.pop()  # Clean up the sentinel
         return max_area
     
     for row in matrix:

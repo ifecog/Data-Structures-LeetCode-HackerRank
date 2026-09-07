@@ -12,33 +12,32 @@ Return the number of the room that held the most meetings. If there are multiple
 
 A half-closed interval [a, b) is the interval between a and b including a and not including b."""
 
-import heapq
+from heapq import heapify, heappop, heappush
+
 
 def mostBooked(n, meetings):
     meetings.sort()
-    
-    occupied_rooms = [] # Min-heap (end_time, room_number)
-    
-    available_rooms = list(range(n)) # Initially, all rooms are free
-    heapq.heapify(available_rooms)
-    
-    # Count how many meetings each room handles
+    busy_rooms = []  # (end_time, room_num)
+    available_rooms = list(range(n))
+    heapify(available_rooms)
     room_usage = [0] * n
     
     for start, end in meetings:
-        # Free up rooms that have completed their meetings by start time.
-        while occupied_rooms and occupied_rooms[0][0] <= start:
-            freed_end_time, freed_room = heapq.heappop(occupied_rooms)
-            heapq.heappush(available_rooms, freed_room)
+        # Free completed rooms
+        while busy_rooms and busy_rooms[0][0] <= start:
+            _, room = heappop(busy_rooms)
+            heappush(available_rooms, room)
         
-        if available_rooms:
-            room = heapq.heappop(available_rooms)
-        else:
-            # If no room is free, delay the meeting until the earliest room one is available
-            soonest_end_time, room = heapq.heappop(occupied_rooms)
-            start, end = soonest_end_time, soonest_end_time + (end - start)
-            
-        heapq.heappush(occupied_rooms, (end, room))
+        # Get room (available or delayed)
+        if not available_rooms:
+            soonest_end, room = heappop(busy_rooms)
+            duration = end - start
+            start = soonest_end
+            end = soonest_end + duration
+        
+        room = heappop(available_rooms) if available_rooms else room
+        
+        heappush(busy_rooms, (end, room))
         room_usage[room] += 1
     
     max_meetings = max(room_usage)

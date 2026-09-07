@@ -22,8 +22,7 @@ def checkValidString(s):
             min_open -= 1
             max_open += 1
         
-        if min_open < 0:
-            min_open = 0
+        min_open = max(min_open, 0)
         
         if max_open < 0:
             return False

@@ -13,6 +13,7 @@ Given a target position target, return the length of the shortest sequence of in
 
 from collections import deque
 
+
 def racecar(target):
     queue = deque([(0, 1, 0)]) # pos, speed, moves
     visited = {(0, 1)} # pos, speed

@@ -37,12 +37,12 @@ def kth_smallest(root, k):
     in_order(root)
     print(trav)
     
-    for i in range(len(trav) - 1, -1, -1):
+    for i in range(len(trav)):
         k -= 1
         if k == 0:
             return trav[i - 1]
     
-    return []
+    return -1
     
     
 # Example usage:

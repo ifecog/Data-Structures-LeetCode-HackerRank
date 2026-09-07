@@ -1,4 +1,8 @@
+"""
+    Given the root of a binary tree, return the average value of the nodes on each level in the form of an array. Answers within 10-5 of the actual answer will be accepted.
+    """
 from collections import deque
+
 
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
@@ -7,14 +11,7 @@ class TreeNode:
         self.right = right
 
 
-def average_of_levels(root):
-    """
-    Given the root of a binary tree, return the average value of the nodes on each level in the form of an array. Answers within 10-5 of the actual answer will be accepted.
-
-    Args:
-        root (int): The root of the binary tree.
-    """
-    
+def average_of_levels(root):    
     if not root:
         return []
     

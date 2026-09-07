@@ -16,7 +16,7 @@ class TreeNode:
         self.right = right
 
 def findLeaves(root):
-    res = [] # the indexs of this list are the heights
+    res = [] # the indexes of this list are the heights
     
     # Post order DFS
     def dfs(node):

@@ -1,59 +1,53 @@
-def solve_sudoku(board):
+def solveSudoku(board):
+    if not board:
+        return []
+    
     rows = [set() for _ in range(9)]
     cols = [set() for _ in range(9)]
     boxes = [set() for _ in range(9)]
-
-    # Store coordinates of all empty cells
     empties = []
     
-    # Initialize tracking cells and find all emmpty cells
+    def get_box_idx(i, j):
+        return (i // 3) * 3 + (j // 3)
+    
     for i in range(9):
         for j in range(9):
             num = board[i][j]
-            
             if num == '.':
                 empties.append((i, j))
             else:
                 rows[i].add(num)
                 cols[j].add(num)
-                box_idx = (i // 3) * 3 + (j // 3)
-                boxes[box_idx].add(num)
-        
-    # Check if placing num at (i, j) is valid         
-    def is_valid(i, j, num):
-        box_idx = (i // 3) * 3 + (j // 3)
-        return num not in rows[i] and num not in cols[j] and num not in boxes[box_idx]
+                boxes[get_box_idx(i, j)].add(num)
     
-    # Bactracking function to fill each empty cell
-    def solve(pos):
+    def is_valid(i, j, num) -> bool:
+        return num not in rows[i] and num not in cols[j] and num not in boxes[get_box_idx(i, j)]
+    
+    def solve(pos) -> bool:
         if pos == len(empties):
-            return True # All cells are filled
+            return True
         
-        i, j = empties[pos] # Get current empty cell
-        box_idx = (i // 3) * 3 + (j // 3)
+        i, j = empties[pos]
         
         for num in map(str, range(1, 10)):
             if is_valid(i, j, num):
-                # Place the digit
                 board[i][j] = num
                 rows[i].add(num)
                 cols[j].add(num)
-                boxes[box_idx].add(num)
+                boxes[get_box_idx(i, j)].add(num)
                 
-                # Recursively solve the next cell
                 if solve(pos + 1):
                     return True
-                
-                # Bactrack if placing the digit did not work
+                                
                 board[i][j] = '.'
                 rows[i].remove(num)
                 cols[j].remove(num)
-                boxes[box_idx].remove(num)
+                boxes[get_box_idx(i, j)].remove(num)
                 
         return False
+    
+    solve(0)            
 
-    solve(0)
-        
 board = [
     ["5","3",".",".","7",".",".",".","."],
     ["6",".",".","1","9","5",".",".","."],
@@ -67,10 +61,9 @@ board = [
 ]
 
 
-solve_sudoku(board)
+solveSudoku(board)
 for row in board:
     print(row)
-
 
 # def is_valid_sudoku(board):
 #     rows = [set() for _ in range(9)]

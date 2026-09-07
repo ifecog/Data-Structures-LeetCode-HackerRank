@@ -35,22 +35,17 @@ def maxCoins(lane1, lane2):
                 val = lane1[i] if l == 0 else lane2[i]
                 
                 # Stay on the sane lane
-                dp[i][k][l] = max(dp[i][k][l], dp[i - 1][k][l] + val)
+                dp[i][k][l] = max(
+                    dp[i][k][l], dp[i-1][k][l] + val
+                )
                 
                 # Swith from other lane if switch is available
                 if k > 0:
                     dp[i][k][l] = max(
-                        dp[i][k][l], dp[i - 1][k - 1][l - 1] + val
+                        dp[i][k][l], dp[i - 1][k-1][l-1] + val
                     )   
                 
-    result = float('-inf')
-    
-    for i in range(n):
-        for k in range(3):
-            for l in range(2):
-                result = max(result, dp[i][k][l])
-                
-    return result
+    return max(dp[i][k][l] for i in range(n) for k in range(3) for l in range(2))
     
     
 # Example usage

@@ -1,10 +1,7 @@
-def merged_intervals(intervals):
-    """Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+"""Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+"""
 
-    Args:
-        intervals (int): an array of intervals
-    """
-    
+def merged_intervals(intervals):    
     # Sort intervals based on the starting point of each interval
     intervals.sort()
     

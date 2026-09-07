@@ -4,9 +4,7 @@
 
     Delete the first digit and the closest non-digit character to its left.
     Return the resulting string after removing all digits.
-
-    Args:
-        s (string): A string of charcters"""
+"""
         
 def remove_digits(s):
     stack = []

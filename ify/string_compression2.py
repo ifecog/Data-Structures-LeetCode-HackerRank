@@ -23,18 +23,22 @@ b. recurse on the rest of the string
 
 """
 
-from functools import lru_cache
+from functools import cache
+
 
 def getLengthOfOptimalCompression(s, k):
     n = len(s)
     
     def compression_length(c):
+        """Calculates how many characters the compressed run will take in the final string."""
+        if c == 0:
+            return 0
         if c == 1:
             return 1
         return 1 + len(str(c))
         
     # Memoized dp function: i = current index; k = deletions left
-    @lru_cache
+    @cache
     def dp(i, k):
         if k < 0:
             return float('inf') # Over-deleted -> invalid path
@@ -52,8 +56,7 @@ def getLengthOfOptimalCompression(s, k):
             if s[j] == s[i]:
                 count += 1
             else:
-                deletions += 1
-                
+                deletions += 1                
             if deletions > k:
                 break
             
@@ -69,5 +72,3 @@ def getLengthOfOptimalCompression(s, k):
 s = "aaabcccd"
 k = 2
 print(getLengthOfOptimalCompression(s, k))
-
-

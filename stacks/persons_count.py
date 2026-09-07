@@ -15,7 +15,7 @@ def canSeePersonsCount(heights):
     for i in range(n - 1, -1, -1):
         count = 0
         
-        while stack and stack[-1] < heights[i]:
+        while stack and heights[i] > stack[-1]:
             stack.pop()
             count += 1
             

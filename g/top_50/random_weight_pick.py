@@ -6,6 +6,7 @@ For example, if w = [1, 3], the probability of picking index 0 is 1 / (1 + 3) = 
 
 import random
 
+
 class Solution:
     def __init__(self, w: list[int]):
         # Create prefix sum

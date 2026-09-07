@@ -6,6 +6,9 @@ Append the length of the prefix followed by c to comp.
 Return the string comp."""
 
 def compress(word):
+    if not word:
+        return ""
+    
     n = len(word)
     i = 0
     comp = []

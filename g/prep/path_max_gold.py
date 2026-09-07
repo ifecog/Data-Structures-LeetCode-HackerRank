@@ -12,7 +12,6 @@ def getMaximumGold(grid: list[list[int]]) -> int:
         return 0
     
     m, n = len(grid), len(grid[0])
-    directions = [(0, -1), (-1, 0), (0, 1), (1, 0)]
     max_gold = 0
     
     def dfs(i, j, visited, curr_gold):
@@ -24,7 +23,7 @@ def getMaximumGold(grid: list[list[int]]) -> int:
         
         visited.add((i, j))
         
-        for di, dj in directions:
+        for di, dj in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
             ni, nj = i + di, j + dj
             if 0 <= ni < m and 0 <= nj < n and grid[ni][nj] > 0 and (ni, nj) not in visited:
                 dfs(ni, nj, visited, curr_gold)

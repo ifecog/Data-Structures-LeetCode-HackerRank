@@ -19,3 +19,6 @@ def diStringMatch(s: str) -> list[int]:
     # Append the lastt remaining number
     perm.append(low)
     return perm
+
+s = "IDID"
+print(diStringMatch(s))

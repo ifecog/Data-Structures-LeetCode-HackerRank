@@ -34,7 +34,7 @@ def expressiveWords(s: str, words: list[str]) -> int:
                 
             # Check stretchy conditions:
             # 1. Can't shrink (s_count < w_count)
-            # 2. Can only stretch if s_count >= 3 whens_count > w_count
+            # 2. Can only stretch if s_count >= 3 when s_count > w_count
             if len_s < len_w or (len_s > len_w and len_s < 3):
                 return False
 
@@ -93,6 +93,12 @@ def expressiveWordsWildcard(s: str, words: list[str]) -> int:
                     return False
         
         return i == m and j == n
+    
+    res = []
+    for w in words:
+        if is_stretchy(w):
+            res.append(w)
+    print(res)
     
     return sum(is_stretchy(word) for word in words)
 

@@ -14,7 +14,45 @@ DP transition: We split  [i...j] into 2 parts
 dp[i][j] = min over m -> dp[i][m] + dp[m+1][j]
 """
 
+from functools import lru_cache
+
 def mergeStones(stones: list[int], k: int) -> int:
+    n = len(stones)
+    
+    # 1. Impossibility check
+    if (n - 1) % (k - 1) != 0:
+        return -1
+    
+    # 2. Prefix Sums for O(1) subarray sums
+    prefix = [0] * (n + 1)
+    for i in range(n):
+        prefix[i + 1] = prefix[i] + stones[i]
+        
+    # 3. DP Table initialized with infinity
+    # dp[i][j] stores minimum cost to merge stones[i..j] into 1 pile
+    
+    @lru_cache(None)
+    def dp(i, j):        
+        # Base case: only 1 stone
+        if i == j:
+            return 0
+        
+        ans = float('inf')
+        
+        # Try all possible splits. Split jumps by k-1 because each merge consumes k-1 stones
+        for mid in range(i, j, k - 1):
+            ans = min(ans, dp(i, mid) + dp(mid + 1, j))
+            
+        # If this range can be fully merged into exactly 1 pile, add the cost of the final merge
+        if (j - i) % (k - 1) == 0:
+            ans += prefix[j + 1] - prefix[i]
+            
+        return ans
+
+    return dp(0, n - 1)
+
+
+def mergeStones1(stones: list[int], k: int) -> int:
     n = len(stones)
     if n == 1:
         return 0
