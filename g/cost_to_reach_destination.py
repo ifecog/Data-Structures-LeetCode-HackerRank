@@ -1,7 +1,8 @@
 """Given a graph of cities, two individuals A and B residing in different cities travel to the same destination. Determine the minimum total cost required to reach the destination. can you solve this google L4 onsite question"""
 
-from collections import defaultdict
 import heapq
+from collections import defaultdict
+
 
 def dijkstra(start, graph, n):
     dist = [float('inf')] * n
@@ -25,10 +26,11 @@ def dijkstra(start, graph, n):
 def min_total_cost(n, edges, A, B, D):
     graph = defaultdict(list)
     for u, v, w in edges:
-        graph[u].append(((v, w)))
-        graph[v].append(((u, w)))
+        graph[u].append((v, w))
+        graph[v].append((u, w))
     
     distA = dijkstra(A, graph, n)
+    print(distA)
     distB = dijkstra(B, graph, n)
     distD = dijkstra(D, graph, n)
     

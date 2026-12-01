@@ -55,8 +55,9 @@ def minimumDifference(nums, k):
         min_diff = min(min_diff, diff)
     
     return min_diff
+
     
-nums = [9,4,1,7]
-k = 2
-print(minimumDifference(nums, k))
+# nums = [9,4,1,7]
+# k = 3
+# print(minimumDifference(nums, k))
 

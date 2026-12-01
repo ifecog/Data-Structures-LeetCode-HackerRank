@@ -15,15 +15,10 @@ def print_linked_list(node):
     while node:
         print(node.val, end=' -> ' if node.next else '\n')
         node = node.next
-
-
-def reverse_list(head):
-    """Given the head of a singly linked list, reverse the list, and return the reversed list.
-
-    Args:
-        head (_type_): _description_
+"""Given the head of a singly linked list, reverse the list, and return the reversed list.
     """
-    
+
+def reverse_list(head):    
     prev = None
     current = head
     

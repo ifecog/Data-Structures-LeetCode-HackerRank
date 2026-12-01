@@ -7,6 +7,7 @@ Koko likes to eat slowly, but still wants to finish eating all the bananas befor
 Return the minimum integer K such that she can eat all the bananas within H hours."""
 import math
 
+
 def minEatingSpeed(piles, h):
     left = 1
     right = max(piles)
@@ -31,3 +32,6 @@ def minEatingSpeed(piles, h):
 piles = [3, 6, 7, 11]
 h = 8
 print(minEatingSpeed(piles, h))
+
+
+# Check bus trip

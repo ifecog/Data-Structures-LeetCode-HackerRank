@@ -29,7 +29,7 @@ def mostBooked(n, meetings):
     for start, end in meetings:
         # Free up rooms that have completed their meetings by start time.
         while occupied_rooms and occupied_rooms[0][0] <= start:
-            freed_end_time, freed_room = heapq.heappop(occupied_rooms)
+            _, freed_room = heapq.heappop(occupied_rooms)
             heapq.heappush(available_rooms, freed_room)
         
         if available_rooms:

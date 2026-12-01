@@ -5,6 +5,7 @@ Return a list of unique strings that are valid with the minimum number of remova
 
 from collections import deque
 
+
 def removeInvalidParentheses(s):
     def is_valid(st):
         balance = 0

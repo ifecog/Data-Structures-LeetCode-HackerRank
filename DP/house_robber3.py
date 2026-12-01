@@ -4,14 +4,16 @@
 
     Given the root of the binary tree, return the maximum amount of money the thief can rob without alerting the police.
 """
-from typing import Optional
+from functools import cache
+
+
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val
         self.left = left
         self.right = right
         
-def rob(root: Optional[TreeNode]):
+def rob(root: TreeNode | None) -> int:
     memo = {}
        
     # Recursive helper function

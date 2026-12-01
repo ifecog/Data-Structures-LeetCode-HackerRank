@@ -48,13 +48,11 @@ values = {
     "USER": "Ife",
     "LOCATION": "Lagos"
 }
-
 print(render_template(template, values))
 
 # Follow-up: Nested Replacements
 
 def render_template_nested(template, values):
-
     memo = {}
 
     def resolve_key(key, visiting):

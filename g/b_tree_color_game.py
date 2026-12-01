@@ -15,7 +15,7 @@ class TreeNode:
 def btreeGameWinningMove(root: TreeNode | None, n: int, x: int) -> bool:
     left_size = right_size = 0
     
-    def dfs(node):
+    def dfs(node): # Compute subtree sizes
         nonlocal left_size, right_size
 
         if not node:

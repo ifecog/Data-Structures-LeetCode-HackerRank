@@ -29,7 +29,7 @@ def print_linked_list(node):
     
 def reorderList(head):
     if not head or not head.next:
-        return
+        return head
 
     slow, fast = head, head
     while fast and fast.next:

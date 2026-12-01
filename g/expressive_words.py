@@ -105,3 +105,36 @@ def expressiveWordsWildcard(s: str, words: list[str]) -> int:
 s = "h*ll*"
 words = ["hill", "hilly", "hello"]
 print(expressiveWordsWildcard(s, words))
+
+
+# def find_expressive_repeats(original, expressive):
+#     i = j = 0
+#     m, n = len(original), len(expressive)
+#     result = []
+    
+#     while i < m and j < n:
+#         if original[i] != expressive[j]:
+#             return []
+        
+#         start_i = i
+#         while i < m and original[i] == original[start_i]:
+#             i += 1
+#         len_original = i - start_i
+        
+#         start_j = j
+#         while j < n and expressive[j] == expressive[start_j]:
+#             j += 1
+#         len_expressive = j - start_j
+        
+#         if len_expressive > len_original:
+#             result.append([expressive[start_j], start_j + 1, j - 1])
+    
+#     return result
+
+
+# # Example usage
+# original = "Hello"
+# expressive = "Heeeellooo"
+
+# print(find_expressive_repeats(original, expressive))
+# # Output: [['e', 2, 4], ['o', 8, 9]]

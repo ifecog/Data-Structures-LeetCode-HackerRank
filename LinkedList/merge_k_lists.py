@@ -28,7 +28,7 @@ def mergeKLists(lists):
     # Process until heap is empty (all lists exhausted)
     while heap:
         # Pop the smallest node from the heap
-        val, idx, node = heapq.heappop(heap)
+        _, idx, node = heapq.heappop(heap)
         
         # Add this node to the merged list
         curr.next = node

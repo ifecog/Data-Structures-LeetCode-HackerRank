@@ -21,6 +21,7 @@ Two nodes are connected if they have a parent–child relationship"""
 from collections import defaultdict
 from typing import Optional
 
+
 class TreeNode:
     def __init__(self, val=0):
         self.val = val
@@ -31,7 +32,7 @@ def analyze_islands(root: Optional[TreeNode]):
     if not root:
         return {
             "total_islands": 0,
-            "island_Sizes": [],
+            "island_sizes": [],
             "islands_by_value": {},
         }
         

@@ -3,7 +3,7 @@
 Note that the same word in the dictionary may be reused multiple times in the segmentation."""
 
 def wordBreak(s: str, wordDict: list[str]) -> bool:
-    # dp[i] is true if word s[:i] can be sesgmented into a space-separated sequence of one ot more words in wordDict
+    # dp[i] is true if word s[:i] can be sesgmented into a space-separated sequence of one or more words in wordDict
     n = len(s)
     word_set = set(wordDict)
     
@@ -28,6 +28,7 @@ print(wordBreak(s, wordDict))
 Note that the same word in the dictionary may be reused multiple times in the segmentation."""
 
 from functools import lru_cache
+
 
 def wordBreak(s: str, wordDict: list[str]) -> list[str]:
     # Convert wordDict to set for O(1) lookup

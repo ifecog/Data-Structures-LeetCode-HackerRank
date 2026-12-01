@@ -2,6 +2,7 @@
 
 import heapq
 
+
 def assignCars(N: int, requests: list[dict]) -> list[dict]:
     # Sort requesst by the pickup time
     requests.sort(key=lambda i: i['pickup'])

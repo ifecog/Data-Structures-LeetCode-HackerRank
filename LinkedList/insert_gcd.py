@@ -13,6 +13,7 @@
 
 import math
 
+
 class ListNode:
     def __init__(self, val=0, next=None):
         self.val = val
@@ -34,20 +35,19 @@ def create_linked_list(values):
     return dummy.next
 
 
-def insert_greatest_common_divisors(head):    
+def insert_greatest_common_divisors(head):
     if not head or not head.next:
         return head
     
-    curr = head
-    while curr and curr.next:
-        next_node = curr.next
-        gcd_val = math.gcd(curr.val, next_node.val)
+    current = head
+    while current and current.next:
+        next_node = current.next
+        gcd_val = math.gcd(current.val, next_node.val)
         
-        # Create new GCD node and insert it
         gcd_node = ListNode(gcd_val, next_node)
-        curr.next = gcd_node
+        current.next = gcd_node
         
-        curr = next_node
+        current = next_node
     
     return head
 

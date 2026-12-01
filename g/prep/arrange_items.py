@@ -1,17 +1,6 @@
 
 """
-    Arrange items in an m x n grid such that each item appears exactly
-    its given quantity of times and all occurrences of the same item
-    are connected via horizontal or vertical adjacency.
-
-    Args:
-        m: Number of rows in the grid
-        n: Number of columns in the grid
-        items: A list of (item_id, quantity) pairs
-
-    Returns:
-        An m x n matrix representing a valid arrangement.
-        If no valid arrangement exists, return an empty list.
+Arrange items in an m x n grid such that each item appears exactly its given quantity of times and all occurrences of the same item are connected via horizontal or vertical adjacency.
 """
 
 def arrange_items(m: int, n: int, items: list[tuple[str, int]]) -> list[list[str]]:

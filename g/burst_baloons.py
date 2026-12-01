@@ -25,7 +25,7 @@ def maxCoins(nums: list[int]) -> int:
     
     # Length is the size of the interval [l. r]
     for length in range(2, n):
-        for l in range(0, n - length):
+        for l in range(n - length):
             r = l + length
             
             for i in range(l+1, r):

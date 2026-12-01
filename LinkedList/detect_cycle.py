@@ -33,11 +33,9 @@ def detect_cycle(head):
     slow, fast = head, head
     while fast and fast.next:
         slow = slow.next
-        fast = fast.next.next
-        
+        fast = fast.next.next        
         if slow == fast:
-            break
-        
+            break        
     else:
         return None
     

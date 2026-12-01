@@ -6,7 +6,7 @@ Return intervals after the insertion.
 
 Note that you don't need to modify intervals in-place. You can make a new array and return it."""
 
-def insert(intervals, newInterval):
+def insert_interval(intervals, newInterval):
     n = len(intervals)
     start, end = newInterval
     result = []
@@ -35,6 +35,6 @@ def insert(intervals, newInterval):
 intervals = [[1,3], [6,9]]
 newInterval = [2,5]
 
-print(insert(intervals, newInterval))
+print(insert_interval(intervals, newInterval))
 # Output: [[1,5],[6,9]]
 

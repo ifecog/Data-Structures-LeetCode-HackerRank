@@ -10,35 +10,38 @@ Return the minimum number of minutes that must elapse until no cell has a fresh 
 
 from collections import deque
 
-def rottingOranges(grid):
-    m, n = len(grid), len(grid[0])
-    directions = [
-        (0, -1), (-1, 0), (0, 1), (1, 0)
-    ]
+DIRECTIONS = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+
+def orangesRotting(grid):
+    rows, cols = len(grid), len(grid[0])
     
-    fresh_oranges = 0
-    queue = deque()
-    for i in range(m):
-        for j in range(n):
-            if grid[i][j] == 2:
-                queue.append((i, j, 0))
-            elif grid[i][j] == 1:
-                fresh_oranges += 1
+    fresh_count = 0
+    q = deque()
     
-    min_minutes = 0
-    while queue:
-        i, j, minutes = queue.popleft()
-        min_minutes = max(min_minutes, minutes)
+    # Seed: all rotten oranges at minute 0, count all fresh
+    for r in range(rows):
+        for c in range(cols):
+            if grid[r][c] == 2:
+                q.append((r, c, 0))
+            elif grid[r][c] == 1:
+                fresh_count += 1
+    
+    minutes_elapsed = 0
+    
+    while q:
+        r, c, minute = q.popleft()
+        minutes_elapsed = max(minutes_elapsed, minute)
         
-        for di, dj in directions:
-            ni, nj = i + di, j + dj
+        for dr, dc in DIRECTIONS:
+            nr, nc = r + dr, c + dc
             
-            if 0 <= ni < m and 0 <= nj < n and grid[ni][nj] == 1:
-                grid[ni][nj] = 2
-                fresh_oranges -= 1
-                queue.append((ni, nj, minutes + 1))
-                    
-    return min_minutes if fresh_oranges == 0 else -1
+            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] == 1:
+                grid[nr][nc] = 2       # mark rotten immediately
+                fresh_count -= 1
+                q.append((nr, nc, minute + 1))
+    
+    return minutes_elapsed if fresh_count == 0 else -1
+
 
 # Example usage
 grid1 = [
@@ -46,5 +49,4 @@ grid1 = [
     [1, 1, 0],
     [0, 1, 1]
 ]
-
 print(rottingOranges(grid1))

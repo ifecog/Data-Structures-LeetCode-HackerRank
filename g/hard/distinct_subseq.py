@@ -10,7 +10,7 @@ The test cases are generated so that the answer fits on a 32-bit signed integer.
 # dp[0][i] = 0 (t cannot be formed from empty s)
 
 # Transition:
-# if the charaacters match: s[i - 1] == t[j - 1]:
+# if the characters match: s[i - 1] == t[j - 1]:
 # dp[i][j] = dp[i - 1][j - 1] + dp[i - 1][j]
 # else: dp[i][j] = dp[i][j - 1]
 

@@ -4,6 +4,7 @@ A concatenated word is defined as a string that is comprised entirely of at leas
 
 from functools import lru_cache
 
+
 def findAllConcatenatedWordsInADict(words: list[str]) -> list[str]:
     if not words:
         return []

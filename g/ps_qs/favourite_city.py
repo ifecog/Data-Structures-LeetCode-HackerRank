@@ -2,6 +2,7 @@
 import heapq
 from collections import defaultdict
 
+
 def fastest_favourite_city(n, roads, source, favourites):
     # Step 1: Build adjacency list   
     graph = defaultdict(list)

@@ -2,12 +2,10 @@
 
 An island is considered to be the same as another if and only if one island can be translated (and not rotated or reflected) to equal the other.
 
-Return the number of distinct islands."""
+Return the number of distinct islands in the grid.
+    Two islands are distinct if their shapes are different"""
 
 def numDistinctIslands(grid):
-    """Return the number of distinct islands in the grid.
-    Two islands are distinct if their shapes are different."""
-    
     if not grid:
         return 0
     

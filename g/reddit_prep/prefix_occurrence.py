@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 
+
 def build_lps(s):
     n = len(s)
     lps = [0] * n

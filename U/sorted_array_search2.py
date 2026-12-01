@@ -10,8 +10,7 @@ def search(nums, target):
     left, right = 0, len(nums) - 1
     
     while left <= right:
-        mid = (left + right) // 2
-        
+        mid = (left + right) // 2        
         if nums[mid] == target:
             return True
         
@@ -20,7 +19,7 @@ def search(nums, target):
             right -= 1
         
         # Check if the left half is sorted
-        elif nums[left] <= nums[mid]:
+        if nums[left] <= nums[mid]:
             if nums[left] <= target < nums[mid]:
                 right = mid - 1
             else:

@@ -3,42 +3,35 @@
 
 from collections import deque
 
+
 def min_knight_moves(N, start, end):    
-    directions = [
-        (1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)
-    ]
-    
-    (x1, y1) = start
-    (x2, y2) = end
-    
-    if (x1, y1) == (x2, y2):
+    (x1, y1), (x2, y2) = start, end
+    if x1 == x2 and y1 == y2:
         return 0
     
-    # Queue for BFS, storing (current_position, hop_count)
     queue = deque([(x1, y1, 0)])
-    visited_positions = {(x1, y1)}
+    visited = {(x1, y1)}
     
     while queue:
         x, y, hops = queue.popleft()
         
-        # Explore all possible knight moves
-        for dx, dy in directions:
-            nx, ny = x + dx, y + dy            
-            if (nx, ny) == (x2, y2):
+        for dx, dy in [
+            (-1, 2), (-1, -2), (-2, -1), (-2, 1),
+            (1, 2), (1, -2), (2, -1), (2, 1)
+        ]:
+            nx, ny = x + dx, y + dy
+            if nx == x2 and ny == y2:
                 return hops + 1
             
-            # If the cell is within the boundary and unvisited, add it to thr visited positions
-            if (0 <= nx < N and 0 <= ny < N) and (nx, ny) not in visited_positions:
-                visited_positions.add((nx, ny))
+            if 0 <= nx < N and 0 <= ny < N and (nx, ny) not in visited:
+                visited.add((nx, ny))
                 queue.append((nx, ny, hops + 1))
-
     
-    # If the target is unreachable (which theoretically shouldn't happen on a chess board)
     return -1
-
+    
 
 # Example usage:
-N = 8  # Chessboard size (8x8)
-start = (0, 0)  # Starting position of the Knight
-end = (7, 7)  # Destination position
+N = 8 
+start = (0, 0) 
+end = (7, 7) 
 print(min_knight_moves(N, start, end))

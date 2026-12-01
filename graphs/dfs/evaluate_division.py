@@ -6,6 +6,7 @@
 """
 from collections import defaultdict
 
+
 def calcEquation(equations, values, queries):    
     # Build the graph
     graph = defaultdict(dict)

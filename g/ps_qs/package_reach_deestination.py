@@ -10,6 +10,7 @@ Output: True"""
 
 from collections import defaultdict, deque
 
+
 def canDeliver(origin, destination, flights):
     graph = defaultdict(list)
     for src, dst, dep, arr in flights:

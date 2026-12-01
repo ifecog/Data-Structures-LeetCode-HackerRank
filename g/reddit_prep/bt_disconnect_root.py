@@ -1,14 +1,12 @@
 """Given a binary tree with weighted edges, find the minimum cost to disconnect the root from all leaves by cutting edges. You can cut any edge on any root-to-leaf path."""
 
-from typing import Optional
-
 class TreeNode:
     def __init__(self, val=0, edge_weight=0):
         self.val = val
         self.edge_weight = edge_weight
         self.left = self.right = None
 
-def minCutCost(root: Optional[TreeNode]):
+def minCutCost(root: TreeNode | None) -> int:
     if not root:
         return 0
     
@@ -17,7 +15,6 @@ def minCutCost(root: Optional[TreeNode]):
             return node.edge_weight
 
         children_cost = 0
-
         if node.left:
             children_cost += dp(node.left)
         if node.right:
@@ -26,6 +23,7 @@ def minCutCost(root: Optional[TreeNode]):
         return min(node.edge_weight, children_cost)
     
     total = 0
+    
     if root.left:
         total += dp(root.left)
     if root.right:

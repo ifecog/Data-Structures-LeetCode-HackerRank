@@ -44,6 +44,7 @@ def kth_smallest(root, k):
         in_order(node.right)
     
     in_order(root)
+    print(trav)
     
     for i in range(len(trav) - 1, -1, -1):
         k -= 1

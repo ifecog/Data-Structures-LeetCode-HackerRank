@@ -5,8 +5,10 @@ Write an interface/class ServiceMonitor that supports two operations:
 log_entry(timestamp, service_name, latency_ms): Logs a new streaming data packet. Timestamps are guaranteed to arrive in strictly increasing chronological order.
 get_top_services(timestamp, k): Returns the top K service names that have the highest total aggregate latency strictly within the trailing 1-hour window (the sliding time frame [timestamp - 3599, timestamp])."""
 
+import threading
 from collections import defaultdict, deque
 from heapq import heappop, heappush
+import time
 
 
 class ServiceMonitor:
@@ -45,6 +47,7 @@ class ServiceMonitor:
         
         k = min(k, len(self.latency_map))
         heap = []
+        
         for service, total_latency in self.latency_map.items():
             heappush(heap, (total_latency, service))
             if len(heap) > k:
@@ -64,3 +67,5 @@ print(monitor.get_top_services(4000, 1))  # Output: ['AuthService']
 
 # Query at a time where second 1000 has expired out (Auth drops to 350)
 print(monitor.get_top_services(4601, 1))
+
+

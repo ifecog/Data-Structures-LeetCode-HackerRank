@@ -8,6 +8,7 @@ The length of a clear path is the number of visited cells of this path."""
 
 from collections import deque
 
+
 def shortestPathBinaryMatrix(grid):
     n = len(grid)
     if grid[0][0] != 0 or grid[n-1][n-1] != 0:

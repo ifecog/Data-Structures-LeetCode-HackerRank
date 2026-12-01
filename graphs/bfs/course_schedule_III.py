@@ -9,38 +9,38 @@ import heapq
 
 
 def schedule_course(courses):    
-    # # Sort the courses by their last day
-    # courses.sort(key=lambda i: i[1])
-    
-    # # Max heap to store the duration of courses taken
-    # max_heap = []
-    # current_time = 0
-    
-    # for duration, last_day in courses:
-    #     # Add the durations to the heap
-    #     # -ve duration is pushed because Python, by default, applies minimum heap
-    #     heapq.heappush(max_heap, -duration)
-    #     current_time += duration
-        
-    #     if current_time > last_day:
-    #         # Remove the longest duration (which is at the root of the heap)
-    #         longest_duration = -heapq.heappop(max_heap)
-    #         current_time -= longest_duration
-            
-    # return len(max_heap)
-    
-
+    # Sort the courses by their last day
     courses.sort(key=lambda i: i[1])
     
-    # Initialize current count and course time to 0
-    time, count = 0, 0
+    # Max heap to store the duration of courses taken
+    max_heap = []
+    current_time = 0
     
-    for duration, lastday in courses:
-        if time + duration <= lastday:
-            time += duration
-            count += 1
+    for duration, last_day in courses:
+        # Add the durations to the heap
+        # -ve duration is pushed because Python, by default, applies minimum heap
+        heapq.heappush(max_heap, -duration)
+        current_time += duration
+        
+        if current_time > last_day:
+            # Remove the longest duration (which is at the root of the heap)
+            longest_duration = -heapq.heappop(max_heap)
+            current_time -= longest_duration
+            
+    return len(max_heap)
     
-    return count
+
+    # courses.sort(key=lambda i: i[1])
+    
+    # # Initialize current count and course time to 0
+    # time, count = 0, 0
+    
+    # for duration, lastday in courses:
+    #     if time + duration <= lastday:
+    #         time += duration
+    #         count += 1
+    
+    # return count
     
 
 # Test the example case

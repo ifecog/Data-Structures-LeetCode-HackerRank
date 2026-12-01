@@ -4,40 +4,34 @@ Return the minimum number of steps to walk from the upper left corner (0, 0) to 
 
 from collections import deque
 
-def shortestPath(grid, k):
-    if not grid or not grid[0]:
-        return -1
-    
+
+def shortestPath(grid: list[list[int]], k: int) -> int:
     m, n = len(grid), len(grid[0])
-    
-    # If k is large enough, anss is the manhattan distance
-    if k >= (m-1) + (n-1):
-        return (m-1) + (n-1)
-    
-    queue = deque([(0, 0, 0, k)]) # cell, steps, obstacles
-    visited = {(0, 0, k)}
-    
+    directions = [
+        (0, 1), (0, -1), (1, 0), (-1, 0)
+    ]
+
+    visited = [[float('inf')] * n for _ in range(m)]
+    visited[0][0] = 0
+
+    queue = deque([(0, 0, 0, 0)])
+
     while queue:
-        i, j, steps, rem_k = queue.popleft()
+        i, j, steps, obstacles = queue.popleft()
+
         if i == m - 1 and j == n - 1:
             return steps
-        
-        for di, dj in [(0, -1), (-1, 0), (0, 1), (1, 0)]:
+            
+        for di, dj in directions:
             ni, nj = i + di, j + dj
+
             if 0 <= ni < m and 0 <= nj < n:
-                # Scenario A: cell is 0
-                if grid[ni][nj] == 0:
-                    state = (ni, nj, rem_k)
-                    if state not in visited:
-                        visited.add(state)
-                        queue.append((ni, nj, steps + 1, rem_k))
-                
-                # Scenario B: cell is 1
-                elif grid[ni][nj] == 1 and rem_k > 0:
-                    state = (ni, nj, rem_k - 1)
-                    if state not in visited:
-                        visited.add(state)
-                        queue.append((ni, nj, steps + 1, rem_k - 1))    
+                new_obstacles = obstacles + grid[ni][nj]
+
+                if new_obstacles <= k and new_obstacles < visited[ni][nj]:
+                    visited[ni][nj] = new_obstacles
+                    queue.append((ni, nj, steps + 1, new_obstacles))
+        
     return -1
 
 

@@ -1,34 +1,32 @@
 """Implement a basic calculator to evaluate a simple expression string. The expression string may contain open ( and closing parentheses ), the plus + or minus sign -, non-negative integers and empty spaces . The expression string contains only non-negative integers, +, -, *, / operators , open ( and closing parentheses ) and empty spaces . The integer division should truncate toward zero. You may assume that the given expression is always valid. All intermediate results will be in the range of [-2147483648, 2147483647]."""
 
-def calculate(s):
-    def helper(it):
+def calculate(s: str) -> int:
+    """
+    Evaluate a mathematical expression with +, -, *, /, and parentheses.
+    Division truncates toward zero.
+    """
+    def helper(i: int) -> tuple[int, int]:
         """
-        Recursive helper function that evaluates an expression 
-        starting at the current position `it[0]`.
-        
-        - Uses a stack to handle numbers and operator precedence.
-        - Recursively solves sub-expressions inside parentheses.
-        - Returns the evaluated result of the current expression.
+        Evaluate expression starting at index i.
+        Returns (result, next_index) where next_index is the index
+        just past the end of this expression (either past ')' or past end of string).
         """
         stack = []
         num = 0
-        sign = '+'  # last seen operator
+        sign = '+'
         
-        while it[0] < len(s):
-            c = s[it[0]]
+        while i < len(s):
+            c = s[i]
             
             if c.isdigit():
-                # Build the current number (may have multiple digits)
                 num = num * 10 + int(c)
-                
-            if c == '(':
-                # Enter sub-expression, solve it recursively
-                it[0] += 1  # move past '('
-                num = helper(it)
             
-            # If current char is an operator, closing parenthesis, or end of string
-            if c in '+-*/)' or it[0] == len(s) - 1:
-                # Process the previous operator with the current number
+            elif c == '(':
+                # Recursively solve the sub-expression
+                num, i = helper(i + 1)
+            
+            # Process the pending operator when we hit an operator, ')', or end
+            if c in '+-*/)' or i == len(s) - 1:
                 if sign == '+':
                     stack.append(num)
                 elif sign == '-':
@@ -36,23 +34,22 @@ def calculate(s):
                 elif sign == '*':
                     stack.append(stack.pop() * num)
                 elif sign == '/':
-                    prev = stack.pop()
-                    # Truncate toward zero
-                    stack.append(int(prev / num))
+                    # Truncate toward zero (not floor)
+                    stack.append(int(stack.pop() / num))
                 
-                # Reset for next number
                 num = 0
-                sign = c  # update sign to current operator
+                sign = c
             
             if c == ')':
-                # End of current sub-expression, return its result
-                break
+                # End of sub-expression; return result and index past ')'
+                return sum(stack), i + 1
             
-            it[0] += 1
+            i += 1
         
-        return sum(stack)  # Final result of this expression
+        return sum(stack), i
     
-    return helper([0])
+    result, _ = helper(0)
+    return result
 
 
 # Example usage

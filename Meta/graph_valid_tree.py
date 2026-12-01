@@ -2,6 +2,7 @@
 
 from collections import defaultdict
 
+
 def validTree(n, edges):
     # 1. Edge Count Check (Necessary condition for a tree)
     if len(edges) != n - 1:

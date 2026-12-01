@@ -8,6 +8,7 @@ Given two words, beginWord and endWord, and a dictionary wordList, return the nu
 
 from collections import defaultdict, deque
 
+
 def ladderLength(beginWord, endWord, wordList):
     word_set = set(wordList)
     if endWord not in word_set:
@@ -46,5 +47,4 @@ def ladderLength(beginWord, endWord, wordList):
 beginWord = "hit"
 endWord = "cog"
 wordList = ["hot","dot","dog","lot","log","cog"]
-
 print(ladderLength(beginWord, endWord, wordList))

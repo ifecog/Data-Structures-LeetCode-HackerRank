@@ -9,6 +9,7 @@ The i-th employee needs informTime[i] minutes to inform all of his direct subord
 Return the number of minutes needed to inform all the employees about the urgent news."""
 from collections import defaultdict
 
+
 def numOfMinutes(n: int, headID: int, manager: list[int], informTime: list[int]) -> int:
     # Build manager -> subordinate graph
     graph = defaultdict(list)
@@ -30,8 +31,11 @@ def numOfMinutes(n: int, headID: int, manager: list[int], informTime: list[int])
     
     return dfs(headID)
         
-n = 1
+n = 4
 headID = 0
-manager = [-1]
-informTime = [0]
+manager = [-1, 0, 1, 2]   # 0 is head, 1 reports to 0, 2 reports to 1, 3 reports to 2
+informTime = [1, 2, 3, 0]
 print(numOfMinutes(n, headID, manager, informTime))
+
+
+# Check BT Infection time in Meta/medium

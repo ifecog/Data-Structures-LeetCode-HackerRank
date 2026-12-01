@@ -16,7 +16,7 @@ def min_available_duration(slots1, slots2, duration):
         start = max(slots1[i][0], slots2[j][0])
         end = min(slots1[i][1], slots2[j][1])
         
-        if start - end >= duration:
+        if end - start >= duration:
             return [start, start + duration]
         
         if slots1[i][1] < slots2[j][1]:

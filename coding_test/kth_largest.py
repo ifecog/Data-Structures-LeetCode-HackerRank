@@ -6,6 +6,7 @@ Can you solve it without sorting?"""
 
 import heapq
 
+
 def findKthLargest(nums, k):
     # Use a min heap to store the kth largest element
     min_heap = []

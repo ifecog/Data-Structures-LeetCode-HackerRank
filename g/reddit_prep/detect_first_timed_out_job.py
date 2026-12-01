@@ -17,6 +17,7 @@ Return the id of the first job that is detected to have timed out."""
 
 import heapq
 
+
 def findFirstTimeOut(logs, threshold):
     active = {} # job_id -> start_time
     heap = [] # (timeout_time, job_id) timeout_time = start + threshold

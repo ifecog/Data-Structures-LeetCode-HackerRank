@@ -8,7 +8,8 @@ Your task consists of reorienting some roads such that each city can visit the c
 
 It's guaranteed that each city can reach city 0 after reorder."""
 
-from collections import defaultdict
+from collections import defaultdict, deque
+
 
 def minReorder(n: int, connections: list[list[int]]) -> int:
     """Idea:
@@ -40,13 +41,37 @@ connections = [[0,1],[1,3],[2,3],[4,0],[4,5]]
 print(minReorder(6, connections))
 
 
-# Follow up... to reachh a particuclar node e.g. 2
+# Follow up... to reach a particuclar node e.g. 2
 
 def minReorderII(n, edges, t):
     graph = defaultdict(list)
+    for u, v in connections:
+        graph[u].append((v, 1))
+        graph[v].append((u, 0))
+    
+    visited = [False] * n
+    visited[t] = True
+    
+    queue = deque([t])
+    changes = 0
+    
+    while queue:
+        city = queue.popleft()
+        
+        for neigh_city, cost in graph[city]:
+            if not visited[neigh_city]:
+                visited[neigh_city] = True
+                changes += cost
+                queue.append(neigh_city)
+    
+    return changes
+    
+    
+def minReorderIII(n, edges, t):
+    graph = defaultdict(list)
     for u, v in edges:
-        graph[u].append((v, 0))
-        graph[v].append((u, 1))
+        graph[u].append((v, 1))
+        graph[v].append((u, 0))
         
     visited = set()
     

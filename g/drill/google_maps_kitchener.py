@@ -1,6 +1,6 @@
+import unittest
 from collections import defaultdict
 from heapq import heappop, heappush
-import unittest
 
 """Imagine you are building a feature for Google Maps Kitchener to evaluate a network of shuttle routes between tech hubs. You are given a list of direct, one-way shuttle paths between buildings, where each path has a specific cost (in minutes).Part 1: Given a starting building A and a destination building B, write a function to find the absolute fastest route."""
 

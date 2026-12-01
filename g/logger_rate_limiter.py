@@ -9,6 +9,7 @@ bool shouldPrintMessage(int timestamp, string message) Returns true if the messa
 
 from collections import defaultdict, deque
 
+
 class Logger:
     def __init__(self):
         self.last_time = {} # message -> timestamp

@@ -11,9 +11,7 @@
     Return true if the student is eligible for an attendance award, or false otherwise.
 """
 def checkRecord(s):    
-    if s.count('A') >= 2 or 'LLL' in s:
-        return False    
-    return True
+    return not (s.count('A') >= 2 or 'LLL' in s)
 
 # Example usage
 s = "PPALLP"

@@ -1,18 +1,8 @@
-def topK_frequent(nums, k):
-    """Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
-
-    Args:
-        nums (array): an array of integers
-        k (int): integer representing the most frequent elements
-
-    Returns:
-        array: an array of the k most frequent elements
+"""Given an integer array nums and an integer k, return the k most frequent elements. You may return the answer in any order.
     """
-    
-    # Initiate an empty dictionary 'count' to store the frequency of the elements
+def topK_frequent(nums, k):    
     count = {}
     
-    # Iterate over the array nums and increment the count of each element in the dictionary
     for num in nums:
         count[num] = count.get(num, 0) + 1
         

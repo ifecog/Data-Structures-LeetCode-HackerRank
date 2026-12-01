@@ -2,6 +2,7 @@
 
 from collections import defaultdict, deque
 
+
 def sequenceReconstruction(org, seqs):
     if not seqs:
         return False
@@ -53,4 +54,4 @@ def sequenceReconstruction(org, seqs):
         
 org = [4,1,5,2,6,3]
 seqs = [[5,2,6,3],[4,1,5,2]]
-print((sequenceReconstruction(org, seqs)))
+print(sequenceReconstruction(org, seqs))

@@ -14,7 +14,8 @@ DP transition: We split  [i...j] into 2 parts
 dp[i][j] = min over m -> dp[i][m] + dp[m+1][j]
 """
 
-from functools import lru_cache
+from functools import cache
+
 
 def mergeStones(stones: list[int], k: int) -> int:
     n = len(stones)
@@ -31,7 +32,7 @@ def mergeStones(stones: list[int], k: int) -> int:
     # 3. DP Table initialized with infinity
     # dp[i][j] stores minimum cost to merge stones[i..j] into 1 pile
     
-    @lru_cache(None)
+    @cache
     def dp(i, j):        
         # Base case: only 1 stone
         if i == j:

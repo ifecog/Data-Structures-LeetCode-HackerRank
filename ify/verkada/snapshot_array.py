@@ -5,8 +5,8 @@
     int snap() takes a snapshot of the array and returns the snap_id: the total number of times we called snap() minus 1.
     int get(index, snap_id) returns the value at the given index, at the time we took the snapshot with the given snap_id
 """
-
 import bisect
+
 
 class SnapshotArray:
     def __init__(self, length: int):

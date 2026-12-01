@@ -8,8 +8,10 @@ Return the minimum cost to make both the baskets equal or -1 if impossible."""
 
 from collections import Counter
 
+
 def minCost(basket1, basket2):
     freq = Counter(basket1) + Counter(basket2)
+    print(freq)
     print(freq.items())
     
     # Check feasibility
@@ -33,6 +35,7 @@ def minCost(basket1, basket2):
     extra2.sort(reverse=True)
     
     global_min = min(freq)
+    print(global_min)
     
     cost = 0
     for a, b in zip(extra1, extra2):

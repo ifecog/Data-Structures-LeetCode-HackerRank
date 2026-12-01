@@ -33,6 +33,7 @@ print(minMeetingRooms(intervals))
 
 import heapq
 
+
 def minMeetingRoomsHeap(intervals):
     if not intervals:
         return 0

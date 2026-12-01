@@ -8,24 +8,22 @@ Return a vector ans of length N, where ans[i] is the index (0-indexed) of the bi
 
 def assignBikes(workers, bikes):
     pairs = []
-    
-    # Build all pairs
     for i, (wx, wy) in enumerate(workers):
         for j, (bx, by) in enumerate(bikes):
             dist = abs(wx - bx) + abs(wy - by)
             pairs.append((dist, i, j))
-    
     pairs.sort()
+    print(pairs)
     
-    res = [-1] * len(workers)
     used_bikes = set()
+    result = [-1] * len(workers)
     
     for dist, w, b in pairs:
-        if res[w] == -1 and b not in used_bikes:
-            res[w] = b
+        if result[w] == -1 and b not in used_bikes:
+            result[w] = b
             used_bikes.add(b)
     
-    return res
+    return result
 
 workers = [[0,0],[2,1]]
 bikes = [[1,2],[3,3]]

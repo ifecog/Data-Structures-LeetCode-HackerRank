@@ -6,6 +6,7 @@ An island is a 4-directionally connected group of 1s."""
 
 from collections import defaultdict
 
+
 def largestIsland(grid):
     if not grid:
         return 0

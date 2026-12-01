@@ -1,1 +1,2 @@
-continues
+expression = "(let x 1 y 2 x (add x y) (add x y))"
+print(evaluate(expression))

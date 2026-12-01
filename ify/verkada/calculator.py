@@ -30,6 +30,8 @@ def calculate1(s: str):
     result += current_num * sign
     return result
 
+s = "1 + 1"
+print(calculate1(s))
 
 def calculate(s: str):
     s = s.replace(' ', '')
@@ -49,7 +51,6 @@ def calculate(s: str):
             elif sign == '*':
                 stack.append(stack.pop() * num)
             elif sign == '/':
-                # prev = stack.pop()
                 stack.append(stack.pop() / num)
             
             num = 0

@@ -6,6 +6,7 @@ After merging the accounts, return the accounts in the following format: the fir
 
 from collections import defaultdict
 
+
 def accountsMerge(accounts: list[list[str]]) -> list[list[str]]:
     parent = {}
     
@@ -48,4 +49,10 @@ def accountsMerge(accounts: list[list[str]]) -> list[list[str]]:
     return result
     
     
-
+accounts = [
+    ["neet","neet@gmail.com","neet_dsa@gmail.com"],
+    ["alice","alice@gmail.com"],
+    ["neet","bob@gmail.com","neet@gmail.com"],
+    ["neet","neetcode@gmail.com"]
+]
+print(accountsMerge(accounts))

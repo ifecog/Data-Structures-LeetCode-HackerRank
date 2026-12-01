@@ -14,6 +14,7 @@ Return an integer denoting the number of index pairs (i, j) such that i < j, and
 
 from collections import defaultdict
 
+
 class Trie:
     def __init__(self):
         self.root = {}

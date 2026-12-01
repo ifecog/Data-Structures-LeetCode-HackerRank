@@ -13,7 +13,7 @@ def maxProfit2(k, prices):
         return 0
     
     n = len(prices)
-    if k >= n:
+    if k >= n // 2:
         return sum(max(prices[i+1] - prices[i], 0) for i in range(n-1))
     
     # State machine approach. Each day, I'm either holding a stock or not  

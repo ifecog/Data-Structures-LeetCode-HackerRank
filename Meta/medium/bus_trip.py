@@ -35,3 +35,5 @@ def minimum_time(time, totalTrips):
 time_period = [2, 3, 5]
 total_trips_taken = 8
 print(minimum_time(time_period, total_trips_taken))
+
+# Check koko eating banana

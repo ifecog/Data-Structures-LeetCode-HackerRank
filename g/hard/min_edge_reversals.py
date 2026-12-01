@@ -9,40 +9,42 @@ For every node i in the range [0, n - 1], your task is to independently calculat
 Return an integer array answer, where answer[i] is the minimum number of edge reversals required so it is possible to reach any other node starting from node i through a sequence of directed edges."""
 from collections import defaultdict
 
+
 def minEdgeReversals(n, edges: list[list[int]]) -> list[int]:
-    # Build graph with costs
     graph = defaultdict(list)
     for u, v in edges:
-        graph[u].append((v, 0)) # correct direction
-        graph[v].append((u, 1)) # reversed direction
-        
-    ans = [0] * n
-    visited = [False] * n
+        graph[u].append((v, 0))
+        graph[v].append((u, 1))
     
-    # First DFS: Compute for node 0
+    visited = [False] * n
+    answer = [0] * n
+    
+    # 1st DFS: Compute for node 0
     def dfs(u):
         visited[u] = True
-        cost = 0
+        reversals = 0
         
-        for v, w in graph[u]:
+        for v, cost in graph[u]:
             if not visited[v]:
-                cost += w + dfs(v)
-        return cost
+                reversals += cost + dfs(v)
+        
+        return reversals
     
-    ans[0] = dfs(0)
+    answer[0] = dfs(0)
     
-    # Second DFS: Rerooting
-    def dfs2(u):
+    # 2nd DFS: Rerooting
+    def dfs_reroot(u):
         for v, w in graph[u]:
-            if ans[v] == 0 and v != 0:
+            if answer[v] == 0 and v != 0:
                 if w == 0:
-                    ans[v] = ans[u] + 1
+                    answer[v] = answer[u] + 1
                 else:
-                    ans[v] = ans[u] - 1
-                dfs2(v)
+                    answer[v] = answer[u] - 1
+                dfs_reroot(v)
+
+    dfs_reroot(0)
     
-    dfs2(0)
-    return ans
+    return answer
 
 
 n = 4

@@ -19,7 +19,7 @@ def numberOfArithmeticSlices(nums):
     if n < 3:
         return 0
     
-    # dp[i] is an hash map (dict) where dp[i][diff] is the number of arithmetic subsequences ending at index i with common difference diff
+    # dp[i][diff] is the number of subsequences of length >= 2 ending at i with common difference diff
     dp = [{} for _ in range(n)]
     print(dp)
     res = 0

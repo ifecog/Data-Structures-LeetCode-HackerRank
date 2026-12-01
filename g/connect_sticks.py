@@ -6,6 +6,7 @@ Return the minimum cost of connecting all the given sticks into one stick in thi
 
 import heapq
 
+
 def connectSticks(sticks: list[int]) -> int:
     if len(sticks) <= 1:
         return 0

@@ -49,12 +49,10 @@ def areSentencesSimilar(sentence1, sentence2, similarPairs):
 
 sentence1 = ["great", "acting", "skills"]
 sentence2 = ["fine", "drama", "talent"]
-
 similarPairs = [
     ["great", "good"],
     ["fine", "good"],
     ["acting", "drama"],
     ["skills", "talent"]
 ]
-
 print(areSentencesSimilar(sentence1, sentence2, similarPairs))

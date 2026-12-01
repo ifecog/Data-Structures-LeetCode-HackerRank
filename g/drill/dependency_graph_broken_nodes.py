@@ -73,7 +73,7 @@ If it is impossible to completely avoid broken nodes, find a valid path from a g
 def min_broken_path(graph, broken, start, target):
     INF = float("inf")
     
-    dist = {node: INF for node in graph}    
+    dist = {node: INF for node in graph} # minimum number of broken nodes from any part from start too node
     dist[start] = 1 if start in broken else 0
     
     parent = {node: None for node in graph}

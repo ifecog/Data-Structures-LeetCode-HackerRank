@@ -1,6 +1,3 @@
-from typing import List
-
-# ------------------- 1️⃣ TrieNode -------------------
 class TrieNode:
     def __init__(self):
         self.children = {}          # name -> TrieNode
@@ -39,7 +36,7 @@ class Trie:
 
     # mkdir helper
     def insert_dir(self, path: str):
-        self._traverse(path, create=True, is_file=False)
+        self._traverse(path, create=True)
 
     # file helper
     def insert_file(self, path: str) -> TrieNode:
@@ -47,7 +44,7 @@ class Trie:
 
     # search helper
     def search(self, path: str) -> TrieNode:
-        return self._traverse(path, create=False)
+        return self._traverse(path)
 
 
 # ------------------- 3️⃣ FileSystem -------------------
@@ -55,7 +52,7 @@ class FileSystem:
     def __init__(self):
         self.trie = Trie()
 
-    def ls(self, path: str) -> List[str]:
+    def ls(self, path: str) -> list[str]:
         node = self.trie.search(path)
 
         # If path is file → return only filename

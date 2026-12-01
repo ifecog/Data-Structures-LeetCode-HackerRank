@@ -11,6 +11,7 @@ Given buckets, minutesToDie, and minutesToTest, return the minimum number of pig
 
 import unittest
 
+
 def poorPigs(buckets: int, minutesToDie: int, minutesToTest: int) -> int:
     rounds = minutesToTest // minutesToDie
     states = rounds + 1
@@ -29,12 +30,12 @@ minutesToDie = 15
 minutesToTest = 15
 print(poorPigs(buckets, minutesToDie, minutesToTest))
 
-class TestPoorPigs(unittest.TestCase):
-    def test_given_sample(self):
-        self.assertEqual(poorPigs(4, 15, 15), 2)
+# class TestPoorPigs(unittest.TestCase):
+#     def test_given_sample(self):
+#         self.assertEqual(poorPigs(4, 15, 15), 2)
 
-if __name__ == "__main__":
-    unittest.main()
+# if __name__ == "__main__":
+#     unittest.main()
     
 """
 Example 1:

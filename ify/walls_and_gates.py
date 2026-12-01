@@ -8,6 +8,7 @@ Fill each empty room with the distance to its nearest gate. If it is impossible 
 
 from collections import deque
 
+
 def wallsAndGates(rooms):    
     if not rooms or not rooms[0]:
         return
@@ -43,8 +44,6 @@ grid = [
   [INF,  -1, INF,  -1],
   [  0,  -1, INF, INF]
 ]
-
 wallsAndGates(grid)
-
 for row in grid:
     print(row) 

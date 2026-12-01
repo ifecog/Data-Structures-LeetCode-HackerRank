@@ -28,7 +28,6 @@ def countComponents(n, edges):
     for i in range(n):
         roots.add(find(i))
 
-    print(roots)
     return len(roots)  # The number of unique roots = number of connected components
     
 

@@ -44,7 +44,7 @@ def onCallScheduleSweepLine(rotations):
         events.append((start, 1, name)) # start
         events.append((end, 0, name)) # end
     events.sort()
-    # print(events)
+    print(events)
     
     active = set()
     result = []

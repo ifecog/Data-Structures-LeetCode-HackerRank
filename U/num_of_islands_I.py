@@ -12,7 +12,7 @@ def numIslands(grid):
     # Depth-First Search to mark connected land as visited
     def dfs(i, j):
         # If the current cell is out of bounds or water ('0'), return
-        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] == '0':
+        if i < 0 or j < 0 or i >= m or j >= n or grid[i][j] != '1':
             return False
         
         # Mark the current land cell as visited by setting it to '0'

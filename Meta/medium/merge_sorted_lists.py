@@ -49,6 +49,7 @@ def merge3(nums1, nums2, nums3):
 
 import heapq
 
+
 def merge_k_lists(*lists):
     # heapq.merge returns an iterable of the merged values
     # We use a set or just check the last added to keep unique values

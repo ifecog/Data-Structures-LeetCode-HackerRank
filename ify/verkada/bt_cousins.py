@@ -6,6 +6,7 @@ Note that in a binary tree, the root node is at the depth 0, and children of eac
 
 from collections import deque
 
+
 class TreeNode:
     def __init__(self, val=0, left=None, right=None):
         self.val = val

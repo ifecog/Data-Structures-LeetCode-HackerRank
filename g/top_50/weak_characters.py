@@ -5,19 +5,22 @@ A character is said to be weak if any other character has both attack and defens
 Return the number of weak characters."""
 
 def numberOfWeakCharacters(properties):
-    # Sort attack by DESC, defence by ASC
-    properties.sort(key=lambda i: (-i[0], i[1]))
+    # Sort attack descending. If attacks match, sort defense ascending.
+    properties.sort(key=lambda x: (-x[0], x[1]))
     
-    max_defence = 0
-    weak = 0
+    weak_count = 0
+    max_defense = 0
     
-    for _, defence in properties:
-        if defence < max_defence:
-            weak += 1
+    # Since attack is decreasing, we only need to look back 
+    # to see if ANY previously processed character had a higher defense.
+    for _, defense in properties:
+        if defense < max_defense:
+            weak_count += 1
         else:
-            max_defence = defence
-    
-    return weak
+            max_defense = max(max_defense, defense)
+            
+    return weak_count
+
 
 # Example usage
 properties = [[1, 5], [10, 4], [4, 3]]

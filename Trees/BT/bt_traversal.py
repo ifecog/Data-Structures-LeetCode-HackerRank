@@ -55,6 +55,7 @@ def pre_order_traversal(root):
 
 # Example usage
 root = TreeNode(1)
+root.left = TreeNode(6)
 root.right = TreeNode(2)
 root.right.left = TreeNode(3)
 
